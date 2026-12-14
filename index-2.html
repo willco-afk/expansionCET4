@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>CET-4 Phase 1 &amp; Thinking Hub — 15 Accessible Pages (ENG 020–070+)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-glow-1: rgba(56, 189, 248, 0.14);
+      --bg-glow-2: rgba(168, 85, 247, 0.14);
+      --surface: rgba(17, 24, 39, 0.86);
+      --surface-alt: rgba(30, 41, 59, 0.78);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --sage: #34d399;
+      --sage-soft: rgba(52, 211, 153, 0.14);
+      --warm: #fbbf24;
+      --warm-soft: rgba(251, 191, 36, 0.14);
+      --plum: #c084fc;
+      --plum-soft: rgba(192, 132, 252, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --focus: #2dd4bf;
+      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    body.calm-mode {
+      --bg: #f6f4ef;
+      --bg-glow-1: rgba(20, 184, 166, 0.10);
+      --bg-glow-2: rgba(59, 130, 246, 0.08);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-alt: #efece4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --sage: #059669;
+      --sage-soft: rgba(5, 150, 105, 0.12);
+      --warm: #b45309;
+      --warm-soft: rgba(217, 119, 6, 0.13);
+      --plum: #7c3aed;
+      --plum-soft: rgba(124, 58, 237, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --focus: #0d9488;
+      --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 19px;
+      line-height: 1.72;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 12%, var(--bg-glow-2), transparent 44%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      padding: 0.7rem 1.1rem;
+      font-weight: 800;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 999px;
+    }
+    .skip-link:focus {
+      left: 0.85rem;
+      top: 0.85rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 37, 84, 0.88) 55%, rgba(49, 25, 92, 0.88));
+      border-bottom: 1px solid var(--border);
+      padding: 1.65rem 1rem 1.35rem;
+      backdrop-filter: blur(14px);
+    }
+
+    body.calm-mode header {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #eef2ff 100%);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem 3.2rem;
+    }
+
+    h1 {
+      margin: 0.45rem 0 0.55rem;
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      background: linear-gradient(90deg, var(--text) 0%, var(--accent) 65%, var(--plum) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.calm-mode h1 {
+      background: linear-gradient(90deg, #0f172a 0%, #0284c7 70%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.55rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    p { margin: 0 0 0.85rem; }
+    ul, ol { margin: 0.4rem 0 1rem 1.4rem; }
+    li { margin-bottom: 0.45rem; }
+
+    .subtitle {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 1.05rem;
+      max-width: 78ch;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.95rem;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #04150d;
+    }
+
+    .notice-box {
+      background: var(--warm-soft);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-left: 4px solid var(--warm);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .cn-hint {
+      display: inline-block;
+      margin-top: 0.3rem;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      gap: 0.45rem;
+      padding: 0.7rem 0.55rem;
+      margin: 1rem 0 1.35rem;
+      position: sticky;
+      top: 0.45rem;
+      z-index: 30;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+    }
+
+    section.page { display: none; }
+    section.page.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-mint { border-top: 3px solid var(--sage); }
+    .card-sky { border-top: 3px solid var(--accent); }
+    .card-warm { border-top: 3px solid var(--warm); }
+    .card-plum { border-top: 3px solid var(--plum); }
+    .card-rose { border-top: 3px solid var(--rose); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .sub-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .sub-panel:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+      border: 1px solid transparent;
+    }
+    .tag-mint { background: var(--sage-soft); color: var(--sage); border-color: rgba(52, 211, 153, 0.3); }
+    .tag-sky { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
+    .tag-warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(251, 191, 36, 0.3); }
+    .tag-plum { background: var(--plum-soft); color: var(--plum); border-color: rgba(192, 132, 252, 0.3); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251, 113, 133, 0.3); }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-top: 0.45rem;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.45);
+    }
+    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .action-btn.green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+    }
+    .action-btn.ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .action-btn.ghost:hover { border-color: var(--accent); }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.72rem 0.95rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(2px);
+    }
+    .opt-btn.right {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .fb {
+      margin-top: 0.7rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 0.96rem;
+    }
+
+    .ok { color: var(--sage); font-weight: 700; }
+    .bad { color: var(--rose); font-weight: 700; }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.96rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0.68rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    th { background: var(--surface-alt); color: var(--accent); font-weight: 700; }
+
+    .match-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .tile {
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.96rem;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .tile:hover { border-color: var(--accent); }
+    .tile.sel {
+      border-color: var(--warm);
+      background: var(--warm-soft);
+      font-weight: 700;
+    }
+    .tile.matched {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 700;
+      cursor: default;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main study content / 跳转到主学习内容</a>
+
+  <header>
+    <div class="wrap" style="padding-bottom:0;">
+      <div class="top-controls" role="region" aria-label="Accessibility and language controls">
+        <button type="button" id="cn-toggle-btn" class="ctrl-btn primary" aria-pressed="false" onclick="toggleChineseMode()">
+          Translate Full Page to Chinese / 切换全文中文
+        </button>
+        <button type="button" id="calm-toggle-btn" class="ctrl-btn" aria-pressed="false" onclick="toggleCalmMode()">
+          Calm Warm Paper Theme / 护眼暖纸模式
+        </button>
+        <button type="button" id="font-toggle-btn" class="ctrl-btn" aria-pressed="false" onclick="toggleExtraLargeFont()">
+          Extra-Large Text (+2px) / 超大字体
+        </button>
+      </div>
+
+      <span class="tag tag-sky">15 PAGES • ENG 020–070+ • CET-4 PHASE 1 FOUNDATION &amp; THINKING</span>
+      <h1>CET-4 Phase 1 &amp; Thinking Hub</h1>
+      <p class="subtitle">
+        Designed for calm focus, high contrast, WCAG accessibility, and step-by-step mastery—from quick self-assessment and 3 core pillars to 5 interactive games, deep thinking, logic, debate, and math-English reasoning.
+        <span class="cn-hint">中文提示：本学习中心共15个页面，涵盖水平自测、三大支柱、分级训练、阅读理解、5款互动游戏、深度思维、逻辑辩论与数学思维解英语。</span>
+      </p>
+
+      <div class="notice-box" role="note">
+        <strong>Volunteer &amp; Non-Profit / Zero-Data Notice:</strong> Free volunteer non-profit study site with <strong>no affiliation</strong> with Linyi University, any company/employer, or CET-4. <strong>Zero data collection:</strong> no cookies, local/session storage, forms, or tracking.
+        <span class="cn-hint">中文提示：免费公益志愿学习资源，与临沂大学、任何企业或四六级官方无隶属关系；零数据收集，不使用Cookie或本地存储。</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" aria-label="15 study pages">
+      <button type="button" class="tab-btn active" data-p="p01">1. Home &amp; Self-Assess</button>
+      <button type="button" class="tab-btn" data-p="p02">2. Level Estimator</button>
+      <button type="button" class="tab-btn" data-p="p03">3. 3 Core Pillars</button>
+      <button type="button" class="tab-btn" data-p="p04">4. ENG 020–035 (Beg)</button>
+      <button type="button" class="tab-btn" data-p="p05">5. ENG 040–055 (Elem–Pre)</button>
+      <button type="button" class="tab-btn" data-p="p06">6. ENG 060–070+ (Bridge)</button>
+      <button type="button" class="tab-btn" data-p="p07">7. Readings &amp; Comp</button>
+      <button type="button" class="tab-btn" data-p="p08">8. Mini Tests &amp; Keys</button>
+      <button type="button" class="tab-btn" data-p="p09">9. Games Arcade (5 Games)</button>
+      <button type="button" class="tab-btn" data-p="p10">10. Deep &amp; Critical Think</button>
+      <button type="button" class="tab-btn" data-p="p11">11. 5W1H &amp; English System</button>
+      <button type="button" class="tab-btn" data-p="p12">12. Logic &amp; Traps</button>
+      <button type="button" class="tab-btn" data-p="p13">13. Reverse &amp; Debate</button>
+      <button type="button" class="tab-btn" data-p="p14">14. Math for English</button>
+      <button type="button" class="tab-btn" data-p="p15">15. Access &amp; Privacy</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- PAGE 1 -->
+      <section id="p01" class="page active">
+        <div class="card card-sky">
+          <span class="tag tag-sky">PAGE 1 OF 15 • WELCOME &amp; ANXIETY-FRIENDLY ROADMAP</span>
+          <h2>Welcome: Calm, Step-by-Step Progress</h2>
+          <p>You do not need to master everything in one sitting. Each page breaks learning into clear, bite-sized steps with low-pressure practice and full explanations.</p>
+          <p class="cn-hint">中文提示：无需一次学完所有内容。每个页面都采用清晰、低压力的分步设计，并附带完整解析。</p>
+          <div class="grid-3">
+            <div class="sub-panel">
+              <h3>Step A: Check Your Starting Point</h3>
+              <p>Use Page 2 (Level Estimator) to pick a comfortable starting tier without stress.</p>
+              <button type="button" class="action-btn" onclick="goPage('p02')">Open Level Estimator</button>
+            </div>
+            <div class="sub-panel">
+              <h3>Step B: Build Core Habits</h3>
+              <p>Explore Page 3 (3 Pillars) and Pages 4–6 (ENG 020 to ENG 070+).</p>
+              <button type="button" class="action-btn green" onclick="goPage('p03')">Open 3 Core Pillars</button>
+            </div>
+            <div class="sub-panel">
+              <h3>Step C: Play, Test &amp; Think Deeply</h3>
+              <p>Try 5 games on Page 9 or dive into Logic, Debate &amp; Math on Pages 10–14.</p>
+              <button type="button" class="action-btn ghost" onclick="goPage('p09')">Open 5 Games Arcade</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section id="p02" class="page">
+        <div class="card card-mint">
+          <span class="tag tag-mint">PAGE 2 OF 15 • SELF-ASSESSMENT LEVEL ESTIMATOR</span>
+          <h2>Quick Level Estimator (ENG 020–070+)</h2>
+          <p>Answer these 5 calm check questions to estimate your current working level. Nothing is saved or recorded.</p>
+          <p class="cn-hint">中文提示：回答5道简短自测题，估算当前适合的起步级别，结果仅在当前页面显示。</p>
+          <div id="est-questions"></div>
+          <button type="button" class="action-btn green" onclick="calcEstimate()">Estimate My Level</button>
+          <button type="button" class="action-btn ghost" onclick="resetEstimate()">Reset Answers</button>
+          <div id="est-output" class="fb" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section id="p03" class="page">
+        <div class="card card-sky">
+          <span class="tag tag-sky">PAGE 3 OF 15 • THE 3 CORE PILLARS</span>
+          <h2>Pillar 1, Pillar 2 &amp; Pillar 3</h2>
+          <p class="cn-hint">中文提示：三大支柱——1. 高频词与词根词缀；2. 句子主干与语法槽位；3. 依据证据而非盲猜。</p>
+          <div class="grid-3">
+            <div class="sub-panel">
+              <span class="tag tag-mint">PILLAR 1 • VOCABULARY &amp; STEMS</span>
+              <h3>High-Utility Words &amp; Word Parts</h3>
+              <p>Learn core verbs, contrast connectors, and common stems/affixes first rather than rare dictionary words.</p>
+              <ul>
+                <li><em>port-</em> (carry): import, export, transport</li>
+                <li><em>struct-</em> (build): structure, construct</li>
+                <li><em>re-</em> (again/back): review, revise</li>
+              </ul>
+            </div>
+            <div class="sub-panel">
+              <span class="tag tag-sky">PILLAR 2 • SENTENCE SPINE</span>
+              <h3>Subject + Main Verb + Object</h3>
+              <p>Strip away long middle phrases (<em>in..., of..., which...</em>) to locate the true grammatical subject and verb.</p>
+              <ul>
+                <li>Find who/what performs the action.</li>
+                <li>Match verb number and tense to the true subject.</li>
+              </ul>
+            </div>
+            <div class="sub-panel">
+              <span class="tag tag-warm">PILLAR 3 • EVIDENCE OVER GUESSING</span>
+              <h3>Text Proof &amp; Distractor Checks</h3>
+              <p>Reject choices that add extreme words (<em>always, never, every, completely</em>) not supported by the text.</p>
+              <ul>
+                <li>Check why each wrong option fails.</li>
+                <li>Keep claims within safe evidence boundaries.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section id="p04" class="page">
+        <div class="card card-mint">
+          <span class="tag tag-mint">PAGE 4 OF 15 • ENG 020–035 (BEGINNER FOUNDATION)</span>
+          <h2>ENG 020–035: Clear Clauses, Everyday Verbs &amp; Basic Time</h2>
+          <p class="cn-hint">中文提示：零基础与入门阶段（ENG 020–035）重点练完整句型、常见动词和基础时间/连接词。</p>
+          <div class="sub-panel">
+            <h3>Core Patterns at ENG 020–035</h3>
+            <table>
+              <thead>
+                <tr><th>Pattern</th><th>Example</th><th>Key Takeaway</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Subject + Verb + Object</strong></td><td><em>We review ten words every night.</em></td><td>A complete sentence needs a clear subject and finite verb.</td></tr>
+                <tr><td><strong>Simple Contrast</strong></td><td><em>It rained, but we walked home.</em></td><td><em>But</em> links two contrasting actions smoothly.</td></tr>
+                <tr><td><strong>Daily Routine Marker</strong></td><td><em>Lin practices listening on weekdays.</em></td><td>Singular <em>Lin</em> takes singular <em>practices</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="q-p04"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section id="p05" class="page">
+        <div class="card card-sky">
+          <span class="tag tag-sky">PAGE 5 OF 15 • ENG 040–055 (ELEMENTARY TO PRE-INTERMEDIATE)</span>
+          <h2>ENG 040–055: Prepositional Phrases, Agreement &amp; Cause/Contrast</h2>
+          <p class="cn-hint">中文提示：初级到准中级阶段（ENG 040–055）重点看穿介词短语修饰语，找准真正的主语和逻辑连接词。</p>
+          <div class="sub-panel">
+            <h3>Spotting Middle Modifiers</h3>
+            <p>In <em>"The box of old notebooks <strong>is</strong> on the shelf,"</em> the word closest to the verb is <em>notebooks</em>, but the head noun is <em>The box</em> (singular).</p>
+          </div>
+          <div id="q-p05"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 6 -->
+      <section id="p06" class="page">
+        <div class="card card-warm">
+          <span class="tag tag-warm">PAGE 6 OF 15 • ENG 060–070+ (UPPER-INTERMEDIATE / PRE-CET-4)</span>
+          <h2>ENG 060–070+: Context Clues, Nuance &amp; Eliminating Traps</h2>
+          <p class="cn-hint">中文提示：中高阶与四级衔接阶段（ENG 060–070+）重点训练语境猜词、语气辨析和排除绝对化干扰项。</p>
+          <div class="sub-panel">
+            <h3>Bridge Habits for CET-4 Phase 1</h3>
+            <ul>
+              <li><strong>Contrast Shifts:</strong> Words like <em>although, whereas, instead</em> often signal a pivot from background to main point.</li>
+              <li><strong>Scope Precision:</strong> Distinguish <em>may/often/tend to</em> from absolute claims like <em>must/always/all</em>.</li>
+            </ul>
+          </div>
+          <div id="q-p06"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 7 -->
+      <section id="p07" class="page">
+        <div class="card card-sky">
+          <span class="tag tag-sky">PAGE 7 OF 15 • INTERESTING READINGS &amp; COMPREHENSION</span>
+          <h2>Reading Passages &amp; Comprehension Checks</h2>
+          <p class="cn-hint">中文提示：阅读理解专页——先抓主旨与转折，再核对细节依据。</p>
+
+          <div class="sub-panel">
+            <h3>Passage 1: Why Short Breaks Beat Exhaustion</h3>
+            <p>Many students sit at their desks for four hours straight, hoping long hours alone will guarantee memory. Yet mental stamina drops when attention stays locked on one task without rest. Stepping away for seven minutes to stretch, drink water, or look out a window helps clear cognitive fatigue so the next block of reading stays sharp.</p>
+            <div id="q-p07a"></div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Passage 2: How Shared Checklists Reduce Small Errors</h3>
+            <p>Even experienced teams overlook routine steps when rushing. A simple three-item checklist—checking file names, dates, and attachments—catches careless slips before sending work out. It takes less than a minute and prevents avoidable rework.</p>
+            <div id="q-p07b"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 8 -->
+      <section id="p08" class="page">
+        <div class="card card-mint">
+          <span class="tag tag-mint">PAGE 8 OF 15 • SHORT QUIZZES &amp; FULL OPTION KEYS</span>
+          <h2>Short Practice Quiz (With Full Option-by-Option Keys)</h2>
+          <p class="cn-hint">中文提示：短测验专页——点击任意选项即可查看每项正确或错误的具体原因。</p>
+          <div id="q-p08"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 9 -->
+      <section id="p09" class="page">
+        <div class="card card-warm">
+          <span class="tag tag-warm">PAGE 9 OF 15 • 5 INTERACTIVE GAMES ARCADE</span>
+          <h2>5 Fun Learning Games</h2>
+          <p class="cn-hint">中文提示：5款互动小游戏——连接词配对、句子完整度侦探、词根连连看、绝对词排雷、逻辑推理快答。</p>
+
+          <div class="sub-panel">
+            <h3>Game 1: Connector &amp; Meaning Matcher</h3>
+            <p>Select a cue on the left, then select its role on the right.</p>
+            <div class="grid-2">
+              <div id="g1-left" class="match-col"></div>
+              <div id="g1-right" class="match-col"></div>
+            </div>
+            <div id="g1-fb" class="fb" style="display:none;"></div>
+            <button type="button" class="action-btn ghost" onclick="initGame1()">Reset Game 1</button>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Game 2: Sentence vs. Fragment Detective</h3>
+            <div id="q-g2"></div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Game 3: Prefix &amp; Stem Decoder</h3>
+            <div id="q-g3"></div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Game 4: Extreme-Word Trap Defuser</h3>
+            <div id="q-g4"></div>
+          </div>
+
+          <div class="sub-panel">
+            <h3>Game 5: Logic Clue Rapid Check</h3>
+            <div id="q-g5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 10 -->
+      <section id="p10" class="page">
+        <div class="card card-plum">
+          <span class="tag tag-plum">PAGE 10 OF 15 • DEEP THINKING &amp; CRITICAL THINKING</span>
+          <h2>Deep Thinking &amp; Critical Evaluation</h2>
+          <p class="cn-hint">中文提示：深度与批判性思维——区分“事实/观察”、“解释/原因”与“价值判断/建议”。</p>
+          <div class="grid-2">
+            <div class="sub-panel">
+              <h3>Critical Thinking Checklist</h3>
+              <ul>
+                <li><strong>Claim:</strong> What exact statement is being made?</li>
+                <li><strong>Support:</strong> What evidence or reason backs it up?</li>
+                <li><strong>Unstated Assumption:</strong> What must be true for the link to hold?</li>
+                <li><strong>Alternative View:</strong> Could another explanation fit the same facts?</li>
+              </ul>
+            </div>
+            <div class="sub-panel">
+              <h3>Avoiding Quick Jumps</h3>
+              <p>A popular opinion is not automatically accurate evidence, and a complex problem rarely has a single one-word cause.</p>
+            </div>
+          </div>
+          <div id="q-p10"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 11 -->
+      <section id="p11" class="page">
+        <div class="card card-sky">
+          <span class="tag tag-sky">PAGE 11 OF 15 • 5W1H &amp; ENGLISH AS A SYSTEM</span>
+          <h2>Why / How / Where / When / What &amp; English as an Interlocking System</h2>
+          <p class="cn-hint">中文提示：用“什么/如何/为什么/何时/何地”拆解句子与文章，把英语看作相互配合的系统。</p>
+          <table>
+            <thead>
+              <tr><th>Lens</th><th>Core Question</th><th>How It Helps You Read &amp; Write</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>WHAT</strong></td><td>What is the main topic, action, or claim?</td><td>Prevents getting lost in side details.</td></tr>
+              <tr><td><strong>HOW</strong></td><td>How does the process or mechanism work?</td><td>Clarifies steps, causes, and methods.</td></tr>
+              <tr><td><strong>WHY</strong></td><td>Why does this matter or happen?</td><td>Separates reasons from mere descriptions.</td></tr>
+              <tr><td><strong>WHEN</strong></td><td>When does this apply or change?</td><td>Tracks time shifts and conditions.</td></tr>
+              <tr><td><strong>WHERE</strong></td><td>Where or in what context does it hold?</td><td>Checks scope and limits.</td></tr>
+            </tbody>
+          </table>
+          <div id="q-p11"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 12 -->
+      <section id="p12" class="page">
+        <div class="card card-plum">
+          <span class="tag tag-plum">PAGE 12 OF 15 • FORMAL &amp; EVERYDAY LOGIC</span>
+          <h2>Logic Games, Conditions &amp; Reasoning Patterns</h2>
+          <p class="cn-hint">中文提示：逻辑推理专页——理清条件关系、必要与充分条件以及常见推理谬误。</p>
+          <div class="sub-panel">
+            <h3>Condition vs. Guarantee</h3>
+            <p>If <em>"Practice every day"</em> helps build fluency, doing one practice session does not guarantee perfection overnight—nor does missing one day erase everything you learned.</p>
+          </div>
+          <div id="q-p12"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 13 -->
+      <section id="p13" class="page">
+        <div class="card card-rose">
+          <span class="tag tag-rose">PAGE 13 OF 15 • REVERSE ARGUMENTS &amp; DEBATE</span>
+          <h2>Reverse Arguments &amp; Structured Debate Rebuttals</h2>
+          <p class="cn-hint">中文提示：反向论证与辩论专页——先复述对方观点，再检验前提、范围与反例，保持理性清晰。</p>
+          <div class="grid-2">
+            <div class="sub-panel">
+              <h3>Reverse Argument Moves</h3>
+              <ul>
+                <li>Invert the statement and test what evidence would support the opposite.</li>
+                <li>Flip direction: ask if the effect could happen without the proposed cause.</li>
+              </ul>
+            </div>
+            <div class="sub-panel">
+              <h3>Calm Debate Structure</h3>
+              <ul>
+                <li>State the other side accurately first (fairness builds clarity).</li>
+                <li>Point out the exact gap in evidence or scope.</li>
+                <li>Offer a concrete counter-example or condition.</li>
+              </ul>
+            </div>
+          </div>
+          <div id="q-p13"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 14 -->
+      <section id="p14" class="page">
+        <div class="card card-plum">
+          <span class="tag tag-plum">PAGE 14 OF 15 • MATHEMATICS FOR UNDERSTANDING ENGLISH</span>
+          <h2>Math Concepts That Clarify English (Sets, Boolean Logic, Quantifiers &amp; Slots)</h2>
+          <p class="cn-hint">中文提示：用数学思维理解英语——集合与子集、布尔逻辑（与/或/非）、量词范围与公式化槽位。</p>
+          <table>
+            <thead>
+              <tr><th>Math Idea</th><th>English Meaning</th><th>Watch Out For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Set &amp; Subset</strong></td><td><em>All reading</em> vs. <em>CET-4 reading</em></td><td>A subset rule is not always true for the whole set.</td></tr>
+              <tr><td><strong>Boolean AND / OR</strong></td><td><em>Both A and B</em> vs. <em>A or B</em></td><td>Negating <em>"both A and B"</em> only requires one part to fail.</td></tr>
+              <tr><td><strong>Quantifiers</strong></td><td><em>Some</em> (&ge;1), <em>most</em> (&gt;50%), <em>all</em> (100%)</td><td>Never upgrade <em>some</em> or <em>often</em> into <em>all</em> or <em>always</em>.</td></tr>
+              <tr><td><strong>Slot Structure</strong></td><td><code>[Subject] + [Verb] + [Complement]</code></td><td>Check part of speech and role before choosing.</td></tr>
+            </tbody>
+          </table>
+          <div id="q-p14"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 15 -->
+      <section id="p15" class="page">
+        <div class="card card-mint">
+          <span class="tag tag-mint">PAGE 15 OF 15 • ACCESSIBILITY, DISCLAIMERS &amp; ZERO DATA</span>
+          <h2>WCAG Accessibility, Disclaimers &amp; Zero Data Collection</h2>
+          <p class="cn-hint">中文提示：无障碍设计、免责声明与零数据收集说明。</p>
+          <ul>
+            <li><strong>Accessibility &amp; Calm Design:</strong> High-contrast text, clear focus rings, keyboard-accessible buttons, optional calm warm-paper mode, extra-large text toggle, and full-page Chinese translation / hints.</li>
+            <li><strong>Volunteer &amp; Non-Profit:</strong> Free volunteer non-profit educational hub with no affiliation with Linyi University, any company/employer, or CET-4.</li>
+            <li><strong>Zero Data Collection:</strong> No cookies, localStorage, sessionStorage, forms, or tracking scripts.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap" style="padding-bottom:0;">
+      <strong>Notice:</strong> Free volunteer non-profit study site. Not affiliated with Linyi University, any company, or CET-4. Zero data collected.
+      <span class="cn-hint">中文提示：免费公益志愿学习网站，与临沂大学、任何企业或四六级无隶属关系；零数据收集。</span>
+    </div>
+  </footer>
+
+  <script>
+    const CN_MAP = {
+      "1. Home & Self-Assess": "1. 首页与自测",
+      "2. Level Estimator": "2. 级别估算",
+      "3. 3 Core Pillars": "3. 三大支柱",
+      "4. ENG 020–035 (Beg)": "4. 020–035 入门",
+      "5. ENG 040–055 (Elem–Pre)": "5. 040–055 初中级",
+      "6. ENG 060–070+ (Bridge)": "6. 060–070+ 进阶",
+      "7. Readings & Comp": "7. 阅读理解",
+      "8. Mini Tests & Keys": "8. 短测验与解析",
+      "9. Games Arcade (5 Games)": "9. 五款互动游戏",
+      "10. Deep & Critical Think": "10. 深度与批判思维",
+      "11. 5W1H & English System": "11. 5W1H与英语系统",
+      "12. Logic & Traps": "12. 逻辑与陷阱",
+      "13. Reverse & Debate": "13. 反向论证与辩论",
+      "14. Math for English": "14. 数学思维解英语",
+      "15. Access & Privacy": "15. 无障碍与隐私"
+    };
+
+    const EST_ITEMS = [
+      {
+        q: "1. Pick the complete sentence:",
+        opts: [
+          { t: "Because the class started early.", v: 0 },
+          { t: "We read two short texts today.", v: 1 },
+          { t: "Walking slowly across the yard.", v: 0 }
+        ]
+      },
+      {
+        q: "2. 'The list of new words ______ clear.' Choose the verb:",
+        opts: [
+          { t: "is (matches singular 'list')", v: 1 },
+          { t: "are", v: 0 },
+          { t: "being", v: 0 }
+        ]
+      },
+      {
+        q: "3. 'Although it was cold, he kept practicing.' What does 'although' show?",
+        opts: [
+          { t: "A contrast between condition and action", v: 1 },
+          { t: "A mathematical sum", v: 0 },
+          { t: "A file extension", v: 0 }
+        ]
+      },
+      {
+        q: "4. Which choice avoids an extreme trap?",
+        opts: [
+          { t: "Steady review often supports steady progress.", v: 1 },
+          { t: "Every person always gets 100% with zero effort.", v: 0 },
+          { t: "No learner has ever improved.", v: 0 }
+        ]
+      },
+      {
+        q: "5. In 'A AND B', when is the combined condition true?",
+        opts: [
+          { t: "When both A and B are true", v: 1 },
+          { t: "Only when A is false", v: 0 },
+          { t: "Whenever B is ignored", v: 0 }
+        ]
+      }
+    ];
+
+    const MCQS = [
+      {
+        host: "q-p04",
+        badge: "ENG 020–035 • Clause Check",
+        q: "Which option is a complete sentence?",
+        opts: [
+          { l: "A. They finish their warm-up notes quickly.", ok: true, r: "Has subject 'They' and finite verb 'finish'." },
+          { l: "B. When they finish their warm-up notes.", ok: false, r: "Starts with 'When'—a dependent clause needing a main clause." },
+          { l: "C. Warm-up notes on the desk.", ok: false, r: "Noun phrase with no finite verb." }
+        ]
+      },
+      {
+        host: "q-p04",
+        badge: "ENG 020–035 • Verb Choice",
+        q: "Please ______ the key word before answering.",
+        opts: [
+          { l: "A. underline", ok: true, r: "Fits marking key words in text." },
+          { l: "B. loudly", ok: false, r: "Adverb, not a verb." },
+          { l: "C. window", ok: false, r: "Noun that does not fit the action." }
+        ]
+      },
+      {
+        host: "q-p05",
+        badge: "ENG 040–055 • Agreement",
+        q: "The pile of review sheets ______ neat and organized.",
+        opts: [
+          { l: "A. is", ok: true, r: "Singular subject 'The pile' takes 'is', even with plural 'sheets' nearby." },
+          { l: "B. are", ok: false, r: "Confuses plural 'sheets' with singular subject 'The pile'." },
+          { l: "C. be", ok: false, r: "Uninflected base form does not fit here." }
+        ]
+      },
+      {
+        host: "q-p05",
+        badge: "ENG 040–055 • Connector",
+        q: "The rain stopped; ______, we went for a brisk walk.",
+        opts: [
+          { l: "A. therefore", ok: true, r: "Shows a natural result after the rain stopped." },
+          { l: "B. unless", ok: false, r: "Expresses a condition, not a result here." },
+          { l: "C. scarcely", ok: false, r: "Does not link the two clauses logically." }
+        ]
+      },
+      {
+        host: "q-p06",
+        badge: "ENG 060–070+ • Inference",
+        q: "If a writer says 'Vocabulary lists help at first, yet reading in context builds real flexibility', what is the main point?",
+        opts: [
+          { l: "A. Reading in context adds flexibility beyond basic word lists.", ok: true, r: "Accurately captures the contrast and main point." },
+          { l: "B. Word lists can never be seen by anyone.", ok: false, r: "Overstates the claim." },
+          { l: "C. Context removes the need to read.", ok: false, r: "Contradicts the text." }
+        ]
+      },
+      {
+        host: "q-p07a",
+        badge: "Passage 1 • Comprehension",
+        q: "According to Passage 1, why do short breaks help?",
+        opts: [
+          { l: "A. They ease mental fatigue so the next study block stays sharper.", ok: true, r: "Directly supported by the passage." },
+          { l: "B. They replace all reading.", ok: false, r: "Not stated." },
+          { l: "C. Because sitting for four hours never tires the mind.", ok: false, r: "Contradicts the passage." }
+        ]
+      },
+      {
+        host: "q-p07b",
+        badge: "Passage 2 • Comprehension",
+        q: "What role does the three-item checklist play in Passage 2?",
+        opts: [
+          { l: "A. It catches small careless errors quickly before sending work.", ok: true, r: "Matches the passage's explanation." },
+          { l: "B. It takes hours to complete.", ok: false, r: "Passage says under a minute." },
+          { l: "C. It replaces checking details.", ok: false, r: "It helps check details." }
+        ]
+      },
+      {
+        host: "q-p08",
+        badge: "Mini Quiz • Accuracy",
+        q: "Which statement is the safest summary of a careful study habit?",
+        opts: [
+          { l: "A. Consistent short sessions often build steadier recall than last-minute cramming.", ok: true, r: "Balanced and evidence-grounded." },
+          { l: "B. Every single learner gets identical scores on every test.", ok: false, r: "Extreme generalization." },
+          { l: "C. Reviewing mistakes never helps.", ok: false, r: "False." }
+        ]
+      },
+      {
+        host: "q-g2",
+        badge: "Game 2 • Sentence vs. Fragment",
+        q: "Spot the complete sentence:",
+        opts: [
+          { l: "A. Clear notes save time during review.", ok: true, r: "Complete subject + verb + object." },
+          { l: "B. After reviewing the first two pages.", ok: false, r: "Incomplete clause." },
+          { l: "C. A very long list of words.", ok: false, r: "Fragment." }
+        ]
+      },
+      {
+        host: "q-g3",
+        badge: "Game 3 • Word Parts",
+        q: "What does 'export' literally suggest from its parts ('ex-' out + 'port' carry)?",
+        opts: [
+          { l: "A. Carrying goods out (to another place/market)", ok: true, r: "'Ex-' (out) + 'port' (carry)." },
+          { l: "B. Sleeping inside a train", ok: false, r: "Unrelated." },
+          { l: "C. Deleting a keyboard", ok: false, r: "Unrelated." }
+        ]
+      },
+      {
+        host: "q-g4",
+        badge: "Game 4 • Trap Defuser",
+        q: "Which option is an extreme distractor to avoid?",
+        opts: [
+          { l: "A. 'This method guarantees 100% success for all people in all cases.'", ok: true, r: "Extreme '100% / all / all' is a classic trap." },
+          { l: "B. 'This method can help learners organize key points.'", ok: false, r: "Measured and realistic." },
+          { l: "C. 'Results may vary by study habit.'", ok: false, r: "Reasonable." }
+        ]
+      },
+      {
+        host: "q-g5",
+        badge: "Game 5 • Logic Check",
+        q: "If a rule says 'Show your ID OR have a guest pass', you can enter when:",
+        opts: [
+          { l: "A. You have an ID, or a guest pass, or both", ok: true, r: "Inclusive 'OR' is satisfied if at least one condition holds." },
+          { l: "B. You have neither an ID nor a guest pass", ok: false, r: "Neither condition is met." },
+          { l: "C. You only guess a number", ok: false, r: "Not a valid pass/ID." }
+        ]
+      },
+      {
+        host: "q-p10",
+        badge: "Deep Thinking • Assumption Check",
+        q: "When evaluating an argument, checking 'unstated assumptions' means asking:",
+        opts: [
+          { l: "A. What hidden belief connects the evidence to the conclusion?", ok: true, r: "Uncovers hidden premises." },
+          { l: "B. How many commas are on the page", ok: false, r: "Surface detail, not logical structure." },
+          { l: "C. Who spoke loudest", ok: false, r: "Volume is not logic." }
+        ]
+      },
+      {
+        host: "q-p11",
+        badge: "5W1H & System • Lens Check",
+        q: "Which question best explores the mechanism of a change?",
+        opts: [
+          { l: "A. HOW does this step lead to the next step?", ok: true, r: "'How' targets process and mechanism." },
+          { l: "B. Which color is the font?", ok: false, r: "Not a mechanism question." },
+          { l: "C. None of the above", ok: false, r: "'How' directly asks how something works." }
+        ]
+      },
+      {
+        host: "q-p12",
+        badge: "Logic • Negation",
+        q: "If 'It is NOT true that both X and Y happened', what follows?",
+        opts: [
+          { l: "A. At least one of X or Y did not happen.", ok: true, r: "De Morgan / boolean negation of (X AND Y) is (NOT X OR NOT Y)." },
+          { l: "B. Neither X nor Y ever existed in history.", ok: false, r: "Too broad." },
+          { l: "C. Both X and Y definitely happened.", ok: false, r: "Contradicts the negation." }
+        ]
+      },
+      {
+        host: "q-p13",
+        badge: "Reverse & Debate • Fairness",
+        q: "In a constructive debate, why restate the opposing view fairly first?",
+        opts: [
+          { l: "A. It shows you understand the actual claim before addressing its limits or evidence.", ok: true, r: "Prevents straw-man arguments and sharpens debate." },
+          { l: "B. So you never have to give reasons", ok: false, r: "Reasons still matter." },
+          { l: "C. To interrupt the other speaker", ok: false, r: "Unhelpful." }
+        ]
+      },
+      {
+        host: "q-p14",
+        badge: "Math-English • Sets & Quantifiers",
+        q: "If 'Some students' join a club, does that prove 'All students' joined?",
+        opts: [
+          { l: "A. No—'some' means at least one/a part, not the entire set.", ok: true, r: "Quantifier precision prevents overgeneralizing." },
+          { l: "B. Yes—'some' always equals 100%.", ok: false, r: "Incorrect." },
+          { l: "C. No—'some' always means zero.", ok: false, r: "Incorrect." }
+        ]
+      }
+    ];
+
+    const G1_PAIRS = [
+      { id: "c1", l: "however / on the other hand", r: "Signals contrast or a shift in idea" },
+      { id: "c2", l: "therefore / consequently", r: "Signals a result or conclusion" },
+      { id: "c3", l: "for example / such as", r: "Introduces concrete examples" },
+      { id: "c4", l: "although / even though", r: "Pairs a concession with a main point" }
+    ];
+
+    let selLeft = null;
+    let matchedCount = 0;
+
+    function goPage(pid) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.p === pid));
+      document.querySelectorAll("section.page").forEach((s) => s.classList.toggle("active", s.id === pid));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleChineseMode() {
+      const btn = document.getElementById("cn-toggle-btn");
+      const active = btn.getAttribute("aria-pressed") === "true";
+      const next = !active;
+      btn.setAttribute("aria-pressed", String(next));
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const key = b.dataset.orig || b.textContent.trim();
+        b.dataset.orig = key;
+        b.textContent = next && CN_MAP[key] ? CN_MAP[key] : key;
+      });
+
+      document.querySelectorAll(".cn-hint").forEach((el) => {
+        el.style.outline = next ? "2px solid #15803d" : "none";
+      });
+    }
+
+    function toggleCalmMode() {
+      const btn = document.getElementById("calm-toggle-btn");
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      document.body.classList.toggle("calm-mode", next);
+    }
+
+    function toggleExtraLargeFont() {
+      const btn = document.getElementById("font-toggle-btn");
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      document.body.style.fontSize = next ? "21px" : "19px";
+    }
+
+    function renderEstimator() {
+      const host = document.getElementById("est-questions");
+      host.innerHTML = "";
+      EST_ITEMS.forEach((item, i) => {
+        const box = document.createElement("div");
+        box.className = "sub-panel";
+        box.innerHTML = `<strong>${item.q}</strong>`;
+        item.opts.forEach((o, j) => {
+          const lbl = document.createElement("label");
+          lbl.style.display = "block";
+          lbl.style.marginTop = "0.35rem";
+          lbl.style.cursor = "pointer";
+          lbl.innerHTML = `<input type="radio" name="est_${i}" value="${o.v}" /> ${o.t}`;
+          box.appendChild(lbl);
+        });
+        host.appendChild(box);
+      });
+    }
+
+    function calcEstimate() {
+      let score = 0;
+      let count = 0;
+      EST_ITEMS.forEach((_, i) => {
+        const picked = document.querySelector(`input[name="est_${i}"]:checked`);
+        if (picked) {
+          count += 1;
+          score += Number(picked.value);
+        }
+      });
+      const out = document.getElementById("est-output");
+      out.style.display = "block";
+      if (count < EST_ITEMS.length) {
+        out.innerHTML = `<span class="bad">Please answer all 5 questions</span> (${count}/${EST_ITEMS.length} answered).`;
+        return;
+      }
+      let msg = "Suggested starting page: <strong>Page 4 (ENG 020–035 Beginner)</strong>.";
+      let page = "p04";
+      if (score >= 2 && score <= 3) {
+        msg = "Suggested starting page: <strong>Page 5 (ENG 040–055 Elem–Pre-Int)</strong>.";
+        page = "p05";
+      } else if (score >= 4) {
+        msg = "Suggested starting page: <strong>Page 6 (ENG 060–070+ Bridge)</strong> or <strong>Page 14 (Math for English)</strong>.";
+        page = "p06";
+      }
+      out.innerHTML = `<div><strong>Score: ${score} / 5</strong> — ${msg}</div><button type="button" class="action-btn" onclick="goPage('${page}')">Go to Suggested Page</button>`;
+    }
+
+    function resetEstimate() {
+      document.querySelectorAll('#est-questions input[type="radio"]').forEach((r) => (r.checked = false));
+      const out = document.getElementById("est-output");
+      out.style.display = "none";
+      out.innerHTML = "";
+    }
+
+    function renderMCQs() {
+      MCQS.forEach((item) => {
+        const host = document.getElementById(item.host);
+        if (!host) return;
+        const box = document.createElement("div");
+        box.className = "sub-panel";
+        box.innerHTML = `<span class="tag tag-sky">${item.badge}</span><div><strong>${item.q}</strong></div>`;
+
+        const fb = document.createElement("div");
+        fb.className = "fb";
+        fb.style.display = "none";
+
+        item.opts.forEach((o) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = o.l;
+          btn.addEventListener("click", () => {
+            box.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("right", "wrong"));
+            btn.classList.add(o.ok ? "right" : "wrong");
+
+            const allReasons = item.opts
+              .map((x) => `<div>${x.ok ? '<span class="ok">✔ Correct</span>' : '<span class="bad">✘ Not ideal</span>'} — <strong>${x.l}</strong>: ${x.r}</div>`)
+              .join("");
+
+            fb.style.display = "block";
+            fb.innerHTML = `
+              <div>${o.ok ? '<span class="ok">Nice job!</span>' : '<span class="bad">Good try—check the breakdown below:</span>'}</div>
+              <hr style="border:0;border-top:1px solid var(--border);margin:0.55rem 0;" />
+              ${allReasons}
+            `;
+          });
+          box.appendChild(btn);
+        });
+
+        box.appendChild(fb);
+        host.appendChild(box);
+      });
+    }
+
+    function initGame1() {
+      selLeft = null;
+      matchedCount = 0;
+      const lCol = document.getElementById("g1-left");
+      const rCol = document.getElementById("g1-right");
+      const fb = document.getElementById("g1-fb");
+      lCol.innerHTML = "";
+      rCol.innerHTML = "";
+      fb.style.display = "none";
+
+      const rightShuffled = [...G1_PAIRS].sort(() => Math.random() - 0.5);
+
+      G1_PAIRS.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tile";
+        b.textContent = p.l;
+        b.dataset.id = p.id;
+        b.addEventListener("click", () => {
+          if (b.classList.contains("matched")) return;
+          lCol.querySelectorAll(".tile").forEach((x) => x.classList.remove("sel"));
+          b.classList.add("sel");
+          selLeft = p.id;
+        });
+        lCol.appendChild(b);
+      });
+
+      rightShuffled.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tile";
+        b.textContent = p.r;
+        b.dataset.id = p.id;
+        b.addEventListener("click", () => {
+          if (b.classList.contains("matched") || !selLeft) return;
+          const leftBtn = lCol.querySelector(`[data-id="${selLeft}"]`);
+          fb.style.display = "block";
+          if (selLeft === p.id) {
+            leftBtn.classList.remove("sel");
+            leftBtn.classList.add("matched");
+            b.classList.add("matched");
+            matchedCount += 1;
+            selLeft = null;
+            fb.innerHTML =
+              matchedCount === G1_PAIRS.length
+                ? `<span class="ok">All ${G1_PAIRS.length} pairs matched!</span>`
+                : `<span class="ok">Matched!</span> (${matchedCount}/${G1_PAIRS.length})`;
+          } else {
+            fb.innerHTML = `<span class="bad">Not a pair.</span> Try matching the meaning role again.`;
+          }
+        });
+        rCol.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => goPage(b.dataset.p));
+    });
+
+    renderEstimator();
+    renderMCQs();
+    initGame1();
+  </script>
+</body>
+</html>
