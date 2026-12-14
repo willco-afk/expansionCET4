@@ -4,41 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>CET-4 Phase 1 &amp; Thinking Hub — 15 Accessible Pages (ENG 020–070+)</title>
+  <title>CET-4 Phase 1, Self-Discovery &amp; Thinking Hub — Linyi Sophomore Edition</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-glow-1: rgba(56, 189, 248, 0.14);
-      --bg-glow-2: rgba(168, 85, 247, 0.14);
-      --surface: rgba(17, 24, 39, 0.86);
-      --surface-alt: rgba(30, 41, 59, 0.78);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --sage: #34d399;
-      --sage-soft: rgba(52, 211, 153, 0.14);
-      --warm: #fbbf24;
-      --warm-soft: rgba(251, 191, 36, 0.14);
-      --plum: #c084fc;
-      --plum-soft: rgba(192, 132, 252, 0.14);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.14);
-      --focus: #2dd4bf;
-      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    body.calm-mode {
-      --bg: #f6f4ef;
-      --bg-glow-1: rgba(20, 184, 166, 0.10);
-      --bg-glow-2: rgba(59, 130, 246, 0.08);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-alt: #efece4;
+      --bg: #f5f8fc;
+      --bg-glow-1: rgba(2, 132, 199, 0.15);
+      --bg-glow-2: rgba(109, 40, 217, 0.13);
+      --bg-glow-3: rgba(5, 150, 105, 0.11);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-alt: #eef3f9;
+      --surface-elev: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.14);
       --accent: #0284c7;
       --accent-2: #4f46e5;
       --accent-soft: rgba(2, 132, 199, 0.11);
@@ -47,11 +25,25 @@
       --warm: #b45309;
       --warm-soft: rgba(217, 119, 6, 0.13);
       --plum: #7c3aed;
-      --plum-soft: rgba(124, 58, 237, 0.12);
+      --plum-soft: rgba(124, 58, 237, 0.11);
       --rose: #e11d48;
       --rose-soft: rgba(225, 29, 72, 0.11);
       --focus: #0d9488;
-      --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.09);
+      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    body.calm-mode {
+      --bg: #f6f3ec;
+      --bg-glow-1: rgba(13, 148, 136, 0.11);
+      --bg-glow-2: rgba(79, 70, 229, 0.09);
+      --bg-glow-3: rgba(180, 83, 9, 0.08);
+      --surface: rgba(255, 253, 249, 0.95);
+      --surface-alt: #ede8dc;
+      --surface-elev: #fffdf9;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: rgba(28, 25, 23, 0.15);
+      --shadow: 0 12px 28px -12px rgba(28, 25, 23, 0.10);
     }
 
     * { box-sizing: border-box; }
@@ -63,8 +55,9 @@
       line-height: 1.72;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
-        radial-gradient(circle at 88% 12%, var(--bg-glow-2), transparent 44%);
+        radial-gradient(circle at 10% 6%, var(--bg-glow-1), transparent 40%),
+        radial-gradient(circle at 88% 10%, var(--bg-glow-2), transparent 42%),
+        radial-gradient(circle at 50% 95%, var(--bg-glow-3), transparent 45%);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
@@ -79,56 +72,47 @@
       left: -9999px;
       top: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101d;
+      color: #ffffff;
       padding: 0.7rem 1.1rem;
       font-weight: 800;
-      z-index: 100;
+      z-index: 200;
       text-decoration: none;
       border-radius: 999px;
     }
-    .skip-link:focus {
-      left: 0.85rem;
-      top: 0.85rem;
-    }
+    .skip-link:focus { left: 0.85rem; top: 0.85rem; }
 
     header {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 37, 84, 0.88) 55%, rgba(49, 25, 92, 0.88));
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #f5f3ff 100%);
       border-bottom: 1px solid var(--border);
-      padding: 1.65rem 1rem 1.35rem;
+      padding: 1.5rem 1rem 1.25rem;
       backdrop-filter: blur(14px);
     }
 
     body.calm-mode header {
-      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #eef2ff 100%);
+      background: linear-gradient(135deg, #fffdf9 0%, #f6f3ec 65%, #f0fdf4 100%);
     }
 
     .wrap {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 1rem 3.2rem;
+      padding: 0 1rem 3.5rem;
     }
 
     h1 {
       margin: 0.45rem 0 0.55rem;
-      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
-      font-weight: 800;
+      font-size: clamp(1.85rem, 3.3vw, 2.5rem);
+      font-weight: 850;
       letter-spacing: -0.025em;
       line-height: 1.18;
-      background: linear-gradient(90deg, var(--text) 0%, var(--accent) 65%, var(--plum) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    body.calm-mode h1 {
-      background: linear-gradient(90deg, #0f172a 0%, #0284c7 70%, #6d28d9 100%);
+      background: linear-gradient(90deg, #0f172a 0%, #0284c7 62%, #6d28d9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     h2 {
       margin-top: 0;
-      font-size: 1.55rem;
-      font-weight: 750;
+      font-size: 1.5rem;
+      font-weight: 780;
       letter-spacing: -0.015em;
       line-height: 1.3;
       color: var(--accent);
@@ -136,45 +120,46 @@
 
     h3 {
       margin-top: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 720;
       line-height: 1.35;
       color: var(--text);
     }
 
-    p { margin: 0 0 0.85rem; }
-    ul, ol { margin: 0.4rem 0 1rem 1.4rem; }
-    li { margin-bottom: 0.45rem; }
+    p { margin: 0 0 0.8rem; }
+    ul, ol { margin: 0.35rem 0 0.95rem 1.35rem; }
+    li { margin-bottom: 0.42rem; }
 
     .subtitle {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       color: var(--muted);
-      margin-bottom: 1.05rem;
-      max-width: 78ch;
+      margin-bottom: 0.95rem;
+      max-width: 86ch;
     }
 
     .top-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.6rem;
       align-items: center;
-      margin-bottom: 0.95rem;
+      margin-bottom: 0.9rem;
     }
 
     .ctrl-btn {
-      background: var(--surface-alt);
+      background: var(--surface-elev);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.55rem 1.05rem;
-      font-size: 0.94rem;
+      padding: 0.52rem 1.0rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
     }
     .ctrl-btn:hover {
       border-color: var(--accent);
+      background: var(--accent-soft);
       transform: translateY(-1px);
     }
     .ctrl-btn.primary {
@@ -185,29 +170,29 @@
     .ctrl-btn[aria-pressed="true"] {
       background: var(--sage);
       border-color: var(--sage);
-      color: #04150d;
+      color: #ffffff;
     }
 
     .notice-box {
       background: var(--warm-soft);
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      border: 1px solid rgba(180, 83, 9, 0.35);
       border-left: 4px solid var(--warm);
       border-radius: 14px;
-      padding: 0.9rem 1.1rem;
-      font-size: 0.96rem;
+      padding: 0.85rem 1.05rem;
+      font-size: 0.94rem;
       color: var(--text);
     }
 
     .cn-hint {
-      display: inline-block;
-      margin-top: 0.3rem;
-      padding: 0.25rem 0.68rem;
-      border-radius: 999px;
+      display: block;
+      margin-top: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 10px;
       background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--accent);
-      font-size: 0.93rem;
-      font-weight: 600;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
     }
 
     nav.tabs {
@@ -215,12 +200,12 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: thin;
-      gap: 0.45rem;
-      padding: 0.7rem 0.55rem;
-      margin: 1rem 0 1.35rem;
+      gap: 0.4rem;
+      padding: 0.65rem 0.5rem;
+      margin: 0.95rem 0 0.85rem;
       position: sticky;
-      top: 0.45rem;
-      z-index: 30;
+      top: 0.4rem;
+      z-index: 40;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -234,11 +219,11 @@
       color: var(--muted);
       border: 1px solid transparent;
       border-radius: 999px;
-      padding: 0.48rem 0.85rem;
-      font-size: 0.9rem;
+      padding: 0.45rem 0.82rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
       white-space: nowrap;
     }
     .tab-btn:hover {
@@ -249,108 +234,145 @@
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      padding: 0.6rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .subtab-btn {
+      background: var(--surface-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .subtab-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .subtab-btn.active {
+      background: var(--sage);
+      color: #ffffff;
+      border-color: var(--sage);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
     }
 
     section.page { display: none; }
     section.page.active { display: block; }
 
+    .subpage-panel { display: none; }
+    .subpage-panel.active { display: block; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
+      padding: 1.45rem;
+      margin-bottom: 1.2rem;
       backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
     }
 
-    .card-mint { border-top: 3px solid var(--sage); }
-    .card-sky { border-top: 3px solid var(--accent); }
-    .card-warm { border-top: 3px solid var(--warm); }
-    .card-plum { border-top: 3px solid var(--plum); }
-    .card-rose { border-top: 3px solid var(--rose); }
+    .card-mint { border-top: 4px solid var(--sage); }
+    .card-sky { border-top: 4px solid var(--accent); }
+    .card-warm { border-top: 4px solid var(--warm); }
+    .card-plum { border-top: 4px solid var(--plum); }
+    .card-rose { border-top: 4px solid var(--rose); }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1rem;
     }
 
     .sub-panel {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 1.1rem;
+      padding: 1.05rem 1.15rem;
       margin-bottom: 1rem;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sub-panel:hover {
-      border-color: rgba(56, 189, 248, 0.42);
+      border-color: rgba(2, 132, 199, 0.42);
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
     }
 
     .tag {
       display: inline-block;
-      padding: 0.22rem 0.72rem;
+      padding: 0.2rem 0.68rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       border: 1px solid transparent;
     }
-    .tag-mint { background: var(--sage-soft); color: var(--sage); border-color: rgba(52, 211, 153, 0.3); }
-    .tag-sky { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
-    .tag-warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(251, 191, 36, 0.3); }
-    .tag-plum { background: var(--plum-soft); color: var(--plum); border-color: rgba(192, 132, 252, 0.3); }
-    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251, 113, 133, 0.3); }
+    .tag-mint { background: var(--sage-soft); color: var(--sage); border-color: rgba(5, 150, 105, 0.3); }
+    .tag-sky { background: var(--accent-soft); color: var(--accent); border-color: rgba(2, 132, 199, 0.3); }
+    .tag-warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(180, 83, 9, 0.3); }
+    .tag-plum { background: var(--plum-soft); color: var(--plum); border-color: rgba(124, 58, 237, 0.3); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(225, 29, 72, 0.3); }
 
     .action-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
       border: none;
-      border-radius: 12px;
-      padding: 0.65rem 1.15rem;
-      font-size: 0.96rem;
+      border-radius: 11px;
+      padding: 0.58rem 1.05rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      margin-right: 0.5rem;
-      margin-top: 0.45rem;
-      transition: transform 0.14s ease, filter 0.14s ease;
-      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.45);
+      margin-right: 0.45rem;
+      margin-top: 0.4rem;
+      transition: transform 0.13s ease, filter 0.13s ease;
+      box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.36);
     }
-    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
     .action-btn.green {
       background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.36);
     }
     .action-btn.ghost {
-      background: var(--surface);
+      background: var(--surface-elev);
       color: var(--text);
       border: 1px solid var(--border);
       box-shadow: none;
     }
-    .action-btn.ghost:hover { border-color: var(--accent); }
+    .action-btn.ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
 
     .opt-btn {
       display: block;
       width: 100%;
       text-align: left;
-      background: var(--surface);
+      background: var(--surface-elev);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.72rem 0.95rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.98rem;
+      border-radius: 11px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.13s ease;
     }
     .opt-btn:hover {
       border-color: var(--accent);
@@ -368,13 +390,13 @@
     }
 
     .fb {
-      margin-top: 0.7rem;
-      padding: 0.95rem 1.05rem;
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
       border-radius: 12px;
-      background: var(--surface);
+      background: var(--surface-elev);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      font-size: 0.96rem;
+      font-size: 0.93rem;
     }
 
     .ok { color: var(--sage); font-weight: 700; }
@@ -384,8 +406,9 @@
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      margin: 0.75rem 0 1rem;
-      font-size: 0.96rem;
+      margin: 0.7rem 0 0.95rem;
+      font-size: 0.94rem;
+      background: var(--surface-elev);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -393,31 +416,28 @@
     th, td {
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      padding: 0.68rem 0.8rem;
+      padding: 0.62rem 0.75rem;
       text-align: left;
       vertical-align: top;
     }
     th:last-child, td:last-child { border-right: none; }
     tr:last-child td { border-bottom: none; }
-    th { background: var(--surface-alt); color: var(--accent); font-weight: 700; }
+    th { background: var(--accent-soft); color: var(--text); font-weight: 700; }
 
-    .match-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .match-col { display: flex; flex-direction: column; gap: 0.5rem; }
     .tile {
-      padding: 0.72rem 0.9rem;
-      border-radius: 12px;
-      background: var(--surface);
+      padding: 0.65rem 0.85rem;
+      border-radius: 11px;
+      background: var(--surface-elev);
       border: 1px solid var(--border);
+      color: var(--text);
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.93rem;
       text-align: left;
-      transition: all 0.14s ease;
+      transition: all 0.13s ease;
     }
-    .tile:hover { border-color: var(--accent); }
-    .tile.sel {
-      border-color: var(--warm);
-      background: var(--warm-soft);
-      font-weight: 700;
-    }
+    .tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .tile.sel { border-color: var(--warm); background: var(--warm-soft); font-weight: 700; }
     .tile.matched {
       border-color: var(--sage);
       background: var(--sage-soft);
@@ -429,8 +449,8 @@
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 1.5rem 1rem 2.5rem;
-      font-size: 0.94rem;
+      padding: 1.4rem 1rem 2.4rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
   </style>
@@ -442,7 +462,7 @@
     <div class="wrap" style="padding-bottom:0;">
       <div class="top-controls" role="region" aria-label="Accessibility and language controls">
         <button type="button" id="cn-toggle-btn" class="ctrl-btn primary" aria-pressed="false" onclick="toggleChineseMode()">
-          Translate Full Page to Chinese / 切换全文中文
+          Highlight Chinese Guides / 突出中文提示
         </button>
         <button type="button" id="calm-toggle-btn" class="ctrl-btn" aria-pressed="false" onclick="toggleCalmMode()">
           Calm Warm Paper Theme / 护眼暖纸模式
@@ -452,751 +472,1219 @@
         </button>
       </div>
 
-      <span class="tag tag-sky">15 PAGES • ENG 020–070+ • CET-4 PHASE 1 FOUNDATION &amp; THINKING</span>
-      <h1>CET-4 Phase 1 &amp; Thinking Hub</h1>
+      <span class="tag tag-sky">15 SECTIONS × 5 SUB-PAGES = 75 FULL STUDY VIEWS • LINYI SOPHOMORE EDITION</span>
+      <h1>CET-4 Phase 1, Self-Discovery &amp; Thinking Hub</h1>
       <p class="subtitle">
-        Designed for calm focus, high contrast, WCAG accessibility, and step-by-step mastery—from quick self-assessment and 3 core pillars to 5 interactive games, deep thinking, logic, debate, and math-English reasoning.
-        <span class="cn-hint">中文提示：本学习中心共15个页面，涵盖水平自测、三大支柱、分级训练、阅读理解、5款互动游戏、深度思维、逻辑辩论与数学思维解英语。</span>
+        Comprehensive, anxiety-friendly preparation for Linyi University sophomores across all English levels—combining CET-4 Phase 1 foundations, self-exam tests with full option-by-option reasoning, interactive games, 5W1H &amp; system thinking, logic, debate, math-English reasoning, and self-discovery.
+        <span class="cn-hint">中文提示：面向临沂大学各英语水平大二学生的全面备考与思维成长中心——共15个大板块、75个子页面，包含自测题与逐项解析、互动小游戏、5W1H与系统思维、逻辑、辩论、数学思维解英语及自我认知。</span>
       </p>
 
       <div class="notice-box" role="note">
-        <strong>Volunteer &amp; Non-Profit / Zero-Data Notice:</strong> Free volunteer non-profit study site with <strong>no affiliation</strong> with Linyi University, any company/employer, or CET-4. <strong>Zero data collection:</strong> no cookies, local/session storage, forms, or tracking.
-        <span class="cn-hint">中文提示：免费公益志愿学习资源，与临沂大学、任何企业或四六级官方无隶属关系；零数据收集，不使用Cookie或本地存储。</span>
+        <strong>Volunteer &amp; Non-Profit / Zero-Data Notice:</strong> Free volunteer non-profit educational study resource with <strong>no affiliation</strong> with Linyi University, any employer/company, or official CET-4 testing bodies. <strong>Zero data collection:</strong> no cookies, local/session storage, forms, or tracking.
+        <span class="cn-hint">中文提示：免费公益志愿学习资源，与临沂大学、任何企业或四六级官方无隶属关系；零数据收集，不使用 Cookie、本地存储、表单或追踪脚本。</span>
       </div>
     </div>
   </header>
 
   <div class="wrap">
-    <nav class="tabs" aria-label="15 study pages">
-      <button type="button" class="tab-btn active" data-p="p01">1. Home &amp; Self-Assess</button>
-      <button type="button" class="tab-btn" data-p="p02">2. Level Estimator</button>
-      <button type="button" class="tab-btn" data-p="p03">3. 3 Core Pillars</button>
-      <button type="button" class="tab-btn" data-p="p04">4. ENG 020–035 (Beg)</button>
-      <button type="button" class="tab-btn" data-p="p05">5. ENG 040–055 (Elem–Pre)</button>
-      <button type="button" class="tab-btn" data-p="p06">6. ENG 060–070+ (Bridge)</button>
-      <button type="button" class="tab-btn" data-p="p07">7. Readings &amp; Comp</button>
-      <button type="button" class="tab-btn" data-p="p08">8. Mini Tests &amp; Keys</button>
-      <button type="button" class="tab-btn" data-p="p09">9. Games Arcade (5 Games)</button>
-      <button type="button" class="tab-btn" data-p="p10">10. Deep &amp; Critical Think</button>
-      <button type="button" class="tab-btn" data-p="p11">11. 5W1H &amp; English System</button>
-      <button type="button" class="tab-btn" data-p="p12">12. Logic &amp; Traps</button>
-      <button type="button" class="tab-btn" data-p="p13">13. Reverse &amp; Debate</button>
-      <button type="button" class="tab-btn" data-p="p14">14. Math for English</button>
-      <button type="button" class="tab-btn" data-p="p15">15. Access &amp; Privacy</button>
-    </nav>
-
-    <main id="main-content">
-      <!-- PAGE 1 -->
-      <section id="p01" class="page active">
-        <div class="card card-sky">
-          <span class="tag tag-sky">PAGE 1 OF 15 • WELCOME &amp; ANXIETY-FRIENDLY ROADMAP</span>
-          <h2>Welcome: Calm, Step-by-Step Progress</h2>
-          <p>You do not need to master everything in one sitting. Each page breaks learning into clear, bite-sized steps with low-pressure practice and full explanations.</p>
-          <p class="cn-hint">中文提示：无需一次学完所有内容。每个页面都采用清晰、低压力的分步设计，并附带完整解析。</p>
-          <div class="grid-3">
-            <div class="sub-panel">
-              <h3>Step A: Check Your Starting Point</h3>
-              <p>Use Page 2 (Level Estimator) to pick a comfortable starting tier without stress.</p>
-              <button type="button" class="action-btn" onclick="goPage('p02')">Open Level Estimator</button>
-            </div>
-            <div class="sub-panel">
-              <h3>Step B: Build Core Habits</h3>
-              <p>Explore Page 3 (3 Pillars) and Pages 4–6 (ENG 020 to ENG 070+).</p>
-              <button type="button" class="action-btn green" onclick="goPage('p03')">Open 3 Core Pillars</button>
-            </div>
-            <div class="sub-panel">
-              <h3>Step C: Play, Test &amp; Think Deeply</h3>
-              <p>Try 5 games on Page 9 or dive into Logic, Debate &amp; Math on Pages 10–14.</p>
-              <button type="button" class="action-btn ghost" onclick="goPage('p09')">Open 5 Games Arcade</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 2 -->
-      <section id="p02" class="page">
-        <div class="card card-mint">
-          <span class="tag tag-mint">PAGE 2 OF 15 • SELF-ASSESSMENT LEVEL ESTIMATOR</span>
-          <h2>Quick Level Estimator (ENG 020–070+)</h2>
-          <p>Answer these 5 calm check questions to estimate your current working level. Nothing is saved or recorded.</p>
-          <p class="cn-hint">中文提示：回答5道简短自测题，估算当前适合的起步级别，结果仅在当前页面显示。</p>
-          <div id="est-questions"></div>
-          <button type="button" class="action-btn green" onclick="calcEstimate()">Estimate My Level</button>
-          <button type="button" class="action-btn ghost" onclick="resetEstimate()">Reset Answers</button>
-          <div id="est-output" class="fb" style="display:none;"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 3 -->
-      <section id="p03" class="page">
-        <div class="card card-sky">
-          <span class="tag tag-sky">PAGE 3 OF 15 • THE 3 CORE PILLARS</span>
-          <h2>Pillar 1, Pillar 2 &amp; Pillar 3</h2>
-          <p class="cn-hint">中文提示：三大支柱——1. 高频词与词根词缀；2. 句子主干与语法槽位；3. 依据证据而非盲猜。</p>
-          <div class="grid-3">
-            <div class="sub-panel">
-              <span class="tag tag-mint">PILLAR 1 • VOCABULARY &amp; STEMS</span>
-              <h3>High-Utility Words &amp; Word Parts</h3>
-              <p>Learn core verbs, contrast connectors, and common stems/affixes first rather than rare dictionary words.</p>
-              <ul>
-                <li><em>port-</em> (carry): import, export, transport</li>
-                <li><em>struct-</em> (build): structure, construct</li>
-                <li><em>re-</em> (again/back): review, revise</li>
-              </ul>
-            </div>
-            <div class="sub-panel">
-              <span class="tag tag-sky">PILLAR 2 • SENTENCE SPINE</span>
-              <h3>Subject + Main Verb + Object</h3>
-              <p>Strip away long middle phrases (<em>in..., of..., which...</em>) to locate the true grammatical subject and verb.</p>
-              <ul>
-                <li>Find who/what performs the action.</li>
-                <li>Match verb number and tense to the true subject.</li>
-              </ul>
-            </div>
-            <div class="sub-panel">
-              <span class="tag tag-warm">PILLAR 3 • EVIDENCE OVER GUESSING</span>
-              <h3>Text Proof &amp; Distractor Checks</h3>
-              <p>Reject choices that add extreme words (<em>always, never, every, completely</em>) not supported by the text.</p>
-              <ul>
-                <li>Check why each wrong option fails.</li>
-                <li>Keep claims within safe evidence boundaries.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 4 -->
-      <section id="p04" class="page">
-        <div class="card card-mint">
-          <span class="tag tag-mint">PAGE 4 OF 15 • ENG 020–035 (BEGINNER FOUNDATION)</span>
-          <h2>ENG 020–035: Clear Clauses, Everyday Verbs &amp; Basic Time</h2>
-          <p class="cn-hint">中文提示：零基础与入门阶段（ENG 020–035）重点练完整句型、常见动词和基础时间/连接词。</p>
-          <div class="sub-panel">
-            <h3>Core Patterns at ENG 020–035</h3>
-            <table>
-              <thead>
-                <tr><th>Pattern</th><th>Example</th><th>Key Takeaway</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Subject + Verb + Object</strong></td><td><em>We review ten words every night.</em></td><td>A complete sentence needs a clear subject and finite verb.</td></tr>
-                <tr><td><strong>Simple Contrast</strong></td><td><em>It rained, but we walked home.</em></td><td><em>But</em> links two contrasting actions smoothly.</td></tr>
-                <tr><td><strong>Daily Routine Marker</strong></td><td><em>Lin practices listening on weekdays.</em></td><td>Singular <em>Lin</em> takes singular <em>practices</em>.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="q-p04"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 5 -->
-      <section id="p05" class="page">
-        <div class="card card-sky">
-          <span class="tag tag-sky">PAGE 5 OF 15 • ENG 040–055 (ELEMENTARY TO PRE-INTERMEDIATE)</span>
-          <h2>ENG 040–055: Prepositional Phrases, Agreement &amp; Cause/Contrast</h2>
-          <p class="cn-hint">中文提示：初级到准中级阶段（ENG 040–055）重点看穿介词短语修饰语，找准真正的主语和逻辑连接词。</p>
-          <div class="sub-panel">
-            <h3>Spotting Middle Modifiers</h3>
-            <p>In <em>"The box of old notebooks <strong>is</strong> on the shelf,"</em> the word closest to the verb is <em>notebooks</em>, but the head noun is <em>The box</em> (singular).</p>
-          </div>
-          <div id="q-p05"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 6 -->
-      <section id="p06" class="page">
-        <div class="card card-warm">
-          <span class="tag tag-warm">PAGE 6 OF 15 • ENG 060–070+ (UPPER-INTERMEDIATE / PRE-CET-4)</span>
-          <h2>ENG 060–070+: Context Clues, Nuance &amp; Eliminating Traps</h2>
-          <p class="cn-hint">中文提示：中高阶与四级衔接阶段（ENG 060–070+）重点训练语境猜词、语气辨析和排除绝对化干扰项。</p>
-          <div class="sub-panel">
-            <h3>Bridge Habits for CET-4 Phase 1</h3>
-            <ul>
-              <li><strong>Contrast Shifts:</strong> Words like <em>although, whereas, instead</em> often signal a pivot from background to main point.</li>
-              <li><strong>Scope Precision:</strong> Distinguish <em>may/often/tend to</em> from absolute claims like <em>must/always/all</em>.</li>
-            </ul>
-          </div>
-          <div id="q-p06"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 7 -->
-      <section id="p07" class="page">
-        <div class="card card-sky">
-          <span class="tag tag-sky">PAGE 7 OF 15 • INTERESTING READINGS &amp; COMPREHENSION</span>
-          <h2>Reading Passages &amp; Comprehension Checks</h2>
-          <p class="cn-hint">中文提示：阅读理解专页——先抓主旨与转折，再核对细节依据。</p>
-
-          <div class="sub-panel">
-            <h3>Passage 1: Why Short Breaks Beat Exhaustion</h3>
-            <p>Many students sit at their desks for four hours straight, hoping long hours alone will guarantee memory. Yet mental stamina drops when attention stays locked on one task without rest. Stepping away for seven minutes to stretch, drink water, or look out a window helps clear cognitive fatigue so the next block of reading stays sharp.</p>
-            <div id="q-p07a"></div>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Passage 2: How Shared Checklists Reduce Small Errors</h3>
-            <p>Even experienced teams overlook routine steps when rushing. A simple three-item checklist—checking file names, dates, and attachments—catches careless slips before sending work out. It takes less than a minute and prevents avoidable rework.</p>
-            <div id="q-p07b"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 8 -->
-      <section id="p08" class="page">
-        <div class="card card-mint">
-          <span class="tag tag-mint">PAGE 8 OF 15 • SHORT QUIZZES &amp; FULL OPTION KEYS</span>
-          <h2>Short Practice Quiz (With Full Option-by-Option Keys)</h2>
-          <p class="cn-hint">中文提示：短测验专页——点击任意选项即可查看每项正确或错误的具体原因。</p>
-          <div id="q-p08"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 9 -->
-      <section id="p09" class="page">
-        <div class="card card-warm">
-          <span class="tag tag-warm">PAGE 9 OF 15 • 5 INTERACTIVE GAMES ARCADE</span>
-          <h2>5 Fun Learning Games</h2>
-          <p class="cn-hint">中文提示：5款互动小游戏——连接词配对、句子完整度侦探、词根连连看、绝对词排雷、逻辑推理快答。</p>
-
-          <div class="sub-panel">
-            <h3>Game 1: Connector &amp; Meaning Matcher</h3>
-            <p>Select a cue on the left, then select its role on the right.</p>
-            <div class="grid-2">
-              <div id="g1-left" class="match-col"></div>
-              <div id="g1-right" class="match-col"></div>
-            </div>
-            <div id="g1-fb" class="fb" style="display:none;"></div>
-            <button type="button" class="action-btn ghost" onclick="initGame1()">Reset Game 1</button>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Game 2: Sentence vs. Fragment Detective</h3>
-            <div id="q-g2"></div>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Game 3: Prefix &amp; Stem Decoder</h3>
-            <div id="q-g3"></div>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Game 4: Extreme-Word Trap Defuser</h3>
-            <div id="q-g4"></div>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Game 5: Logic Clue Rapid Check</h3>
-            <div id="q-g5"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 10 -->
-      <section id="p10" class="page">
-        <div class="card card-plum">
-          <span class="tag tag-plum">PAGE 10 OF 15 • DEEP THINKING &amp; CRITICAL THINKING</span>
-          <h2>Deep Thinking &amp; Critical Evaluation</h2>
-          <p class="cn-hint">中文提示：深度与批判性思维——区分“事实/观察”、“解释/原因”与“价值判断/建议”。</p>
-          <div class="grid-2">
-            <div class="sub-panel">
-              <h3>Critical Thinking Checklist</h3>
-              <ul>
-                <li><strong>Claim:</strong> What exact statement is being made?</li>
-                <li><strong>Support:</strong> What evidence or reason backs it up?</li>
-                <li><strong>Unstated Assumption:</strong> What must be true for the link to hold?</li>
-                <li><strong>Alternative View:</strong> Could another explanation fit the same facts?</li>
-              </ul>
-            </div>
-            <div class="sub-panel">
-              <h3>Avoiding Quick Jumps</h3>
-              <p>A popular opinion is not automatically accurate evidence, and a complex problem rarely has a single one-word cause.</p>
-            </div>
-          </div>
-          <div id="q-p10"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 11 -->
-      <section id="p11" class="page">
-        <div class="card card-sky">
-          <span class="tag tag-sky">PAGE 11 OF 15 • 5W1H &amp; ENGLISH AS A SYSTEM</span>
-          <h2>Why / How / Where / When / What &amp; English as an Interlocking System</h2>
-          <p class="cn-hint">中文提示：用“什么/如何/为什么/何时/何地”拆解句子与文章，把英语看作相互配合的系统。</p>
-          <table>
-            <thead>
-              <tr><th>Lens</th><th>Core Question</th><th>How It Helps You Read &amp; Write</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>WHAT</strong></td><td>What is the main topic, action, or claim?</td><td>Prevents getting lost in side details.</td></tr>
-              <tr><td><strong>HOW</strong></td><td>How does the process or mechanism work?</td><td>Clarifies steps, causes, and methods.</td></tr>
-              <tr><td><strong>WHY</strong></td><td>Why does this matter or happen?</td><td>Separates reasons from mere descriptions.</td></tr>
-              <tr><td><strong>WHEN</strong></td><td>When does this apply or change?</td><td>Tracks time shifts and conditions.</td></tr>
-              <tr><td><strong>WHERE</strong></td><td>Where or in what context does it hold?</td><td>Checks scope and limits.</td></tr>
-            </tbody>
-          </table>
-          <div id="q-p11"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 12 -->
-      <section id="p12" class="page">
-        <div class="card card-plum">
-          <span class="tag tag-plum">PAGE 12 OF 15 • FORMAL &amp; EVERYDAY LOGIC</span>
-          <h2>Logic Games, Conditions &amp; Reasoning Patterns</h2>
-          <p class="cn-hint">中文提示：逻辑推理专页——理清条件关系、必要与充分条件以及常见推理谬误。</p>
-          <div class="sub-panel">
-            <h3>Condition vs. Guarantee</h3>
-            <p>If <em>"Practice every day"</em> helps build fluency, doing one practice session does not guarantee perfection overnight—nor does missing one day erase everything you learned.</p>
-          </div>
-          <div id="q-p12"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 13 -->
-      <section id="p13" class="page">
-        <div class="card card-rose">
-          <span class="tag tag-rose">PAGE 13 OF 15 • REVERSE ARGUMENTS &amp; DEBATE</span>
-          <h2>Reverse Arguments &amp; Structured Debate Rebuttals</h2>
-          <p class="cn-hint">中文提示：反向论证与辩论专页——先复述对方观点，再检验前提、范围与反例，保持理性清晰。</p>
-          <div class="grid-2">
-            <div class="sub-panel">
-              <h3>Reverse Argument Moves</h3>
-              <ul>
-                <li>Invert the statement and test what evidence would support the opposite.</li>
-                <li>Flip direction: ask if the effect could happen without the proposed cause.</li>
-              </ul>
-            </div>
-            <div class="sub-panel">
-              <h3>Calm Debate Structure</h3>
-              <ul>
-                <li>State the other side accurately first (fairness builds clarity).</li>
-                <li>Point out the exact gap in evidence or scope.</li>
-                <li>Offer a concrete counter-example or condition.</li>
-              </ul>
-            </div>
-          </div>
-          <div id="q-p13"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 14 -->
-      <section id="p14" class="page">
-        <div class="card card-plum">
-          <span class="tag tag-plum">PAGE 14 OF 15 • MATHEMATICS FOR UNDERSTANDING ENGLISH</span>
-          <h2>Math Concepts That Clarify English (Sets, Boolean Logic, Quantifiers &amp; Slots)</h2>
-          <p class="cn-hint">中文提示：用数学思维理解英语——集合与子集、布尔逻辑（与/或/非）、量词范围与公式化槽位。</p>
-          <table>
-            <thead>
-              <tr><th>Math Idea</th><th>English Meaning</th><th>Watch Out For</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Set &amp; Subset</strong></td><td><em>All reading</em> vs. <em>CET-4 reading</em></td><td>A subset rule is not always true for the whole set.</td></tr>
-              <tr><td><strong>Boolean AND / OR</strong></td><td><em>Both A and B</em> vs. <em>A or B</em></td><td>Negating <em>"both A and B"</em> only requires one part to fail.</td></tr>
-              <tr><td><strong>Quantifiers</strong></td><td><em>Some</em> (&ge;1), <em>most</em> (&gt;50%), <em>all</em> (100%)</td><td>Never upgrade <em>some</em> or <em>often</em> into <em>all</em> or <em>always</em>.</td></tr>
-              <tr><td><strong>Slot Structure</strong></td><td><code>[Subject] + [Verb] + [Complement]</code></td><td>Check part of speech and role before choosing.</td></tr>
-            </tbody>
-          </table>
-          <div id="q-p14"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 15 -->
-      <section id="p15" class="page">
-        <div class="card card-mint">
-          <span class="tag tag-mint">PAGE 15 OF 15 • ACCESSIBILITY, DISCLAIMERS &amp; ZERO DATA</span>
-          <h2>WCAG Accessibility, Disclaimers &amp; Zero Data Collection</h2>
-          <p class="cn-hint">中文提示：无障碍设计、免责声明与零数据收集说明。</p>
-          <ul>
-            <li><strong>Accessibility &amp; Calm Design:</strong> High-contrast text, clear focus rings, keyboard-accessible buttons, optional calm warm-paper mode, extra-large text toggle, and full-page Chinese translation / hints.</li>
-            <li><strong>Volunteer &amp; Non-Profit:</strong> Free volunteer non-profit educational hub with no affiliation with Linyi University, any company/employer, or CET-4.</li>
-            <li><strong>Zero Data Collection:</strong> No cookies, localStorage, sessionStorage, forms, or tracking scripts.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
+    <nav class="tabs" id="main-tabs" aria-label="15 main sections"></nav>
+    <main id="main-content"></main>
   </div>
 
   <footer>
     <div class="wrap" style="padding-bottom:0;">
       <strong>Notice:</strong> Free volunteer non-profit study site. Not affiliated with Linyi University, any company, or CET-4. Zero data collected.
-      <span class="cn-hint">中文提示：免费公益志愿学习网站，与临沂大学、任何企业或四六级无隶属关系；零数据收集。</span>
+      <span class="cn-hint">中文提示：免费公益志愿学习网站，与临沂大学、任何企业或四六级官方无隶属关系；零数据收集。</span>
     </div>
   </footer>
 
   <script>
-    const CN_MAP = {
-      "1. Home & Self-Assess": "1. 首页与自测",
-      "2. Level Estimator": "2. 级别估算",
-      "3. 3 Core Pillars": "3. 三大支柱",
-      "4. ENG 020–035 (Beg)": "4. 020–035 入门",
-      "5. ENG 040–055 (Elem–Pre)": "5. 040–055 初中级",
-      "6. ENG 060–070+ (Bridge)": "6. 060–070+ 进阶",
-      "7. Readings & Comp": "7. 阅读理解",
-      "8. Mini Tests & Keys": "8. 短测验与解析",
-      "9. Games Arcade (5 Games)": "9. 五款互动游戏",
-      "10. Deep & Critical Think": "10. 深度与批判思维",
-      "11. 5W1H & English System": "11. 5W1H与英语系统",
-      "12. Logic & Traps": "12. 逻辑与陷阱",
-      "13. Reverse & Debate": "13. 反向论证与辩论",
-      "14. Math for English": "14. 数学思维解英语",
-      "15. Access & Privacy": "15. 无障碍与隐私"
+    const SECTIONS = [
+      { id: "s01", tab: "1. Home & Confidence", theme: "card-sky", badge: "SECTION 1 • WELCOME & SOPHOMORE CONFIDENCE", title: "Building Calm Confidence for CET-4 & Sophomore Growth" },
+      { id: "s02", tab: "2. Level Estimator", theme: "card-mint", badge: "SECTION 2 • LEVEL DIAGNOSTIC & ROADMAP", title: "Finding Your Honest Starting Tier (ENG 020–070+)" },
+      { id: "s03", tab: "3. 3 Core Pillars", theme: "card-sky", badge: "SECTION 3 • THREE CORE PILLARS", title: "Vocabulary & Stems, Sentence Spine & Evidence Discipline" },
+      { id: "s04", tab: "4. ENG 020–035", theme: "card-mint", badge: "SECTION 4 • ENG 020–035 FOUNDATION", title: "Beginner & Rebuilder Foundations: Clauses, Verbs & Daily Core" },
+      { id: "s05", tab: "5. ENG 040–055", theme: "card-sky", badge: "SECTION 5 • ENG 040–055 EXPANSION", title: "Elementary to Pre-Intermediate: Modifiers, Agreement & Linking" },
+      { id: "s06", tab: "6. ENG 060–070+", theme: "card-warm", badge: "SECTION 6 • ENG 060–070+ CET-4 BRIDGE", title: "Upper-Intermediate Bridge: Context Clues, Tone & Trap Removal" },
+      { id: "s07", tab: "7. Readings & Comp", theme: "card-sky", badge: "SECTION 7 • READING & COMPREHENSION", title: "Academic & Campus Reading Passages with Evidence Checks" },
+      { id: "s08", tab: "8. Self-Exam Tests", theme: "card-mint", badge: "SECTION 8 • SELF-EXAM TESTS & FULL KEYS", title: "Self-Exam Practice Sets with Complete Option-by-Option Explanations" },
+      { id: "s09", tab: "9. Games Arcade", theme: "card-warm", badge: "SECTION 9 • INTERACTIVE LEARNING GAMES", title: "Interactive Games for Vocabulary, Syntax, Logic & Reading" },
+      { id: "s10", tab: "10. Deep & Critical", theme: "card-plum", badge: "SECTION 10 • DEEP & CRITICAL THINKING", title: "Deep Thinking, Assumptions, Evidence & Critical Evaluation" },
+      { id: "s11", tab: "11. 5W1H & System", theme: "card-sky", badge: "SECTION 11 • WHY/HOW/W'S & ENGLISH SYSTEM", title: "Why, How, What, When, Where & English as an Interlocking System" },
+      { id: "s12", tab: "12. Logic & Traps", theme: "card-plum", badge: "SECTION 12 • LOGIC & REASONING TRAPS", title: "Conditional Logic, Negation, Fallacies & Exam Distractor Traps" },
+      { id: "s13", tab: "13. Reverse & Debate", theme: "card-rose", badge: "SECTION 13 • REVERSE ARGUMENTS & DEBATE", title: "Reverse Arguments, Counter-Examples & Fair Debate Structure" },
+      { id: "s14", tab: "14. Math for English", theme: "card-plum", badge: "SECTION 14 • MATH CONCEPTS FOR ENGLISH", title: "Sets, Quantifiers, Boolean Logic & Structural Slots in English" },
+      { id: "s15", tab: "15. Self-Discovery", theme: "card-mint", badge: "SECTION 15 • KNOW YOURSELF, HABITS & PRIVACY", title: "Knowing Yourself as a Learner, Study Habits & Zero-Data Privacy" }
+    ];
+
+    // Helper to build a rich subpage object
+    function sp(key, label, heading, cn, blocks, quiz, gameSpec) {
+      return { key, label, heading, cn, blocks, quiz, gameSpec };
+    }
+
+    const DATA = {
+      s01: [
+        sp("a", "1. Mindset Reset", "Why Sophomore CET-4 Prep Feels Heavy—and How to Reset",
+          "很多大二同学觉得四级难，不是因为智商不够，而是把“不会的词太多”等同于“整篇文章看不懂”。",
+          [
+            { t: "sub", h: "Replacing Fear with Structure", p: "CET-4 rewards steady recognition of high-frequency verbs, connectors, and sentence cores—not memorizing an entire dictionary overnight. When you separate what you already know from one or two target skills per session, anxiety drops immediately." },
+            { t: "list", h: "Three Calm Sophomore Rules", items: [
+              "<strong>Progress beats perfection:</strong> Missing a practice question is diagnostic data, not a verdict on your ability.",
+              "<strong>Time-boxed blocks:</strong> Two focused 25-minute blocks beat three exhausted hours of passive staring.",
+              "<strong>Explain out loud:</strong> Saying why an option is right or wrong in simple English cements memory faster than silent re-reading."
+            ]}
+          ],
+          { q: "When a sophomore misses a CET-4 practice question, what is the most helpful next step?", opts: [
+            { l: "A. Inspect why the right option fits the evidence and why each distractor fails", ok: true, r: "Turns errors into clear rules and pattern recognition." },
+            { l: "B. Assume you have no aptitude for English and stop practicing", ok: false, r: "Mistakes are normal feedback, not a permanent limit." },
+            { l: "C. Memorize random obscure words unrelated to the passage", ok: false, r: "Focus on high-utility vocabulary, grammar cores, and evidence first." }
+          ]}
+        ),
+        sp("b", "2. CET-4 Map", "What CET-4 Phase 1 Actually Tests Across Sections",
+          "把四级拆成可操作的技能模块：听力抓信号词与同义替换、阅读找主干与依据、翻译拆长句、写作保句型完整。",
+          [
+            { t: "table", headers: ["CET-4 Area", "Core Skill Needed", "Phase 1 Habit"], rows: [
+              ["Listening", "Catching attitude shifts (but, however) & paraphrased key words", "Predict who/what/why before audio plays; listen for stressed pivots."],
+              ["Reading (Banked/Careful)", "Identifying part of speech & locating exact textual proof", "Strip middle phrases; match claim to sentence evidence without over-claiming."],
+              ["Translation", "Turning Chinese ideas into clear SVO English sentences", "Find subject + action first; express culture/concepts in clean, accurate English."],
+              ["Writing", "Clear thesis, logical transitions & error-free core clauses", "Use short, accurate sentences before attempting complex ornaments."]
+            ]}
+          ],
+          { q: "In CET-4 careful reading, what is a common reason students pick an attractive wrong option?", opts: [
+            { l: "A. The option uses familiar words from the text while distorting the relationship or adding extremes", ok: true, r: "Surface word-matching without checking logic/scope is a top trap." },
+            { l: "B. The option is always the shortest sentence in the test", ok: false, r: "Option length alone does not determine correctness." },
+            { l: "C. The option never appears in multiple-choice tests", ok: false, r: "Distractors are specifically crafted to look plausible." }
+          ]}
+        ),
+        sp("c", "3. Weekly Rhythm", "A Realistic Weekly Study Rhythm for Linyi University Sophomores",
+          "结合大学课表与作息，用轻量、可持续的周节奏代替“考前突击焦虑”。",
+          [
+            { t: "grid2", cols: [
+              { h: "Weekday Micro-Session (30–40 min)", p: "10 min high-frequency words in phrases + 15 min 1 passage or 6 grammar/logic items + 10 min error log review." },
+              { h: "Weekend Consolidation (60 min)", p: "1 timed mini-test + 1 self-exam with full option breakdown + 1 round of interactive games or debate/logic drills." }
+            ]}
+          ],
+          { q: "Why does a consistent 35-minute weekday habit outperform occasional 5-hour marathons?", opts: [
+            { l: "A. Spaced retrieval strengthens long-term memory and reduces burnout", ok: true, r: "Repeated exposure over days builds durable recall." },
+            { l: "B. Short sessions mean you never have to review anything", ok: false, r: "Brief review keeps earlier gains active." },
+            { l: "C. Long marathons always lower your score by themselves", ok: false, r: "Fatigue hurts accuracy, whereas spacing builds retention." }
+          ]}
+        ),
+        sp("d", "4. Self-Check Game", "Game: Confidence & Study-Habit Diagnostic",
+          "互动自查游戏：判断哪种学习做法最有助于稳步提升四级信心。",
+          [
+            { t: "p", p: "Click a scenario below to test whether it supports steady CET-4 growth." }
+          ],
+          { q: "You read a paragraph twice and still feel unsure about one detail. Best move?", opts: [
+            { l: "A. Break the target sentence into Subject + Verb + Object and compare it to the question", ok: true, r: "Isolating the grammatical core clarifies meaning." },
+            { l: "B. Guess blindly and skip checking the explanation", ok: false, r: "Skipping the explanation misses the underlying rule." },
+            { l: "C. Worry that one tricky sentence ruins the whole exam", ok: false, r: "One item is just one data point." }
+          ]}
+        ),
+        sp("e", "5. Why It Matters", "Why Investing in Phase 1 Now Pays Off After Graduation",
+          "学好英语和清晰表达不只是为了过级，也是未来读研、求职、查资料和跨文化交流的工具。",
+          [
+            { t: "list", h: "Beyond the Exam Certificate", items: [
+              "<strong>Academic &amp; Career Reading:</strong> Many technical guides, research papers, and workplace manuals are written in clear practical English.",
+              "<strong>Clearer Thinking in Chinese Too:</strong> Separating claims from evidence improves reports, presentations, and decisions in any language."
+            ]}
+          ],
+          { q: "How does structured English reading practice help your broader thinking?", opts: [
+            { l: "A. It trains you to spot main claims, transitions, and evidence limits", ok: true, r: "Analytical reading transfers across subjects." },
+            { l: "B. It replaces all subject-matter knowledge", ok: false, r: "Domain knowledge and clear reasoning work together." },
+            { l: "C. It only matters on one test day", ok: false, r: "Clear communication stays useful long-term." }
+          ]}
+        )
+      ],
+
+      s02: [
+        sp("a", "1. Diagnostic Quiz", "Self-Check: Where Is Your Current Comfort Zone?",
+          "通过5道核心题判断当前更适合从 ENG 020–035、040–055 还是 060–070+ 切入。",
+          [
+            { t: "p", p: "Complete the self-check below to see how sentence structure, verb agreement, and contrast logic fit your current pace." }
+          ],
+          { q: "Which sentence has a complete main clause (not just a fragment)?", opts: [
+            { l: "A. Campus buses run every fifteen minutes during peak hours.", ok: true, r: "Complete subject ('Campus buses') and finite verb ('run')." },
+            { l: "B. Although the rain began right after morning class.", ok: false, r: "Subordinate clause introduced by 'Although'—needs a main clause." },
+            { l: "C. Several helpful notes on the library table.", ok: false, r: "Noun phrase without a main finite verb." }
+          ]}
+        ),
+        sp("b", "2. Tier Comparison", "Comparing ENG 020–035, ENG 040–055, and ENG 060–070+",
+          "对照三个阶段的核心目标，选择最贴合当前水平的起点，随时可跨级调阅。",
+          [
+            { t: "table", headers: ["Tier", "Typical Focus", "Best If You..."], rows: [
+              ["ENG 020–035", "Basic SVO clauses, high-frequency verbs, simple time &amp; contrast", "Want to rebuild confidence from clear, everyday sentences."],
+              ["ENG 040–055", "Prepositional phrases, subject-verb agreement, cause/contrast links", "Know basic words but trip over longer phrases or verb forms."],
+              ["ENG 060–070+", "Context inference, tone/attitude, avoiding extreme exam traps", "Read basic sentences well and want CET-4 speed &amp; precision."]
+            ]}
+          ],
+          { q: "If you understand simple sentences but get tripped up by 'of/in/with' phrases between subject and verb, where should you focus?", opts: [
+            { l: "A. ENG 040–055 (identifying the head noun and verb agreement)", ok: true, r: "Directly targets middle-phrase interference." },
+            { l: "B. Skip grammar completely and only guess", ok: false, r: "A short targeted check prevents repeated errors." },
+            { l: "C. Only study rare idioms", ok: false, r: "Core sentence structure comes first." }
+          ]}
+        ),
+        sp("c", "3. Pacing Strategy", "How to Move Up Tiers Without Rushing",
+          "升级的关键不是“翻得快”，而是同类题型连续做对并能说出原因。",
+          [
+            { t: "list", h: "Safe Tier-Up Criteria", items: [
+              "You can spot the main subject and verb in a 12–16 word sentence.",
+              "You can explain why a wrong option is too extreme or off-topic.",
+              "You feel calm rather than overwhelmed when encountering an unfamiliar word."
+            ]}
+          ],
+          { q: "When is the best time to move from a foundation set to a harder CET-4 bridge set?", opts: [
+            { l: "A. Once you consistently understand the core pattern and why distractors fail", ok: true, r: "Consolidation before acceleration prevents shaky gaps." },
+            { l: "B. Only after memorizing 5,000 words in one week", ok: false, r: "Steady skill-building is more effective than extreme cramming." },
+            { l: "C. Never—stay stuck on one level forever", ok: false, r: "Gradual stepping up builds real exam readiness." }
+          ]}
+        ),
+        sp("d", "4. Placement Game", "Game: Match the Learner Need to the Right Practice",
+          "互动匹配游戏：为不同学习痛点选择最对症的训练方式。",
+          [
+            { t: "p", p: "Test your diagnostic instinct with the question below." }
+          ],
+          { q: "A student knows what 'although' means alone, but misses what the whole sentence emphasizes. What helps most?", opts: [
+            { l: "A. Checking which clause carries the main point versus the concession", ok: true, r: "Shows how the contrast shapes emphasis." },
+            { l: "B. Ignoring connecting words", ok: false, r: "Connectors carry vital logical signals." },
+            { l: "C. Translating word-for-word backward", ok: false, r: "Clause logic matters more than word order reversal." }
+          ]}
+        ),
+        sp("e", "5. Why Estimate First", "Why Level Estimation Saves Time and Frustration",
+          "选对起点就像选对鞋码：太紧会磨脚，太松会打滑，合适才能走得稳。",
+          [
+            { t: "p", p: "Starting at a level that challenges you slightly—while still letting you succeed—keeps motivation high and turns practice into visible progress." }
+          ],
+          { q: "What is the main benefit of starting at an accurate level rather than jumping randomly?", opts: [
+            { l: "A. You build real competence step by step without constant overwhelm", ok: true, r: "Right-sized challenge supports steady mastery." },
+            { l: "B. You never have to think carefully", ok: false, r: "Careful thinking is still part of learning." },
+            { l: "C. It guarantees zero effort is needed", ok: false, r: "Effort still matters, but it is directed efficiently." }
+          ]}
+        )
+      ],
+
+      s03: [
+        sp("a", "1. Pillar 1: Words & Stems", "Pillar 1: High-Utility Vocabulary, Collocations & Word Parts",
+          "第一支柱：优先掌握高频核心词、常见搭配与词根词缀，用规律记词而不是死记硬背。",
+          [
+            { t: "table", headers: ["Word Part", "Core Meaning", "Examples &amp; Meaning"], rows: [
+              ["port-", "carry", "<em>import</em> (bring in), <em>export</em> (send out), <em>transport</em> (carry across)"],
+              ["struct-", "build", "<em>structure</em> (build/arrangement), <em>construct</em> (build up), <em>instruct</em> (build into/teach)"],
+              ["vis / vid", "see / look", "<em>visible</em> (able to be seen), <em>evidence</em> (what makes things clear/seen)"],
+              ["pre- / post-", "before / after", "<em>preview</em> (look before), <em>postpone</em> (put after/delay)"]
+            ]}
+          ],
+          { q: "Using word-part clues, 'transport' most closely relates to:", opts: [
+            { l: "A. Carrying or moving across/between places", ok: true, r: "'Trans-' (across) + 'port' (carry)." },
+            { l: "B. Cooking food over fire", ok: false, r: "Unrelated to carrying/movement." },
+            { l: "C. Erasing a computer screen", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("b", "2. Pillar 2: Sentence Spine", "Pillar 2: Finding the Sentence Spine (Subject + Verb + Object)",
+          "第二支柱：句子主干决定句意走向。先找主谓宾，再看修饰成分，长难句立刻变清楚。",
+          [
+            { t: "list", h: "How to Find the Spine Fast", items: [
+              "<strong>Step 1:</strong> Ask <em>Who or what is doing the action or being described?</em> (True Subject)",
+              "<strong>Step 2:</strong> Find the main finite verb showing tense/action.",
+              "<strong>Step 3:</strong> Identify the object or complement that completes the thought."
+            ]}
+          ],
+          { q: "In 'Students who practice regularly often notice clearer recall,' what is the core subject and main verb?", opts: [
+            { l: "A. Subject: 'Students' | Main verb: 'notice'", ok: true, r: "'Who practice regularly' describes the students; 'notice' is the main verb." },
+            { l: "B. Subject: 'regularly' | Main verb: 'clearer'", ok: false, r: "'Regularly' is an adverb and 'clearer' is an adjective." },
+            { l: "C. Subject: 'recall' | Main verb: 'who'", ok: false, r: "'Recall' is the object here, and 'who' introduces the relative clause." }
+          ]}
+        ),
+        sp("c", "3. Pillar 3: Evidence Rule", "Pillar 3: Evidence Over Guesswork & Distractor Elimination",
+          "第三支柱：做题看文本依据，不靠脑补。警惕绝对词（always, never, every, completely）和无中生有。",
+          [
+            { t: "list", h: "Three Distractor Red Flags", items: [
+              "<strong>Extreme words:</strong> Turning <em>sometimes</em> or <em>may</em> into <em>always</em> or <em>must</em>.",
+              "<strong>Outside leap:</strong> Adding a cause or value judgment the passage never states.",
+              "<strong>Reversed logic:</strong> Swapping cause and effect or twisting a contrast."
+            ]}
+          ],
+          { q: "A passage says 'Some learners prefer morning review.' Which option is unsafe?", opts: [
+            { l: "A. 'Every learner must study in the morning to pass.'", ok: true, r: "'Every' and 'must' go far beyond 'Some learners prefer'." },
+            { l: "B. 'Morning review suits at least some learners.'", ok: false, r: "Matches the passage's scope." },
+            { l: "C. 'Preferences can differ among learners.'", ok: false, r: "Reasonable and consistent with the text." }
+          ]}
+        ),
+        sp("d", "4. Pillars Game", "Game: Which Pillar Solves This Problem?",
+          "互动小游戏：遇到具体学习卡点时，快速判断该调用哪一根支柱。",
+          [
+            { t: "p", p: "Choose the pillar that directly addresses the scenario below." }
+          ],
+          { q: "You see an option that sounds smart, but you cannot find any line in the text supporting its 'only cause' claim. Which pillar helps?", opts: [
+            { l: "A. Pillar 3: Evidence Over Guesswork", ok: true, r: "Checks whether the text actually supports the claim." },
+            { l: "B. Pillar 1 only: guessing a random prefix", ok: false, r: "Prefixes do not verify whether a claim is stated in the passage." },
+            { l: "C. Ignoring the passage completely", ok: false, r: "Reading comprehension relies on textual evidence." }
+          ]}
+        ),
+        sp("e", "5. Why 3 Pillars Work", "Why Three Pillars Are Enough to Start Strong",
+          "把复杂方法压缩成三根支柱，是为了让你在考场上和日常练习中都能快速调用，而不是背一堆花哨术语。",
+          [
+            { t: "p", p: "When vocabulary, sentence spine, and evidence checking work together, even unfamiliar CET-4 sentences become manageable puzzles." }
+          ],
+          { q: "How do the three pillars reinforce one another?", opts: [
+            { l: "A. Vocabulary and sentence spine help you read accurately; evidence checking keeps choices honest", ok: true, r: "Comprehension and logical verification reinforce each other." },
+            { l: "B. They work in complete isolation and never overlap", ok: false, r: "Understanding the sentence spine makes checking evidence much easier." },
+            { l: "C. They mean you never need to practice reading", ok: false, r: "Practice is what makes the pillars automatic." }
+          ]}
+        )
+      ],
+
+      s04: [
+        sp("a", "1. Core SVO Sentences", "ENG 020–035: Building Clean Subject-Verb-Object Sentences",
+          "入门第一课：写出和看懂完整的“主语 + 谓语 + 宾语”句子，避免半句话。",
+          [
+            { t: "table", headers: ["English", "Structure Breakdown", "Chinese Meaning"], rows: [
+              ["<em>We check our notes.</em>", "We (S) + check (V) + our notes (O)", "我们核对笔记。"],
+              ["<em>The bus arrives early.</em>", "The bus (S) + arrives (V) + early (Adv)", "公交车提前到达。"],
+              ["<em>They share study tips.</em>", "They (S) + share (V) + study tips (O)", "他们分享学习技巧。"]
+            ]}
+          ],
+          { q: "Which word completes 'The students ______ new words every evening' as a clear verb?", opts: [
+            { l: "A. review", ok: true, r: "Plural subject 'The students' pairs with base verb 'review' in present simple." },
+            { l: "B. carefully-word", ok: false, r: "Not a valid English verb." },
+            { l: "C. because", ok: false, r: "Conjunction, not a verb." }
+          ]}
+        ),
+        sp("b", "2. Everyday Verbs", "ENG 020–035: High-Frequency Verbs for Study & Campus Life",
+          "掌握高频动词比背生僻词更实用：improve, explain, compare, decide, prepare, practice。",
+          [
+            { t: "list", h: "High-Utility Verbs in Action", items: [
+              "<strong>improve:</strong> <em>Short practice can improve listening speed.</em>",
+              "<strong>compare:</strong> <em>Compare two options before choosing.</em>",
+              "<strong>explain:</strong> <em>Can you explain this rule in one sentence?</em>",
+              "<strong>prepare:</strong> <em>We prepare early for the exam.</em>"
+            ]}
+          ],
+          { q: "Which verb best fits 'Please ______ the difference between these two charts'?", opts: [
+            { l: "A. explain", ok: true, r: "'Explain the difference' is natural and clear." },
+            { l: "B. sleepily", ok: false, r: "Adverb, not a verb." },
+            { l: "C. umbrella", ok: false, r: "Noun that does not fit." }
+          ]}
+        ),
+        sp("c", "3. Time & Contrast", "ENG 020–035: Basic Time Expressions & 'But / So'",
+          "学会用时间状语和基础连词 but / so 把简单句连成自然的小段落。",
+          [
+            { t: "p", p: "<strong>Example:</strong> <em>The library was crowded this morning, <strong>so</strong> we studied in the lounge, <strong>but</strong> we finished all our tasks on time.</em>" }
+          ],
+          { q: "Choose the connector that shows a contrast: 'The room was quiet, ______ two people were typing.'", opts: [
+            { l: "A. but", ok: true, r: "'But' introduces a contrasting detail." },
+            { l: "B. yesterday", ok: false, r: "Time word, not a clause connector here." },
+            { l: "C. pencil", ok: false, r: "Noun." }
+          ]}
+        ),
+        sp("d", "4. Starter Game", "Game: Fix the Broken Starter Sentence",
+          "互动改错游戏：找出句子缺了哪一部分，选出完整通顺的表达。",
+          [
+            { t: "p", p: "A classmate writes: 'Because my alarm did not ring.' What is missing for a complete sentence?" }
+          ],
+          { q: "How do you make 'Because my alarm did not ring' a complete sentence?", opts: [
+            { l: "A. Add a main clause, such as ', I woke up ten minutes late.'", ok: true, r: "Combines the reason clause with a complete main clause." },
+            { l: "B. Add a period and leave it alone", ok: false, r: "A subordinate 'because' clause alone is a fragment in formal writing." },
+            { l: "C. Remove the verb 'ring'", ok: false, r: "Removing the verb leaves the clause incomplete." }
+          ]}
+        ),
+        sp("e", "5. Why Start Here", "Why ENG 020–035 Matters Even for CET-4 Candidates",
+          "很多四级失分点其实卡在基础句型不稳：主谓不清、时态混乱、句群断裂。把基础打牢，后面所有题都会顺很多。",
+          [
+            { t: "p", p: "Solid basic clauses give your brain spare working memory to focus on unfamiliar CET-4 vocabulary and deeper logic." }
+          ],
+          { q: "Why should even students aiming for CET-4 check ENG 020–035 patterns?", opts: [
+            { l: "A. Clear basic sentence control prevents hidden errors in reading, writing, and translation", ok: true, r: "Foundational accuracy supports every exam section." },
+            { l: "B. Because CET-4 only tests one-word answers", ok: false, r: "CET-4 tests full sentences, paragraphs, and comprehension." },
+            { l: "C. Because basic patterns are useless once you know long words", ok: false, r: "Long words still need sound sentence structure." }
+          ]}
+        )
+      ],
+
+      s05: [
+        sp("a", "1. Prepositional Phrases", "ENG 040–055: Looking Past Prepositional Phrases",
+          "初中级核心突破：介词短语（in..., of..., with..., at...）常插在主语和谓语之间，别被紧挨着的名词带偏。",
+          [
+            { t: "table", headers: ["Sentence", "Head Subject", "Why It Tricks Learners"], rows: [
+              ["<em>The cost of train tickets <strong>has</strong> risen.</em>", "The cost (singular)", "'Tickets' is plural right before the verb, but 'The cost' is the subject."],
+              ["<em>The notes from two lectures <strong>are</strong> helpful.</em>", "The notes (plural)", "'Two lectures' is right before the verb, but 'The notes' is plural."],
+              ["<em>A group of sophomores <strong>is</strong> meeting at 4 PM.</em>", "A group (singular)", "'A group' is the subject of the sentence."]
+            ]}
+          ],
+          { q: "In 'The summary of three long articles ______ clear,' choose the correct verb:", opts: [
+            { l: "A. is", ok: true, r: "'The summary' is singular; 'of three long articles' is a modifier." },
+            { l: "B. are", ok: false, r: "Matches 'articles' by mistake instead of 'The summary'." },
+            { l: "C. were being", ok: false, r: "Awkward/incorrect form for a general statement here." }
+          ]}
+        ),
+        sp("b", "2. Cause & Contrast Links", "ENG 040–055: Although, Because, Therefore & Instead",
+          "连接词决定句子关系：因果（because / therefore）、让步转折（although / even though）、替代（instead）。",
+          [
+            { t: "list", h: "Connector Nuances", items: [
+              "<strong>although + clause:</strong> <em>Although the wind was strong, we finished the route.</em>",
+              "<strong>instead of + noun/V-ing:</strong> <em>Try active recall instead of passive re-reading.</em>",
+              "<strong>therefore:</strong> Connects a cause to a resulting action or conclusion."
+            ]}
+          ],
+          { q: "Choose the right word: '______ the library was busy, she found a quiet seat.'", opts: [
+            { l: "A. Although", ok: true, r: "Introduces a contrasting condition before the main clause." },
+            { l: "B. Therefore", ok: false, r: "'Therefore' usually introduces a result clause, not 'Although'-style concession." },
+            { l: "C. Because of that", ok: false, r: "Does not fit smoothly at the start of a concession clause." }
+          ]}
+        ),
+        sp("c", "3. Relative & Time Clauses", "ENG 040–055: Adding Useful Detail with Who, Which & When",
+          "学会用 who / which / when 补充说明，把零散短句合成信息更紧凑的句子。",
+          [
+            { t: "p", p: "<strong>Example:</strong> <em>A habit <strong>which</strong> you practice daily becomes easier over time.</em> Here, <em>which you practice daily</em> tells more about <em>A habit</em>." }
+          ],
+          { q: "In 'The method that we tested yesterday worked well,' what does 'that we tested yesterday' do?", opts: [
+            { l: "A. It gives extra identifying information about 'The method'", ok: true, r: "Acts as a relative clause modifying 'The method'." },
+            { l: "B. It replaces the main verb 'worked'", ok: false, r: "'Worked' remains the main verb of the sentence." },
+            { l: "C. It changes the meaning to the future", ok: false, r: "'Tested' and 'worked' are past tense." }
+          ]}
+        ),
+        sp("d", "4. Agreement Game", "Game: Spot the Real Subject Under Pressure",
+          "互动小游戏：剥离修饰语，快速锁定真正的主语。",
+          [
+            { t: "p", p: "Read carefully: 'Every set of practice questions in this guide ______ explanations.'" }
+          ],
+          { q: "Which verb completes 'Every set of practice questions in this guide ______ explanations'?", opts: [
+            { l: "A. includes", ok: true, r: "'Every set' is singular, so 'includes' is grammatically accurate." },
+            { l: "B. include", ok: false, r: "A common error caused by 'questions' right before the verb." },
+            { l: "C. including", ok: false, r: "Not a finite main verb here." }
+          ]}
+        ),
+        sp("e", "5. Why ENG 040–055 Matters", "Why Mastering Modifiers Unlocks CET-4 Sentences",
+          "四级阅读和听力里的长句，大多是在主干上叠加了介词短语、分词或定语从句。看清修饰层，长句就不再吓人。",
+          [
+            { t: "p", p: "Practicing modifier separation builds the exact reading speed needed for CET-4 passages." }
+          ],
+          { q: "How does spotting prepositional phrases help you in exams?", opts: [
+            { l: "A. It keeps you from mistaking a nearby modifier noun for the main subject", ok: true, r: "Prevents agreement and comprehension errors." },
+            { l: "B. It means you never need to read the rest of the sentence", ok: false, r: "You still check the full sentence for accurate meaning." },
+            { l: "C. It changes every plural noun into a verb", ok: false, r: "Nouns and verbs keep their grammatical roles." }
+          ]}
+        )
+      ],
+
+      s06: [
+        sp("a", "1. Context Clues", "ENG 060–070+: Guessing Meaning from Context Without Panic",
+          "四级衔接关键能力：遇到生词先看上下文线索（对比、举例、解释、因果），不卡死在单个词上。",
+          [
+            { t: "list", h: "Four Context Clue Types", items: [
+              "<strong>Contrast clue:</strong> <em>Unlike hasty guesses, <strong>deliberate</strong> analysis checks every step.</em>",
+              "<strong>Example clue:</strong> <em><strong>Renewable</strong> resources, such as solar and wind power, replenish naturally.</em>",
+              "<strong>Restatement clue:</strong> <em>The schedule is <strong>flexible</strong>; you can adjust the order if needed.</em>",
+              "<strong>Cause/effect clue:</strong> <em>Lack of sleep caused <strong>fatigue</strong>, making focus difficult.</em>"
+            ]}
+          ],
+          { q: "In 'Unlike hasty guesses, deliberate analysis checks every step,' 'deliberate' is closest in meaning to:", opts: [
+            { l: "A. Careful and intentional", ok: true, r: "Contrasted with 'hasty guesses' and paired with checking every step." },
+            { l: "B. Random and careless", ok: false, r: "Opposite of the context clue." },
+            { l: "C. Invisible and silent", ok: false, r: "Not supported by the sentence." }
+          ]}
+        ),
+        sp("b", "2. Tone & Attitude", "ENG 060–070+: Reading Author Tone & Nuance",
+          "四级阅读常考态度与语气：区分客观陈述、审慎建议、适度质疑与极端评价。",
+          [
+            { t: "table", headers: ["Tone / Stance", "Typical Signal Words", "Exam Tip"], rows: [
+              ["Measured / Cautious", "<em>may, tend to, often, suggests, likely</em>", "Frequently matches well-supported exam answers."],
+              ["Contrastive / Critical", "<em>however, yet, flawed, overlooks, limited</em>", "Signals where a point is qualified or challenged."],
+              ["Extreme / Absolute", "<em>always, never, completely, zero exceptions</em>", "Usually a trap unless explicitly proven in the text."]
+            ]}
+          ],
+          { q: "If a passage says 'Evidence suggests that active recall can strengthen retention,' what is the tone?", opts: [
+            { l: "A. Measured and evidence-based", ok: true, r: "'Suggests' and 'can' express careful support rather than absolute certainty." },
+            { l: "B. Angry and dismissive", ok: false, r: "No anger or dismissal is present." },
+            { l: "C. Completely indifferent to evidence", ok: false, r: "It explicitly refers to evidence." }
+          ]}
+        ),
+        sp("c", "3. Eliminating Traps", "ENG 060–070+: Four Classic Multiple-Choice Traps",
+          "掌握四类常见干扰项套路，做题时能更快排除错误选项，提高正确率。",
+          [
+            { t: "list", h: "Trap Taxonomy", items: [
+              "<strong>Too Broad / Extreme:</strong> Expands a specific point into a universal law.",
+              "<strong>Too Narrow / Minor Detail:</strong> Picks a tiny side example as the whole main idea.",
+              "<strong>Out of Scope:</strong> Brings in outside topics not addressed by the passage.",
+              "<strong>Opposite / Distorted:</strong> Reverses who did what or why."
+            ]}
+          ],
+          { q: "A question asks for the main idea of a paragraph about sleep and memory, and an option mentions only one minor example from line 2. What trap is that?", opts: [
+            { l: "A. Too narrow (a minor detail mistaken for the overall main point)", ok: true, r: "A detail is not the whole main idea." },
+            { l: "B. A direct quotation of the title", ok: false, r: "It narrows down to a small detail rather than summarizing the whole." },
+            { l: "C. Always the best main-idea answer", ok: false, r: "Main-idea answers need broader coverage than one minor detail." }
+          ]}
+        ),
+        sp("d", "4. Bridge Game", "Game: Spot the Trap Type Fast",
+          "互动小游戏：快速判断干扰项属于哪一类陷阱。",
+          [
+            { t: "p", p: "Passage: 'Taking brief notes helps some learners stay alert during long talks.' Option: 'Taking notes is the only way anyone can ever learn.'" }
+          ],
+          { q: "Why is 'Taking notes is the only way anyone can ever learn' a poor choice here?", opts: [
+            { l: "A. It uses extreme words ('only way', 'anyone', 'ever') unsupported by the text", ok: true, r: "Overstates 'helps some learners' into an absolute universal rule." },
+            { l: "B. Because notes never help anyone", ok: false, r: "The passage says notes help some learners stay alert." },
+            { l: "C. Because it is too short", ok: false, r: "The flaw is its unsupported extreme claim, not its length." }
+          ]}
+        ),
+        sp("e", "5. CET-4 Readiness", "Feeling Confident Walking Into CET-4 Phase 1",
+          "信心来自可重复的方法：先抓主干和转折，再找依据，最后排干扰。练熟这套流程，做题会稳很多。",
+          [
+            { t: "p", p: "You do not need to know every single word in a passage to answer accurately—focus on what the question asks and what the text proves." }
+          ],
+          { q: "What is the most reliable habit when you meet one unfamiliar word in a CET-4 sentence?", opts: [
+            { l: "A. Use context and sentence structure first rather than panicking over the unknown word", ok: true, r: "Keeps momentum and often reveals the word's role or meaning." },
+            { l: "B. Give up on the entire paragraph immediately", ok: false, r: "Surrounding words and clauses often carry the meaning." },
+            { l: "C. Assume every unknown word is a trick", ok: false, r: "Unfamiliar words are normal in reading comprehension." }
+          ]}
+        )
+      ],
+
+      s07: [
+        sp("a", "1. Reading 1: Study Focus", "Passage 1: Why Focused Blocks Beat Distracted Hours",
+          "阅读篇1：专注时间段 vs 分心长坐——为什么“短时高专注 + 休息”比“边刷手机边坐很久”更有效。",
+          [
+            { t: "p", p: "<strong>Passage:</strong> Many students spend hours at a desk while checking messages every few minutes. Although they sit for a long time, switching attention back and forth fragments memory and slows comprehension. By contrast, setting a clear twenty-five-minute goal, silencing non-essential alerts, and taking a short break often produces cleaner progress in less time." }
+          ],
+          { q: "According to Passage 1, what hurts comprehension during long study sessions?", opts: [
+            { l: "A. Frequent attention switching (such as checking messages every few minutes)", ok: true, r: "Directly stated: switching attention back and forth fragments memory and slows comprehension." },
+            { l: "B. Setting a clear twenty-five-minute goal", ok: false, r: "Recommended as part of cleaner progress." },
+            { l: "C. Taking a short break", ok: false, r: "Paired with focused blocks for cleaner progress." }
+          ]}
+        ),
+        sp("b", "2. Reading 2: Campus Habits", "Passage 2: How Peer Study Groups Work Best",
+          "阅读篇2：小组学习怎么才不流于形式——先各自独立做题，再核对分歧与原因。",
+          [
+            { t: "p", p: "<strong>Passage:</strong> Group study works best when members prepare beforehand instead of relying on one person to carry the whole session. When each student attempts the questions first and then compares reasoning, disagreements become useful learning moments. Explaining why an answer fits a clue helps both the speaker and the listener remember the rule." }
+          ],
+          { q: "In Passage 2, what makes disagreements in a study group useful?", opts: [
+            { l: "A. Comparing reasoning and checking clues helps learners remember the rule", ok: true, r: "Matches the passage's explanation of how disagreements become learning moments." },
+            { l: "B. One student does all the work for everyone else", ok: false, r: "The passage advises preparing beforehand rather than relying on one person." },
+            { l: "C. Skipping explanations altogether", ok: false, r: "Explaining reasoning is highlighted as helpful." }
+          ]}
+        ),
+        sp("c", "3. Reading 3: Science & Habits", "Passage 3: Habits as Automatic Routines",
+          "阅读篇3：习惯的运作机制——提示（Cue）、行动（Routine）与结果反馈（Outcome）。",
+          [
+            { t: "p", p: "<strong>Passage:</strong> Habits save mental energy by turning repeated actions into automatic routines. When a cue—such as opening a notebook right after dinner—is paired with a simple action, starting requires less willpower. Over time, small daily routines shape long-term results far more than rare bursts of motivation." }
+          ],
+          { q: "What does Passage 3 say about a cue paired with a simple action?", opts: [
+            { l: "A. It can lower the willpower needed to get started", ok: true, r: "Directly supported by the passage." },
+            { l: "B. It eliminates the need for any time or consistency", ok: false, r: "Routines build over time through repeated action." },
+            { l: "C. It only works once a year", ok: false, r: "Daily routines are emphasized." }
+          ]}
+        ),
+        sp("d", "4. Reading 4: Tech & Tooling", "Passage 4: Tools Should Serve Clarity, Not Complicate It",
+          "阅读篇4：学习工具的原则——为清晰服务，避免为了花哨功能浪费时间。",
+          [
+            { t: "p", p: "<strong>Passage:</strong> New apps and complex note systems can feel exciting at first, yet spending hours designing elaborate layouts often delays actual practice. A simple tool that you use consistently every week is far more valuable than a complex system you abandon after two days." }
+          ],
+          { q: "What is the main message of Passage 4?", opts: [
+            { l: "A. Consistent use of a simple tool beats an elaborate system you stop using", ok: true, r: "Captures the central contrast in the passage." },
+            { l: "B. Complex layouts always guarantee higher exam scores", ok: false, r: "The passage warns against spending hours on elaborate layouts instead of practicing." },
+            { l: "C. Learners should never take notes", ok: false, r: "Not stated." }
+          ]}
+        ),
+        sp("e", "5. Reading 5: Evidence Hunt", "Game: Evidence-Hunt Reading Challenge",
+          "阅读证据猎手：先看问题关键词，再在短文中定位对应依据。",
+          [
+            { t: "p", p: "<strong>Mini-Text:</strong> While quick skimming helps locate where a topic appears, careful reading of the exact sentence is essential before choosing an answer." }
+          ],
+          { q: "Based on the mini-text, why is skimming alone not enough for final answer selection?", opts: [
+            { l: "A. Skimming helps locate the area, but careful reading of the exact sentence verifies accuracy", ok: true, r: "Matches the two-step distinction in the mini-text." },
+            { l: "B. Skimming is forbidden on exams", ok: false, r: "Not stated." },
+            { l: "C. Exact wording never matters", ok: false, r: "Careful reading of the exact sentence is emphasized." }
+          ]}
+        )
+      ],
+
+      s08: [
+        sp("a", "1. Self-Exam Set A", "Self-Exam 1: Grammar Spine & Connectors (Full Keys)",
+          "自测卷 1：语法主干与连接词——点击选项查看逐项解析。",
+          [
+            { t: "p", p: "Focus on subject-verb agreement and logical connectors." }
+          ],
+          { q: "Neither the charts nor the brief summary ______ missing any key figures.", opts: [
+            { l: "A. is", ok: true, r: "In 'neither... nor...', the verb agrees with the nearer subject 'the brief summary' (singular)." },
+            { l: "B. are", ok: false, r: "Matches plural 'charts' instead of the closer singular subject 'the brief summary'." },
+            { l: "C. were being", ok: false, r: "Incorrect tense/form here." }
+          ]}
+        ),
+        sp("b", "2. Self-Exam Set B", "Self-Exam 2: Vocabulary in Context (Full Keys)",
+          "自测卷 2：语境词汇辨析——逐项拆解词义与搭配。",
+          [
+            { t: "p", p: "Use surrounding clues to pick the exact word." }
+          ],
+          { q: "Clear guidelines help reduce ______ when multiple people work on the same project.", opts: [
+            { l: "A. ambiguity", ok: true, r: "'Ambiguity' means uncertainty or unclearness, which clear guidelines reduce." },
+            { l: "B. furniture", ok: false, r: "Does not fit project guidelines." },
+            { l: "C. rainfall", ok: false, r: "Unrelated to project coordination." }
+          ]}
+        ),
+        sp("c", "3. Self-Exam Set C", "Self-Exam 3: Passage Inference & Scope (Full Keys)",
+          "自测卷 3：推理与范围判断——区分合理推断与过度引申。",
+          [
+            { t: "p", p: "<strong>Short Context:</strong> Students who summarize each paragraph in one short sentence often spot gaps in their understanding earlier." }
+          ],
+          { q: "What does this short context reasonably support?", opts: [
+            { l: "A. Summarizing paragraph by paragraph can help learners notice unclear spots sooner", ok: true, r: "Directly aligns with spotting understanding gaps earlier." },
+            { l: "B. Summarizing makes reading unnecessary", ok: false, r: "You must read to summarize." },
+            { l: "C. Every student who skips summaries fails", ok: false, r: "Unsupported extreme claim." }
+          ]}
+        ),
+        sp("d", "4. Self-Exam Set D", "Self-Exam 4: Error-Spotting & Polish (Full Keys)",
+          "自测卷 4：句子润色与常见病句排查。",
+          [
+            { t: "p", p: "Look for clarity, parallel structure, and complete clauses." }
+          ],
+          { q: "Which revision is clearest and most natural?", opts: [
+            { l: "A. She reads aloud, takes brief notes, and reviews key terms.", ok: true, r: "Parallel verbs ('reads', 'takes', 'reviews') create smooth rhythm." },
+            { l: "B. She reads aloud, taking brief notes, and review key terms.", ok: false, r: "Breaks parallelism with mixed forms." },
+            { l: "C. She reading aloud and brief notes and reviews.", ok: false, r: "Missing main verb structure and unbalanced phrases." }
+          ]}
+        ),
+        sp("e", "5. Self-Exam Set E", "Self-Exam 5: Mixed CET-4 Phase 1 Check (Full Keys)",
+          "自测卷 5：综合热身检查——检验主干、逻辑词与证据边界。",
+          [
+            { t: "p", p: "Take your time and check why each distractor is or isn't supported." }
+          ],
+          { q: "A survey reports that 60% of sampled sophomores prefer evening review. Which conclusion is sound?", opts: [
+            { l: "A. Among those surveyed, a majority favored evening review", ok: true, r: "Stays faithful to the sample and majority figure (60%)." },
+            { l: "B. 100% of sophomores everywhere dislike mornings", ok: false, r: "Exaggerates both sample scope and percentage." },
+            { l: "C. Evening review has zero drawbacks for anyone", ok: false, r: "Unstated claim." }
+          ]}
+        )
+      ],
+
+      s09: [
+        sp("a", "1. Game 1: Connector Match", "Interactive Game 1: Connector & Logic Matcher",
+          "互动游戏 1：点击左侧连接词，再点击右侧对应的逻辑功能进行配对。",
+          [
+            { t: "game1" }
+          ],
+          { q: "Which connector best introduces an unexpected contrast after a positive expectation?", opts: [
+            { l: "A. nevertheless / however", ok: true, r: "Signals an unexpected turn or contrast." },
+            { l: "B. in the same way", ok: false, r: "Signals similarity, not contrast." },
+            { l: "C. for instance", ok: false, r: "Signals an example." }
+          ]}
+        ),
+        sp("b", "2. Game 2: Spine vs. Fluff", "Interactive Game 2: Sentence Spine vs. Extra Detail",
+          "互动游戏 2：快速区分句子主干与修饰/补充信息。",
+          [
+            { t: "p", p: "In 'With calm focus, the sophomore answered every question carefully,' 'With calm focus' and 'carefully' add manner/context around the core action." }
+          ],
+          { q: "What is the core subject and verb of 'With calm focus, the sophomore answered every question carefully'?", opts: [
+            { l: "A. Subject: 'the sophomore' | Verb: 'answered'", ok: true, r: "Core action is who answered what." },
+            { l: "B. Subject: 'focus' | Verb: 'carefully'", ok: false, r: "'Focus' is inside a prepositional phrase and 'carefully' is an adverb." },
+            { l: "C. Subject: 'question' | Verb: 'with'", ok: false, r: "'Question' is the object and 'with' is a preposition." }
+          ]}
+        ),
+        sp("c", "3. Game 3: Stem Builder", "Interactive Game 3: Word-Part & Meaning Puzzle",
+          "互动游戏 3：用词根词缀线索拼出词义方向。",
+          [
+            { t: "list", h: "Clue Pairs", items: [
+              "<strong>re-</strong> (back / again) + <strong>view</strong> (see) = looking over again",
+              "<strong>pre-</strong> (before) + <strong>dict</strong> (say/tell) = stating beforehand"
+            ]}
+          ],
+          { q: "Combining 'pre-' (before) and 'dict' (say/tell) points to 'predict', which means:", opts: [
+            { l: "A. To state or estimate what will happen in advance", ok: true, r: "Matches 'before' + 'say/tell'." },
+            { l: "B. To forget what happened last year", ok: false, r: "Unrelated to the word parts." },
+            { l: "C. To print a book in color", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("d", "4. Game 4: Trap Defuser", "Interactive Game 4: Defuse the Extreme-Word Bomb",
+          "互动游戏 4：拆解“绝对化炸弹”选项。",
+          [
+            { t: "p", p: "Watch out for words like <em>always, never, all, none, proves beyond doubt</em> when the text is cautious." }
+          ],
+          { q: "Which sentence shows healthy caution rather than an extreme trap?", opts: [
+            { l: "A. 'Practicing past-style items can highlight recurring question patterns.'", ok: true, r: "Uses 'can' and 'recurring' accurately." },
+            { l: "B. 'Practicing past items guarantees a top score with no other study.'", ok: false, r: "Unrealistic guarantee." },
+            { l: "C. 'Past items have no connection to exam format at all.'", ok: false, r: "Too extreme." }
+          ]}
+        ),
+        sp("e", "5. Game 5: Logic Sprint", "Interactive Game 5: Quick Logic & Condition Check",
+          "互动游戏 5：条件与逻辑快问快答。",
+          [
+            { t: "p", p: "Check whether a condition is required, sufficient, or merely one factor." }
+          ],
+          { q: "If a rule says 'To join the workshop, bring a notebook,' and Mei brought a notebook, what is true?", opts: [
+            { l: "A. She met the notebook requirement stated in the rule", ok: true, r: "Directly satisfies that condition." },
+            { l: "B. She automatically knows every answer in advance", ok: false, r: "Bringing a notebook does not grant prior knowledge." },
+            { l: "C. No one else can join", ok: false, r: "Not stated." }
+          ]}
+        )
+      ],
+
+      s10: [
+        sp("a", "1. Fact vs. Claim", "Deep Thinking 1: Separating Observation, Explanation & Value Claim",
+          "深度思维 1：把“观察到的现象”、“推测的原因”和“价值判断/建议”分开，看清论证层次。",
+          [
+            { t: "table", headers: ["Layer", "What It Does", "Example"], rows: [
+              ["Observation", "States what was seen or measured", "<em>Four students arrived ten minutes early.</em>"],
+              ["Explanation", "Proposes why it happened", "<em>They wanted quiet seats near the front.</em>"],
+              ["Value / Advice", "Recommends or judges what should be done", "<em>Arriving early is a smart habit for focus.</em>"]
+            ]}
+          ],
+          { q: "Why is separating 'observation' from 'explanation' useful in reading and life?", opts: [
+            { l: "A. Two people can agree on a fact while testing different explanations for it", ok: true, r: "Keeps facts clear from hypotheses." },
+            { l: "B. Because observations never need checking", ok: false, r: "Even observations should be checked carefully." },
+            { l: "C. Because explanations are always proven facts", ok: false, r: "An explanation is a proposed reason that needs support." }
+          ]}
+        ),
+        sp("b", "2. Hidden Assumptions", "Deep Thinking 2: Uncovering Unstated Assumptions",
+          "深度思维 2：找“隐藏前提”——很多论证看似顺理成章，其实跳过了关键假设。",
+          [
+            { t: "p", p: "<strong>Example:</strong> 'This app has many downloads, so it is the best English learning tool.' <strong>Hidden assumption:</strong> Number of downloads equals learning effectiveness for every user." }
+          ],
+          { q: "What is a hidden assumption in 'This textbook is thick, so it covers everything you need'?", opts: [
+            { l: "A. Thickness or page count guarantees complete coverage and clear teaching", ok: true, r: "Assumes length equals completeness and quality." },
+            { l: "B. Textbooks are printed on paper", ok: false, r: "A physical detail, not the logical leap in the argument." },
+            { l: "C. Students read books", ok: false, r: "Does not address the 'thick = complete' claim." }
+          ]}
+        ),
+        sp("c", "3. Alternative Causes", "Deep Thinking 3: Considering Alternative Explanations",
+          "深度思维 3：看到 A 和 B 同时出现，别急着认定 A 导致 B，想想还有没有别的原因 C。",
+          [
+            { t: "p", p: "If scores rise after a student changes study time, it could help—or better sleep, a quieter room, or reviewing mistakes might also play a role." }
+          ],
+          { q: "When two things happen around the same time, critical thinking asks:", opts: [
+            { l: "A. Could another factor or coincidence also explain part of the change?", ok: true, r: "Tests alternative explanations instead of jumping to one cause." },
+            { l: "B. How to ignore all other possibilities", ok: false, r: "Ignoring alternatives narrows analysis." },
+            { l: "C. Only how to argue louder", ok: false, r: "Critical thinking relies on clear reasoning, not volume." }
+          ]}
+        ),
+        sp("d", "4. Evidence Limits", "Deep Thinking 4: Checking Sample Size & Scope Limits",
+          "深度思维 4：看清样本范围——少数人的经历或单一场景，不能直接推给全体。",
+          [
+            { t: "p", p: "A study method that works great for one person may need adjustment for another person's schedule, goals, and background." }
+          ],
+          { q: "If three friends like a study method, what is the most accurate conclusion?", opts: [
+            { l: "A. It works well for those three friends and is worth testing to see if it fits you", ok: true, r: "Respects the small sample while staying open to testing." },
+            { l: "B. It is scientifically proven for every human in every situation", ok: false, r: "Overreaches beyond three friends' experience." },
+            { l: "C. It cannot possibly help anyone else", ok: false, r: "Unwarranted dismissal." }
+          ]}
+        ),
+        sp("e", "5. Thinking Game", "Game: Spot the Leap in Reasoning",
+          "互动思维游戏：找出推理中最容易跳步的地方。",
+          [
+            { t: "p", p: "Statement: 'Li passed the quiz after drinking coffee, so coffee is the secret to passing every quiz.'" }
+          ],
+          { q: "What is the weakest part of that statement?", opts: [
+            { l: "A. Jumping from one quiz and one drink to 'every quiz' and 'the secret'", ok: true, r: "Overgeneralizes and isolates a single factor." },
+            { l: "B. Mentioning a quiz", ok: false, r: "Quizzes are a normal study context." },
+            { l: "C. Using a comma", ok: false, r: "Punctuation is not the logical flaw." }
+          ]}
+        )
+      ],
+
+      s11: [
+        sp("a", "1. WHAT & HOW", "5W1H Part 1: WHAT It Says & HOW It Works",
+          "用 WHAT（是什么/讲什么）和 HOW（怎么运作/怎么做到）拆解句子与文章。",
+          [
+            { t: "list", h: "Applying WHAT & HOW", items: [
+              "<strong>WHAT:</strong> What is the central topic, claim, or action? Summarize it in plain words.",
+              "<strong>HOW:</strong> What steps, mechanisms, or methods produce the result?"
+            ]}
+          ],
+          { q: "In a passage explaining how spaced review improves recall, which question asks about the process?", opts: [
+            { l: "A. HOW does revisiting material at spaced intervals strengthen memory?", ok: true, r: "'How' asks for the mechanism/process." },
+            { l: "B. WHO is the author's favorite actor?", ok: false, r: "Off-topic." },
+            { l: "C. WHAT color is the cover?", ok: false, r: "Irrelevant to the mechanism." }
+          ]}
+        ),
+        sp("b", "2. WHY, WHEN & WHERE", "5W1H Part 2: WHY It Matters, WHEN It Applies & WHERE It Fits",
+          "用 WHY（为什么）、WHEN（什么时候/条件变化）、WHERE（在什么语境/范围）定位边界。",
+          [
+            { t: "list", h: "Applying WHY, WHEN & WHERE", items: [
+              "<strong>WHY:</strong> What reason, motive, or cause is given?",
+              "<strong>WHEN:</strong> Under what time frame or condition does this hold?",
+              "<strong>WHERE:</strong> In what setting, section, or scope does it apply?"
+            ]}
+          ],
+          { q: "Why is checking 'WHEN' and 'WHERE' helpful in reading comprehension?", opts: [
+            { l: "A. A statement true in one context or time period may not hold in another", ok: true, r: "Keeps answers anchored to exact scope and conditions." },
+            { l: "B. Because time and context never change anything", ok: false, r: "Time shifts and conditions frequently change meaning." },
+            { l: "C. So you can skip reading the question", ok: false, r: "You still read carefully." }
+          ]}
+        ),
+        sp("c", "3. English as a System", "English as an Interlocking System (Not Isolated Bits)",
+          "把英语看作系统：词性、词序、连接词和上下文互相配合，改一个零件会影响整体意思。",
+          [
+            { t: "p", p: "<strong>System View:</strong> Changing word order (<em>only I read...</em> vs. <em>I only read...</em>) or flipping a connector (<em>although</em> vs. <em>because</em>) shifts the whole system's meaning." }
+          ],
+          { q: "Why does viewing English as a system help more than memorizing isolated rules?", opts: [
+            { l: "A. You see how words, grammar slots, and connectors work together to create meaning", ok: true, r: "Connects form, position, and function." },
+            { l: "B. Because grammar rules do not affect sentence meaning", ok: false, r: "Structure and connectors directly shape meaning." },
+            { l: "C. Because you never need context", ok: false, r: "Context interacts with words and grammar." }
+          ]}
+        ),
+        sp("d", "4. System Game", "Game: 5W1H Question Builder",
+          "互动游戏：为给定句子选出最贴切的 5W1H 分析问题。",
+          [
+            { t: "p", p: "Sentence: 'During exam week, many students move from casual browsing to focused practice tests.'" }
+          ],
+          { q: "Which question targets the 'WHEN' dimension of this sentence?", opts: [
+            { l: "A. When do many students shift toward focused practice tests?", ok: true, r: "Points directly to 'During exam week'." },
+            { l: "B. Why is water wet?", ok: false, r: "Unrelated." },
+            { l: "C. Who invented paper clips?", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("e", "5. Why System Thinking", "How System Thinking Builds Exam Calmness",
+          "当你看懂句子各部分如何配合时，遇到长句不再是“撞墙”，而是拆零件、找主干、看关系。",
+          [
+            { t: "p", p: "System thinking turns guesswork into a repeatable method." }
+          ],
+          { q: "What happens when you analyze how parts of a sentence relate to each other?", opts: [
+            { l: "A. Complex sentences become easier to unpack systematically", ok: true, r: "Structure brings clarity." },
+            { l: "B. Every sentence becomes longer", ok: false, r: "Analysis clarifies meaning; it doesn't add clutter." },
+            { l: "C. You no longer need to check accuracy", ok: false, r: "Accuracy checks remain essential." }
+          ]}
+        )
+      ],
+
+      s12: [
+        sp("a", "1. Condition vs. Guarantee", "Logic 1: Conditions, Guarantees & Common Reversals",
+          "逻辑 1：条件不等于保证。看到 If P, then Q，别把 Q 成立反推成 P 必然成立。",
+          [
+            { t: "p", p: "<strong>Example:</strong> 'If you review your mistakes, you improve faster.' That does not mean everyone who improves only used one method, nor does one mistake mean failure." }
+          ],
+          { q: "If 'If a student practices regularly, their confidence grows' is true, what follows if a student's confidence grows?", opts: [
+            { l: "A. It does not automatically prove regular practice was the only reason", ok: true, r: "Avoids affirming the consequent as a sole cause." },
+            { l: "B. It proves they never made a single mistake", ok: false, r: "Not implied." },
+            { l: "C. It proves they never slept", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("b", "2. Negation Rules", "Logic 2: Negating 'All', 'Some' & 'Both'",
+          "逻辑 2：否定词最容易踩坑！“不是所有人都……”不等于“所有人都没有……”。",
+          [
+            { t: "table", headers: ["Statement", "Accurate Negation / Opposite", "Common Mistake"], rows: [
+              ["<em>All students agree.</em>", "<em>Not all students agree</em> (at least one disagrees).", "Saying <em>No student agrees</em>."],
+              ["<em>Both A and B are true.</em>", "<em>At least one of A or B is not true.</em>", "Assuming both must be false."],
+              ["<em>Often true</em>", "<em>Not always true</em> (sometimes/rarely).", "Claiming <em>never true</em>."]
+            ]}
+          ],
+          { q: "What is the accurate negation of 'All options in this list are correct'?", opts: [
+            { l: "A. Not all options in this list are correct (at least one is incorrect)", ok: true, r: "Exact logical negation of a universal 'all' claim." },
+            { l: "B. Zero options in this list are correct", ok: false, r: "Too strong—one could still be right." },
+            { l: "C. Every option is twice as correct", ok: false, r: "Nonsensical." }
+          ]}
+        ),
+        sp("c", "3. Common Fallacies", "Logic 3: Spotting Everyday Reasoning Slip-Ups",
+          "逻辑 3：识别常见推理滑坡——以偏概全、非黑即白（假两难）、转移焦点。",
+          [
+            { t: "list", h: "Watch for These Slip-Ups", items: [
+              "<strong>False Dilemma:</strong> Forcing a choice between two extremes when middle options exist.",
+              "<strong>Hasty Generalization:</strong> Judging a whole group from one or two examples.",
+              "<strong>Straw Man:</strong> Attacking an exaggerated version of someone's point."
+            ]}
+          ],
+          { q: "Saying 'Either you study four hours non-stop every night or you will fail' is an example of:", opts: [
+            { l: "A. A false dilemma (ignoring realistic, balanced study plans)", ok: true, r: "Presents an artificial all-or-nothing choice." },
+            { l: "B. A mathematical proof", ok: false, r: "It is an exaggerated claim, not a proof." },
+            { l: "C. A neutral factual report", ok: false, r: "It makes a strong predictive claim." }
+          ]}
+        ),
+        sp("d", "4. Trap Radar", "Logic 4: Exam Distractor Radar",
+          "考场排雷雷达：遇到选项里出现绝对词、新造因果或偷换概念，先停一秒核对原文。",
+          [
+            { t: "p", p: "<strong>Rule of Thumb:</strong> A correct reading answer usually stays close to what the text actually supports—neither shrinking nor inflating it." }
+          ],
+          { q: "When two options look tempting, which habit helps pick the better one on a reading test?", opts: [
+            { l: "A. Match each option directly against the exact text evidence and scope", ok: true, r: "Evidence alignment is the cleanest tie-breaker." },
+            { l: "B. Pick the option with the most dramatic words", ok: false, r: "Dramatic or extreme wording often signals a trap." },
+            { l: "C. Close your eyes and tap randomly", ok: false, r: "Careful evidence checking is much more reliable." }
+          ]}
+        ),
+        sp("e", "5. Logic Game", "Game: True, False, or Not Enough Info?",
+          "互动逻辑游戏：判断结论是否能从前提稳妥推出。",
+          [
+            { t: "p", p: "Premise: 'Every passage in Set A has a title.' Conclusion: 'Set A has at least one passage with a title (if Set A is non-empty).'" }
+          ],
+          { q: "How strong is the conclusion given the premise?", opts: [
+            { l: "A. Logically consistent with the premise", ok: true, r: "Follows directly from the premise." },
+            { l: "B. Directly contradicts 'Every passage in Set A has a title'", ok: false, r: "It agrees with the premise rather than contradicting it." },
+            { l: "C. Requires ignoring the premise", ok: false, r: "It directly applies the premise." }
+          ]}
+        )
+      ],
+
+      s13: [
+        sp("a", "1. Reverse Arguments", "Reverse Arguments: Flipping the Claim to Test Its Strength",
+          "反向论证：把原观点反过来问一问——如果反着来会怎样？什么证据能支持或推翻它？",
+          [
+            { t: "p", p: "<strong>Example:</strong> Claim: 'Silent solo study is the only way to prepare.' Reverse test: What if discussing a tricky question with a peer helps clarify a concept? Testing the reverse exposes one-sidedness." }
+          ],
+          { q: "What is a key benefit of testing a reverse argument?", opts: [
+            { l: "A. It reveals hidden limits or one-sidedness in a claim", ok: true, r: "Helps test where a claim holds and where it breaks down." },
+            { l: "B. It proves that every opposite statement is true", ok: false, r: "Reversing a claim tests it; it doesn't automatically prove the opposite." },
+            { l: "C. It replaces reading the question", ok: false, r: "You still need accurate reading." }
+          ]}
+        ),
+        sp("b", "2. Counter-Examples", "Finding Sharp Counter-Examples",
+          "反例思维：只要找到一个符合条件却不符合结论的例子，就能指出“绝对化说法”的漏洞。",
+          [
+            { t: "p", p: "If someone says 'Nobody ever improves their English after freshman year,' a single sophomore who steadily raises their reading score through consistent practice serves as a clear counter-example to 'nobody ever'." }
+          ],
+          { q: "What does a strong counter-example do to an 'always / never / nobody' claim?", opts: [
+            { l: "A. It shows the absolute claim does not hold without exception", ok: true, r: "One genuine counter-example refutes a universal claim." },
+            { l: "B. It forces everyone to agree on unrelated topics", ok: false, r: "Too broad." },
+            { l: "C. It changes past calendar dates", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("c", "3. Fair Debate Steps", "Structured Debate: Fair Summary + Evidence + Counter-Point",
+          "理性辩论三步法：先准确复述对方观点（不歪曲），再指出证据或范围缺口，最后给出具体理由或反例。",
+          [
+            { t: "list", h: "Calm Debate Formula", items: [
+              "<strong>1. State fairly:</strong> <em>If I understand your point, you are arguing that...</em>",
+              "<strong>2. Pinpoint the gap:</strong> <em>However, that assumes... / In situations where...</em>",
+              "<strong>3. Offer support:</strong> <em>Here is a case or reason that points another way...</em>"
+            ]}
+          ],
+          { q: "Why start a rebuttal by stating the other side's view accurately?", opts: [
+            { l: "A. It keeps the argument focused on the real claim rather than a distorted version", ok: true, r: "Avoids straw-manning and builds clarity." },
+            { l: "B. So you never have to support your own point", ok: false, r: "Supporting your own point still matters." },
+            { l: "C. To make the discussion longer without content", ok: false, r: "Clarity is the goal, not filler." }
+          ]}
+        ),
+        sp("d", "4. Debate Game", "Game: Build a Calm Counter-Response",
+          "互动辩论游戏：选出最理性、最有说服力的回应方式。",
+          [
+            { t: "p", p: "Partner says: 'Memorizing long word lists alone is enough for CET-4 reading.'" }
+          ],
+          { q: "Which response is calm, specific, and logically sound?", opts: [
+            { l: "A. 'Word lists help recognize terms, but reading in context and tracking sentence structure are also needed to understand relationships.'", ok: true, r: "Acknowledges the partial value while pointing out what is missing." },
+            { l: "B. 'That is the worst idea in human history!'", ok: false, r: "Emotional exaggeration without substance." },
+            { l: "C. 'Words do not exist in reading.'", ok: false, r: "False." }
+          ]}
+        ),
+        sp("e", "5. Why Debate Helps", "How Debate & Reverse Thinking Improve Writing & Reading",
+          "能写出反向观点和反例，说明你真正看懂了论点边界——这在CET-4议论文写作和推理题中都非常实用。",
+          [
+            { t: "p", p: "Anticipating counter-arguments helps you write clearer, more balanced paragraphs and spot weak claims in passages." }
+          ],
+          { q: "How does practicing reverse arguments help your English writing?", opts: [
+            { l: "A. It helps you anticipate objections and state your own claim more clearly", ok: true, r: "Improves clarity and balance in argument writing." },
+            { l: "B. It means you never need clear topic sentences", ok: false, r: "Clear topic sentences still anchor paragraphs." },
+            { l: "C. It replaces checking basic grammar", ok: false, r: "Grammar and clarity both matter." }
+          ]}
+        )
+      ],
+
+      s14: [
+        sp("a", "1. Sets & Subsets", "Math for English 1: Sets & Subsets (集合与子集)",
+          "集合与子集：“所有阅读材料”是大集合，CET-4 阅读只是其中一个子集。子集性质不一定等于全集性质。",
+          [
+            { t: "p", p: "<strong>Set View:</strong> Let <em>U</em> = all English texts, and <em>S</em> = short campus reading passages. A rule that applies to <em>S</em> doesn't automatically apply to every technical manual in <em>U</em>." }
+          ],
+          { q: "If Set A is a subset of Set B, what is always true?", opts: [
+            { l: "A. Every member of Set A is also in Set B, though Set B may contain more", ok: true, r: "Core definition of a subset." },
+            { l: "B. Set A and Set B must have the exact same size", ok: false, r: "A subset can be smaller." },
+            { l: "C. Set B has no members outside Set A", ok: false, r: "Not necessarily." }
+          ]}
+        ),
+        sp("b", "2. Boolean AND / OR", "Math for English 2: Boolean AND & OR in Rules and Sentences",
+          "布尔逻辑：A AND B 要求两者同时成立；A OR B 只要至少一个成立（或两者都成立）即可。",
+          [
+            { t: "table", headers: ["Expression", "True When...", "Watch Out For"], rows: [
+              ["A <strong>AND</strong> B", "Both A is true AND B is true", "If either A or B is false, the whole AND statement is false."],
+              ["A <strong>OR</strong> B", "A is true, or B is true, or both are true", "Do not treat inclusive OR as 'only one can ever happen' unless stated."]
+            ]}
+          ],
+          { q: "Suppose a rule says: 'Submit a draft AND complete peer check.' You only submitted a draft. Is the requirement met?", opts: [
+            { l: "A. No—AND requires both parts to be completed", ok: true, r: "Both conditions must hold for AND." },
+            { l: "B. Yes—doing one part is always enough for AND", ok: false, r: "That describes OR, not AND." },
+            { l: "C. Only on Tuesdays", ok: false, r: "Unrelated." }
+          ]}
+        ),
+        sp("c", "3. Quantifiers", "Math for English 3: Quantifiers (Some, Most, All, None)",
+          "量词范围：Some（至少部分/一些）≠ Most（超过一半）≠ All（全部 100%）。做题千万别把 Some 偷换成 All！",
+          [
+            { t: "p", p: "<strong>Precision Check:</strong> If 'some students' prefer morning study, it is compatible with 20% or 40%—it does not prove 100%." }
+          ],
+          { q: "Which quantifier is logically weaker (safer when evidence only shows a partial group)?", opts: [
+            { l: "A. Some / many (depending on evidence)", ok: true, r: "Avoids overstating to 'all' or 'every'." },
+            { l: "B. Every single one without exception", ok: false, r: "Strongest universal claim; needs strong proof." },
+            { l: "C. 100% guaranteed", ok: false, r: "Absolute certainty." }
+          ]}
+        ),
+        sp("d", "4. Formula & Slots", "Math for English 4: Equation-Like Sentence Slots",
+          "把句子看成带槽位的公式：[Subject] + [Main Verb] + [Object/Complement]。先填对槽位，再看词性是否匹配。",
+          [
+            { t: "p", p: "<strong>Formula:</strong> <code>Sentence Core = Subject (Noun/Pronoun) + Finite Verb + Object/Complement</code>. Missing a core slot is like leaving a required variable blank." }
+          ],
+          { q: "In the slot pattern [Subject] + [Verb] + [Object], which word normally fills the [Verb] slot?", opts: [
+            { l: "A. A verb showing action or state (such as 'analyzes' or 'build')", ok: true, r: "Verbs express the action or state in the clause." },
+            { l: "B. A period", ok: false, r: "Punctuation ends a sentence; it isn't the verb." },
+            { l: "C. An empty blank forever", ok: false, r: "A finite verb is needed to form a complete clause." }
+          ]}
+        ),
+        sp("e", "5. Math-English Game", "Game: Quantifier & Set Precision Check",
+          "互动数学-英语游戏：检验量词与集合边界。",
+          [
+            { t: "p", p: "Fact: 'Most passages in this set include a contrast connector.' Question: 'Does every passage include one?'" }
+          ],
+          { q: "What is the accurate answer?", opts: [
+            { l: "A. Not necessarily—'most' means the majority, not necessarily every single one", ok: true, r: "Distinguishes 'most' from 'all/every'." },
+            { l: "B. Yes—'most' and 'every' mean the exact same thing", ok: false, r: "'Most' leaves room for exceptions." },
+            { l: "C. No—it means zero passages do", ok: false, r: "'Most' indicates a majority." }
+          ]}
+        )
+      ],
+
+      s15: [
+        sp("a", "1. Know Your Pace", "Self-Discovery 1: Knowing Your Energy & Attention Pattern",
+          "认识自己 1：观察自己什么时候注意力最稳、什么时候容易犯困，把难点安排在高能时段。",
+          [
+            { t: "p", p: "Everyone has natural highs and lows in attention. Noticing when your mind is sharpest lets you put vocabulary or reading reasoning where it works best." }
+          ],
+          { q: "How does tracking your own attention pattern help your study plan?", opts: [
+            { l: "A. You can schedule demanding tasks when your focus is naturally steadier", ok: true, r: "Aligns task difficulty with personal energy." },
+            { l: "B. It forces you to copy someone else's exact schedule blindly", ok: false, r: "Self-knowledge helps tailor habits to fit you." },
+            { l: "C. It means you never need breaks", ok: false, r: "Breaks still support sustained focus." }
+          ]}
+        ),
+        sp("b", "2. Error Patterns", "Self-Discovery 2: Finding Your Personal Mistake Pattern",
+          "认识自己 2：每个人常错的点不同——有人是词义看快了，有人是主谓看岔了，有人是过度推理。找出你的 top 2 习惯，提分最快。",
+          [
+            { t: "list", h: "Common Personal Patterns", items: [
+              "<strong>Rushing past 'not / except / unless':</strong> Slowing down by two seconds catches reversal words.",
+              "<strong>Over-interpreting feelings:</strong> Reading what is not written in the text.",
+              "<strong>Skipping review:</strong> Doing new sets without checking why old ones went wrong."
+            ]}
+          ],
+          { q: "What is the smartest way to use your own mistake history?", opts: [
+            { l: "A. Spot recurring habits (like missing 'not' or over-generalizing) and check for them", ok: true, r: "Targeted awareness prevents repeating the same slip." },
+            { l: "B. Hide your mistakes and pretend they never happened", ok: false, r: "Examining mistakes is how errors shrink." },
+            { l: "C. Treat every mistake as proof you cannot improve", ok: false, r: "Every spotted pattern is a fixable habit." }
+          ]}
+        ),
+        sp("c", "3. Growth Mindset", "Self-Discovery 3: Growth Through Steady Practice",
+          "认识自己 3：能力不是一成不变的“固定标签”，而是通过清晰方法和反复练习逐步长出来的。",
+          [
+            { t: "p", p: "When you say 'I haven't mastered this pattern yet' instead of 'I'm bad at English,' you keep the door open to improvement." }
+          ],
+          { q: "Why does adding 'yet' or focusing on a specific skill help confidence?", opts: [
+            { l: "A. It frames a current gap as improvable through practice rather than permanent", ok: true, r: "Supports calm persistence." },
+            { l: "B. It means you never have to try", ok: false, r: "Practice is still what builds skill." },
+            { l: "C. It changes exam rules by magic", ok: false, r: "It changes how you approach learning." }
+          ]}
+        ),
+        sp("d", "4. Calm & Focus", "Self-Discovery 4: Managing Exam Nerves Calmly",
+          "认识自己 4：考前和做题时紧张很正常。用呼吸、先做有把握的题、遇到卡点标记后推进来稳住节奏。",
+          [
+            { t: "list", h: "Calm Reset Steps", items: [
+              "Take two slow breaths before starting a section.",
+              "Focus on the current item rather than worrying about earlier ones.",
+              "Use the visual toggles at the top of this page (warm paper mode, larger text, Chinese guides) whenever your eyes need comfort."
+            ]}
+          ],
+          { q: "What helps when you feel tense during a practice set?", opts: [
+            { l: "A. Take a brief calm breath and focus on one clear step at a time", ok: true, r: "Restores steadiness and attention." },
+            { l: "B. Rush through every question without reading", ok: false, r: "Rushing increases careless errors." },
+            { l: "C. Panic over every single word", ok: false, r: "Panic drains working memory." }
+          ]}
+        ),
+        sp("e", "5. Privacy & Ethics", "Self-Discovery 5: Zero Data Collection & Non-Profit Pledge",
+          "隐私与公益声明：本网站为免费公益志愿学习工具，与临沂大学、任何企业或四六级官方无隶属关系，零数据收集。",
+          [
+            { t: "p", p: "No cookies, no localStorage/sessionStorage, no accounts or forms, and no tracking scripts are used anywhere on this page." }
+          ],
+          { q: "Which statement accurately describes data collection on this site?", opts: [
+            { l: "A. Zero data is collected—no cookies, storage, forms, or tracking are used", ok: true, r: "Matches the site's zero-data design." },
+            { l: "B. Your answers are sent to an external grading server", ok: false, r: "All checks run locally in your browser with zero data collection." },
+            { l: "C. It is an official Linyi University or CET-4 portal", ok: false, r: "It is an independent volunteer non-profit study resource." }
+          ]}
+        )
+      ]
     };
 
-    const EST_ITEMS = [
-      {
-        q: "1. Pick the complete sentence:",
-        opts: [
-          { t: "Because the class started early.", v: 0 },
-          { t: "We read two short texts today.", v: 1 },
-          { t: "Walking slowly across the yard.", v: 0 }
-        ]
-      },
-      {
-        q: "2. 'The list of new words ______ clear.' Choose the verb:",
-        opts: [
-          { t: "is (matches singular 'list')", v: 1 },
-          { t: "are", v: 0 },
-          { t: "being", v: 0 }
-        ]
-      },
-      {
-        q: "3. 'Although it was cold, he kept practicing.' What does 'although' show?",
-        opts: [
-          { t: "A contrast between condition and action", v: 1 },
-          { t: "A mathematical sum", v: 0 },
-          { t: "A file extension", v: 0 }
-        ]
-      },
-      {
-        q: "4. Which choice avoids an extreme trap?",
-        opts: [
-          { t: "Steady review often supports steady progress.", v: 1 },
-          { t: "Every person always gets 100% with zero effort.", v: 0 },
-          { t: "No learner has ever improved.", v: 0 }
-        ]
-      },
-      {
-        q: "5. In 'A AND B', when is the combined condition true?",
-        opts: [
-          { t: "When both A and B are true", v: 1 },
-          { t: "Only when A is false", v: 0 },
-          { t: "Whenever B is ignored", v: 0 }
-        ]
-      }
-    ];
-
-    const MCQS = [
-      {
-        host: "q-p04",
-        badge: "ENG 020–035 • Clause Check",
-        q: "Which option is a complete sentence?",
-        opts: [
-          { l: "A. They finish their warm-up notes quickly.", ok: true, r: "Has subject 'They' and finite verb 'finish'." },
-          { l: "B. When they finish their warm-up notes.", ok: false, r: "Starts with 'When'—a dependent clause needing a main clause." },
-          { l: "C. Warm-up notes on the desk.", ok: false, r: "Noun phrase with no finite verb." }
-        ]
-      },
-      {
-        host: "q-p04",
-        badge: "ENG 020–035 • Verb Choice",
-        q: "Please ______ the key word before answering.",
-        opts: [
-          { l: "A. underline", ok: true, r: "Fits marking key words in text." },
-          { l: "B. loudly", ok: false, r: "Adverb, not a verb." },
-          { l: "C. window", ok: false, r: "Noun that does not fit the action." }
-        ]
-      },
-      {
-        host: "q-p05",
-        badge: "ENG 040–055 • Agreement",
-        q: "The pile of review sheets ______ neat and organized.",
-        opts: [
-          { l: "A. is", ok: true, r: "Singular subject 'The pile' takes 'is', even with plural 'sheets' nearby." },
-          { l: "B. are", ok: false, r: "Confuses plural 'sheets' with singular subject 'The pile'." },
-          { l: "C. be", ok: false, r: "Uninflected base form does not fit here." }
-        ]
-      },
-      {
-        host: "q-p05",
-        badge: "ENG 040–055 • Connector",
-        q: "The rain stopped; ______, we went for a brisk walk.",
-        opts: [
-          { l: "A. therefore", ok: true, r: "Shows a natural result after the rain stopped." },
-          { l: "B. unless", ok: false, r: "Expresses a condition, not a result here." },
-          { l: "C. scarcely", ok: false, r: "Does not link the two clauses logically." }
-        ]
-      },
-      {
-        host: "q-p06",
-        badge: "ENG 060–070+ • Inference",
-        q: "If a writer says 'Vocabulary lists help at first, yet reading in context builds real flexibility', what is the main point?",
-        opts: [
-          { l: "A. Reading in context adds flexibility beyond basic word lists.", ok: true, r: "Accurately captures the contrast and main point." },
-          { l: "B. Word lists can never be seen by anyone.", ok: false, r: "Overstates the claim." },
-          { l: "C. Context removes the need to read.", ok: false, r: "Contradicts the text." }
-        ]
-      },
-      {
-        host: "q-p07a",
-        badge: "Passage 1 • Comprehension",
-        q: "According to Passage 1, why do short breaks help?",
-        opts: [
-          { l: "A. They ease mental fatigue so the next study block stays sharper.", ok: true, r: "Directly supported by the passage." },
-          { l: "B. They replace all reading.", ok: false, r: "Not stated." },
-          { l: "C. Because sitting for four hours never tires the mind.", ok: false, r: "Contradicts the passage." }
-        ]
-      },
-      {
-        host: "q-p07b",
-        badge: "Passage 2 • Comprehension",
-        q: "What role does the three-item checklist play in Passage 2?",
-        opts: [
-          { l: "A. It catches small careless errors quickly before sending work.", ok: true, r: "Matches the passage's explanation." },
-          { l: "B. It takes hours to complete.", ok: false, r: "Passage says under a minute." },
-          { l: "C. It replaces checking details.", ok: false, r: "It helps check details." }
-        ]
-      },
-      {
-        host: "q-p08",
-        badge: "Mini Quiz • Accuracy",
-        q: "Which statement is the safest summary of a careful study habit?",
-        opts: [
-          { l: "A. Consistent short sessions often build steadier recall than last-minute cramming.", ok: true, r: "Balanced and evidence-grounded." },
-          { l: "B. Every single learner gets identical scores on every test.", ok: false, r: "Extreme generalization." },
-          { l: "C. Reviewing mistakes never helps.", ok: false, r: "False." }
-        ]
-      },
-      {
-        host: "q-g2",
-        badge: "Game 2 • Sentence vs. Fragment",
-        q: "Spot the complete sentence:",
-        opts: [
-          { l: "A. Clear notes save time during review.", ok: true, r: "Complete subject + verb + object." },
-          { l: "B. After reviewing the first two pages.", ok: false, r: "Incomplete clause." },
-          { l: "C. A very long list of words.", ok: false, r: "Fragment." }
-        ]
-      },
-      {
-        host: "q-g3",
-        badge: "Game 3 • Word Parts",
-        q: "What does 'export' literally suggest from its parts ('ex-' out + 'port' carry)?",
-        opts: [
-          { l: "A. Carrying goods out (to another place/market)", ok: true, r: "'Ex-' (out) + 'port' (carry)." },
-          { l: "B. Sleeping inside a train", ok: false, r: "Unrelated." },
-          { l: "C. Deleting a keyboard", ok: false, r: "Unrelated." }
-        ]
-      },
-      {
-        host: "q-g4",
-        badge: "Game 4 • Trap Defuser",
-        q: "Which option is an extreme distractor to avoid?",
-        opts: [
-          { l: "A. 'This method guarantees 100% success for all people in all cases.'", ok: true, r: "Extreme '100% / all / all' is a classic trap." },
-          { l: "B. 'This method can help learners organize key points.'", ok: false, r: "Measured and realistic." },
-          { l: "C. 'Results may vary by study habit.'", ok: false, r: "Reasonable." }
-        ]
-      },
-      {
-        host: "q-g5",
-        badge: "Game 5 • Logic Check",
-        q: "If a rule says 'Show your ID OR have a guest pass', you can enter when:",
-        opts: [
-          { l: "A. You have an ID, or a guest pass, or both", ok: true, r: "Inclusive 'OR' is satisfied if at least one condition holds." },
-          { l: "B. You have neither an ID nor a guest pass", ok: false, r: "Neither condition is met." },
-          { l: "C. You only guess a number", ok: false, r: "Not a valid pass/ID." }
-        ]
-      },
-      {
-        host: "q-p10",
-        badge: "Deep Thinking • Assumption Check",
-        q: "When evaluating an argument, checking 'unstated assumptions' means asking:",
-        opts: [
-          { l: "A. What hidden belief connects the evidence to the conclusion?", ok: true, r: "Uncovers hidden premises." },
-          { l: "B. How many commas are on the page", ok: false, r: "Surface detail, not logical structure." },
-          { l: "C. Who spoke loudest", ok: false, r: "Volume is not logic." }
-        ]
-      },
-      {
-        host: "q-p11",
-        badge: "5W1H & System • Lens Check",
-        q: "Which question best explores the mechanism of a change?",
-        opts: [
-          { l: "A. HOW does this step lead to the next step?", ok: true, r: "'How' targets process and mechanism." },
-          { l: "B. Which color is the font?", ok: false, r: "Not a mechanism question." },
-          { l: "C. None of the above", ok: false, r: "'How' directly asks how something works." }
-        ]
-      },
-      {
-        host: "q-p12",
-        badge: "Logic • Negation",
-        q: "If 'It is NOT true that both X and Y happened', what follows?",
-        opts: [
-          { l: "A. At least one of X or Y did not happen.", ok: true, r: "De Morgan / boolean negation of (X AND Y) is (NOT X OR NOT Y)." },
-          { l: "B. Neither X nor Y ever existed in history.", ok: false, r: "Too broad." },
-          { l: "C. Both X and Y definitely happened.", ok: false, r: "Contradicts the negation." }
-        ]
-      },
-      {
-        host: "q-p13",
-        badge: "Reverse & Debate • Fairness",
-        q: "In a constructive debate, why restate the opposing view fairly first?",
-        opts: [
-          { l: "A. It shows you understand the actual claim before addressing its limits or evidence.", ok: true, r: "Prevents straw-man arguments and sharpens debate." },
-          { l: "B. So you never have to give reasons", ok: false, r: "Reasons still matter." },
-          { l: "C. To interrupt the other speaker", ok: false, r: "Unhelpful." }
-        ]
-      },
-      {
-        host: "q-p14",
-        badge: "Math-English • Sets & Quantifiers",
-        q: "If 'Some students' join a club, does that prove 'All students' joined?",
-        opts: [
-          { l: "A. No—'some' means at least one/a part, not the entire set.", ok: true, r: "Quantifier precision prevents overgeneralizing." },
-          { l: "B. Yes—'some' always equals 100%.", ok: false, r: "Incorrect." },
-          { l: "C. No—'some' always means zero.", ok: false, r: "Incorrect." }
-        ]
-      }
-    ];
-
     const G1_PAIRS = [
-      { id: "c1", l: "however / on the other hand", r: "Signals contrast or a shift in idea" },
-      { id: "c2", l: "therefore / consequently", r: "Signals a result or conclusion" },
-      { id: "c3", l: "for example / such as", r: "Introduces concrete examples" },
-      { id: "c4", l: "although / even though", r: "Pairs a concession with a main point" }
+      { id: "p1", l: "however / yet", r: "Signals contrast or an unexpected turn" },
+      { id: "p2", l: "therefore / thus", r: "Signals a result or conclusion" },
+      { id: "p3", l: "for example / such as", r: "Introduces concrete illustrations" },
+      { id: "p4", l: "although / even though", r: "Pairs a concession with a main clause" }
     ];
+
+    let activeSection = "s01";
+    const activeSub = {};
+    SECTIONS.forEach((s) => (activeSub[s.id] = "a"));
 
     let selLeft = null;
     let matchedCount = 0;
 
-    function goPage(pid) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.p === pid));
-      document.querySelectorAll("section.page").forEach((s) => s.classList.toggle("active", s.id === pid));
+    function renderBlock(b) {
+      if (b.t === "p") return `<p>${b.p}</p>`;
+      if (b.t === "sub") return `<div class="sub-panel"><h3>${b.h}</h3><p>${b.p}</p></div>`;
+      if (b.t === "list") {
+        const lis = b.items.map((x) => `<li>${x}</li>`).join("");
+        return `<div class="sub-panel"><h3>${b.h}</h3><ul>${lis}</ul></div>`;
+      }
+      if (b.t === "grid2") {
+        const cols = b.cols.map((c) => `<div class="sub-panel"><h3>${c.h}</h3><p>${c.p}</p></div>`).join("");
+        return `<div class="grid-2">${cols}</div>`;
+      }
+      if (b.t === "table") {
+        const ths = b.headers.map((h) => `<th>${h}</th>`).join("");
+        const trs = b.rows.map((r) => `<tr>${r.map((td) => `<td>${td}</td>`).join("")}</tr>`).join("");
+        return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+      if (b.t === "game1") {
+        return `
+          <div class="sub-panel">
+            <h3>Match the Connectors to Their Functions</h3>
+            <p>Click a connector on the left, then click its matching function on the right.</p>
+            <div class="grid-2">
+              <div id="g1-left" class="match-col"></div>
+              <div id="g1-right" class="match-col"></div>
+            </div>
+            <div id="g1-fb" class="fb" style="display:none;"></div>
+            <button type="button" class="action-btn ghost" onclick="initGame1()">Reset Matching Game</button>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderQuiz(quiz, idPrefix) {
+      if (!quiz) return "";
+      const optsHtml = quiz.opts
+        .map((o, idx) => `<button type="button" class="opt-btn" data-qidx="${idx}">${o.l}</button>`)
+        .join("");
+
+      return `
+        <div class="sub-panel" id="${idPrefix}">
+          <span class="tag tag-mint">SELF-CHECK &amp; FULL OPTION EXPLANATION</span>
+          <div><strong>${quiz.q}</strong></div>
+          <div style="margin-top:0.55rem;">${optsHtml}</div>
+          <div class="fb" style="display:none;"></div>
+        </div>
+      `;
+    }
+
+    function wireQuiz(containerEl, quiz) {
+      if (!containerEl || !quiz) return;
+      const btns = containerEl.querySelectorAll(".opt-btn");
+      const fb = containerEl.querySelector(".fb");
+
+      btns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const picked = quiz.opts[idx];
+          btns.forEach((b) => b.classList.remove("right", "wrong"));
+          btn.classList.add(picked.ok ? "right" : "wrong");
+
+          const breakdown = quiz.opts
+            .map((o) => `<div>${o.ok ? '<span class="ok">✔ Correct</span>' : '<span class="bad">✘ Not ideal</span>'} — <strong>${o.l}</strong>: ${o.r}</div>`)
+            .join("");
+
+          fb.style.display = "block";
+          fb.innerHTML = `
+            <div>${picked.ok ? '<span class="ok">Great reasoning!</span>' : '<span class="bad">Not quite—check why each option works or fails:</span>'}</div>
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.5rem 0;" />
+            ${breakdown}
+          `;
+        });
+      });
+    }
+
+    function buildHub() {
+      const nav = document.getElementById("main-tabs");
+      const main = document.getElementById("main-content");
+      nav.innerHTML = "";
+      main.innerHTML = "";
+
+      SECTIONS.forEach((sec) => {
+        const tBtn = document.createElement("button");
+        tBtn.type = "button";
+        tBtn.className = "tab-btn" + (sec.id === activeSection ? " active" : "");
+        tBtn.textContent = sec.tab;
+        tBtn.dataset.sec = sec.id;
+        tBtn.addEventListener("click", () => selectSection(sec.id));
+        nav.appendChild(tBtn);
+
+        const secEl = document.createElement("section");
+        secEl.id = sec.id;
+        secEl.className = "page" + (sec.id === activeSection ? " active" : "");
+
+        const card = document.createElement("div");
+        card.className = `card ${sec.theme}`;
+        card.innerHTML = `<span class="tag tag-sky">${sec.badge}</span><h2>${sec.title}</h2>`;
+
+        const subBar = document.createElement("div");
+        subBar.className = "subtabs";
+        subBar.setAttribute("role", "tablist");
+        subBar.setAttribute("aria-label", `${sec.tab} sub-pages`);
+
+        const subList = DATA[sec.id] || [];
+        subList.forEach((sub) => {
+          const sBtn = document.createElement("button");
+          sBtn.type = "button";
+          sBtn.className = "subtab-btn" + (activeSub[sec.id] === sub.key ? " active" : "");
+          sBtn.textContent = sub.label;
+          sBtn.addEventListener("click", () => selectSub(sec.id, sub.key));
+          subBar.appendChild(sBtn);
+
+          const panel = document.createElement("div");
+          panel.id = `${sec.id}_${sub.key}`;
+          panel.className = "subpage-panel" + (activeSub[sec.id] === sub.key ? " active" : "");
+
+          const blocksHtml = (sub.blocks || []).map(renderBlock).join("");
+          const quizId = `quiz_${sec.id}_${sub.key}`;
+          const quizHtml = renderQuiz(sub.quiz, quizId);
+
+          panel.innerHTML = `
+            <div class="sub-panel">
+              <h3>${sub.heading}</h3>
+              <div class="cn-hint">中文提示：${sub.cn}</div>
+            </div>
+            ${blocksHtml}
+            ${quizHtml}
+          `;
+
+          card.appendChild(panel);
+          if (sub.quiz) {
+            wireQuiz(panel.querySelector(`#${quizId}`), sub.quiz);
+          }
+          if ((sub.blocks || []).some((b) => b.t === "game1")) {
+            setTimeout(() => initGame1(), 0);
+          }
+        });
+
+        card.insertBefore(subBar, card.children[2]);
+        secEl.appendChild(card);
+        main.appendChild(secEl);
+      });
+    }
+
+    function selectSection(secId) {
+      activeSection = secId;
+      document.querySelectorAll("#main-tabs .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sec === secId);
+      });
+      document.querySelectorAll("section.page").forEach((p) => {
+        p.classList.toggle("active", p.id === secId);
+      });
+      if (secId === "s09" && activeSub.s09 === "a") {
+        initGame1();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleChineseMode() {
-      const btn = document.getElementById("cn-toggle-btn");
-      const active = btn.getAttribute("aria-pressed") === "true";
-      const next = !active;
-      btn.setAttribute("aria-pressed", String(next));
-
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        const key = b.dataset.orig || b.textContent.trim();
-        b.dataset.orig = key;
-        b.textContent = next && CN_MAP[key] ? CN_MAP[key] : key;
+    function selectSub(secId, subKey) {
+      activeSub[secId] = subKey;
+      const secEl = document.getElementById(secId);
+      if (!secEl) return;
+      const subBtns = secEl.querySelectorAll(".subtab-btn");
+      const subList = DATA[secId] || [];
+      subBtns.forEach((btn, i) => {
+        btn.classList.toggle("active", subList[i] && subList[i].key === subKey);
       });
-
-      document.querySelectorAll(".cn-hint").forEach((el) => {
-        el.style.outline = next ? "2px solid #15803d" : "none";
+      secEl.querySelectorAll(".subpage-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `${secId}_${subKey}`);
       });
-    }
-
-    function toggleCalmMode() {
-      const btn = document.getElementById("calm-toggle-btn");
-      const next = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(next));
-      document.body.classList.toggle("calm-mode", next);
-    }
-
-    function toggleExtraLargeFont() {
-      const btn = document.getElementById("font-toggle-btn");
-      const next = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(next));
-      document.body.style.fontSize = next ? "21px" : "19px";
-    }
-
-    function renderEstimator() {
-      const host = document.getElementById("est-questions");
-      host.innerHTML = "";
-      EST_ITEMS.forEach((item, i) => {
-        const box = document.createElement("div");
-        box.className = "sub-panel";
-        box.innerHTML = `<strong>${item.q}</strong>`;
-        item.opts.forEach((o, j) => {
-          const lbl = document.createElement("label");
-          lbl.style.display = "block";
-          lbl.style.marginTop = "0.35rem";
-          lbl.style.cursor = "pointer";
-          lbl.innerHTML = `<input type="radio" name="est_${i}" value="${o.v}" /> ${o.t}`;
-          box.appendChild(lbl);
-        });
-        host.appendChild(box);
-      });
-    }
-
-    function calcEstimate() {
-      let score = 0;
-      let count = 0;
-      EST_ITEMS.forEach((_, i) => {
-        const picked = document.querySelector(`input[name="est_${i}"]:checked`);
-        if (picked) {
-          count += 1;
-          score += Number(picked.value);
-        }
-      });
-      const out = document.getElementById("est-output");
-      out.style.display = "block";
-      if (count < EST_ITEMS.length) {
-        out.innerHTML = `<span class="bad">Please answer all 5 questions</span> (${count}/${EST_ITEMS.length} answered).`;
-        return;
+      if (secId === "s09" && subKey === "a") {
+        initGame1();
       }
-      let msg = "Suggested starting page: <strong>Page 4 (ENG 020–035 Beginner)</strong>.";
-      let page = "p04";
-      if (score >= 2 && score <= 3) {
-        msg = "Suggested starting page: <strong>Page 5 (ENG 040–055 Elem–Pre-Int)</strong>.";
-        page = "p05";
-      } else if (score >= 4) {
-        msg = "Suggested starting page: <strong>Page 6 (ENG 060–070+ Bridge)</strong> or <strong>Page 14 (Math for English)</strong>.";
-        page = "p06";
-      }
-      out.innerHTML = `<div><strong>Score: ${score} / 5</strong> — ${msg}</div><button type="button" class="action-btn" onclick="goPage('${page}')">Go to Suggested Page</button>`;
-    }
-
-    function resetEstimate() {
-      document.querySelectorAll('#est-questions input[type="radio"]').forEach((r) => (r.checked = false));
-      const out = document.getElementById("est-output");
-      out.style.display = "none";
-      out.innerHTML = "";
-    }
-
-    function renderMCQs() {
-      MCQS.forEach((item) => {
-        const host = document.getElementById(item.host);
-        if (!host) return;
-        const box = document.createElement("div");
-        box.className = "sub-panel";
-        box.innerHTML = `<span class="tag tag-sky">${item.badge}</span><div><strong>${item.q}</strong></div>`;
-
-        const fb = document.createElement("div");
-        fb.className = "fb";
-        fb.style.display = "none";
-
-        item.opts.forEach((o) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
-          btn.textContent = o.l;
-          btn.addEventListener("click", () => {
-            box.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("right", "wrong"));
-            btn.classList.add(o.ok ? "right" : "wrong");
-
-            const allReasons = item.opts
-              .map((x) => `<div>${x.ok ? '<span class="ok">✔ Correct</span>' : '<span class="bad">✘ Not ideal</span>'} — <strong>${x.l}</strong>: ${x.r}</div>`)
-              .join("");
-
-            fb.style.display = "block";
-            fb.innerHTML = `
-              <div>${o.ok ? '<span class="ok">Nice job!</span>' : '<span class="bad">Good try—check the breakdown below:</span>'}</div>
-              <hr style="border:0;border-top:1px solid var(--border);margin:0.55rem 0;" />
-              ${allReasons}
-            `;
-          });
-          box.appendChild(btn);
-        });
-
-        box.appendChild(fb);
-        host.appendChild(box);
-      });
     }
 
     function initGame1() {
@@ -1205,6 +1693,8 @@
       const lCol = document.getElementById("g1-left");
       const rCol = document.getElementById("g1-right");
       const fb = document.getElementById("g1-fb");
+      if (!lCol || !rCol || !fb) return;
+
       lCol.innerHTML = "";
       rCol.innerHTML = "";
       fb.style.display = "none";
@@ -1247,20 +1737,38 @@
                 ? `<span class="ok">All ${G1_PAIRS.length} pairs matched!</span>`
                 : `<span class="ok">Matched!</span> (${matchedCount}/${G1_PAIRS.length})`;
           } else {
-            fb.innerHTML = `<span class="bad">Not a pair.</span> Try matching the meaning role again.`;
+            fb.innerHTML = `<span class="bad">Not a match.</span> Try pairing the connector with its logical role.`;
           }
         });
         rCol.appendChild(b);
       });
     }
 
-    document.querySelectorAll(".tab-btn").forEach((b) => {
-      b.addEventListener("click", () => goPage(b.dataset.p));
-    });
+    function toggleChineseMode() {
+      const btn = document.getElementById("cn-toggle-btn");
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      document.querySelectorAll(".cn-hint").forEach((el) => {
+        el.style.borderColor = next ? "#059669" : "rgba(2, 132, 199, 0.25)";
+        el.style.background = next ? "rgba(5, 150, 105, 0.14)" : "rgba(2, 132, 199, 0.11)";
+      });
+    }
 
-    renderEstimator();
-    renderMCQs();
-    initGame1();
+    function toggleCalmMode() {
+      const btn = document.getElementById("calm-toggle-btn");
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      document.body.classList.toggle("calm-mode", next);
+    }
+
+    function toggleExtraLargeFont() {
+      const btn = document.getElementById("font-toggle-btn");
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      document.body.style.fontSize = next ? "21px" : "19px";
+    }
+
+    buildHub();
   </script>
 </body>
 </html>
