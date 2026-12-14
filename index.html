@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>CET-4 Phase 1 Foundation &amp; Advanced Thinking Hub (ENG 020–070+)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --accent-3: #c084fc;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+    .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+
+    .disclaimer-banner {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: #fef3c7;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.52rem 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    section.panel { display: none; }
+    section.panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .card h2, .card h3 { margin-top: 0; color: var(--accent); }
+    .card h3.purple { color: var(--accent-3); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge.purple {
+      background: rgba(192, 132, 252, 0.16);
+      color: var(--accent-3);
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+
+    .q-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-prompt { font-weight: 700; margin-bottom: 0.65rem; }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.selected-right {
+      border-color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.14);
+    }
+    .opt-btn.selected-wrong {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .feedback-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 8px;
+      background: #0f172a;
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .right-tag { color: var(--accent-2); font-weight: 700; }
+    .wrong-tag { color: var(--danger); font-weight: 700; }
+
+    .game-arena {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .match-item {
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .match-item.active-pick {
+      border-color: var(--warn);
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    .match-item.matched {
+      border-color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.16);
+      cursor: default;
+    }
+
+    .action-btn {
+      background: var(--accent-2);
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .action-btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.65rem;
+    }
+
+    summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-2); color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #0b1120;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding-bottom:0;">
+      <span class="badge">PHASE 1 • ENG 020–ENG 070+ (PRE-ENG 101)</span>
+      <h1>CET-4 Phase 1 Foundation &amp; Advanced Thinking Hub</h1>
+      <p class="subtitle">Post-semester preparation for Linyi University sophomores: core fundamentals, fun readings, exercises, games, logic, math-for-English, and debate/reverse-argument reasoning.</p>
+      <div class="disclaimer-banner" role="note">
+        <strong>Volunteer &amp; Non-Profit Disclaimer:</strong> This site is a free, volunteer, non-profit study resource. It has <strong>no official affiliation</strong> with Linyi University, any employer or company, or the official CET-4 examination board. <strong>Zero Data Collection:</strong> No personal data, cookies, local/session storage, forms, or analytics are collected or sent.
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav aria-label="Study sections">
+      <button type="button" class="tab-btn active" data-tab="fundamentals">1. 3 Core Fundamentals</button>
+      <button type="button" class="tab-btn" data-tab="readings">2. Fun Readings</button>
+      <button type="button" class="tab-btn" data-tab="exercises">3. Core Exercises</button>
+      <button type="button" class="tab-btn" data-tab="games">4. Word &amp; Logic Games</button>
+      <button type="button" class="tab-btn" data-tab="logic">5. Logic &amp; Deep Thinking</button>
+      <button type="button" class="tab-btn" data-tab="advanced">6. Advanced &amp; Math Lab</button>
+      <button type="button" class="tab-btn" data-tab="disclaimers">7. Disclaimers &amp; Privacy</button>
+    </nav>
+
+    <!-- TAB 1: 3 CORE FUNDAMENTALS -->
+    <section id="fundamentals" class="panel active">
+      <div class="card">
+        <h2>The 3 Core Fundamentals for CET-4 Phase 1</h2>
+        <p>Before grinding thousands of words or rushing timed tests, ENG 020–070+ learners build stronger habits around three pillars:</p>
+        <div class="grid-3">
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <span class="badge">FUNDAMENTAL 1</span>
+            <h3>High-Frequency Core &amp; Word Parts</h3>
+            <p>Focus on high-utility verbs, connectors, and roots/affixes rather than rare vocabulary.</p>
+            <ul>
+              <li><strong>Contrast &amp; Shift:</strong> <em>however, whereas, despite, rather than, instead</em></li>
+              <li><strong>Cause &amp; Effect:</strong> <em>result in, stem from, contribute to, therefore</em></li>
+              <li><strong>Stems &amp; Endings:</strong> <em>port-</em> (carry), <em>struct-</em> (build), <em>vis/vid-</em> (see), <em>-tion/-ment</em> (nouns)</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <span class="badge">FUNDAMENTAL 2</span>
+            <h3>Sentence Spine (Subject + Verb + Object)</h3>
+            <p>Longer sentences often place extra phrases between the subject and main verb.</p>
+            <ul>
+              <li>Set aside prepositional/relative modifiers (<em>of..., in..., which..., who...</em>) to spot the core verb.</li>
+              <li>Match singular/plural subjects with their verbs.</li>
+              <li>Track tense markers across clauses.</li>
+            </ul>
+          </div>
+          <div class="card" style="margin:0; background:var(--surface-2);">
+            <span class="badge">FUNDAMENTAL 3</span>
+            <h3>Evidence Over Guessing</h3>
+            <p>Trap options frequently use extreme words (<em>always, never, completely</em>) or twist context.</p>
+            <ul>
+              <li>Point to exact evidence in the text or premise.</li>
+              <li>Eliminate choices that exaggerate scope or change cause/effect.</li>
+              <li>Check grammatical slot (noun, verb, adjective, adverb) in blanks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FUN READINGS -->
+    <section id="readings" class="panel">
+      <div class="card">
+        <span class="badge">READING 1 • EVERYDAY SCIENCE &amp; HABITS</span>
+        <h2>Why Micro-Breaks Beat All-Night Cramming</h2>
+        <p>
+          Many students believe studying for six hours straight before an exam proves strong discipline. However, cognitive research shows that attention drops sharply after sustained, unbroken effort. Taking a five-to-ten-minute break—such as standing up, drinking water, or looking away from a screen—helps the brain reset focus and organize new ideas. Short breaks do not waste time; instead, they protect the quality of the hours you spend studying.
+        </p>
+        <div id="reading-q1"></div>
+      </div>
+
+      <div class="card">
+        <span class="badge">READING 2 • CURIOUS HISTORY &amp; DESIGN</span>
+        <h2>How a Pocket Zipper Changed Everyday Clothes</h2>
+        <p>
+          Before zippers became common in the early twentieth century, fastening boots, jackets, and bags took patience with long rows of buttons or laces. Early zipper designs struggled because metal teeth jammed or popped open unexpectedly. Once inventors improved the interlocking shape and added a sliding lock, clothing became faster to put on and take off. A small mechanical fix turned a slow daily chore into a simple one-second motion.
+        </p>
+        <div id="reading-q2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CORE EXERCISES -->
+    <section id="exercises" class="panel">
+      <div class="card">
+        <h2>Phase 1 Core Grammar, Vocabulary &amp; Cloze Exercises</h2>
+        <p>Click any option to see <strong>why the right answer works</strong> and <strong>why each wrong option is incorrect</strong>.</p>
+        <div id="exercise-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GAMES -->
+    <section id="games" class="panel">
+      <div class="card">
+        <h2>Game 1: Contrast &amp; Logic Clue Matcher</h2>
+        <p>Click a <strong>Signal / Phrase</strong> on the left, then click its <strong>Logical Role</strong> on the right.</p>
+        <div class="game-arena">
+          <div>
+            <h3>1. Signal / Phrase</h3>
+            <div id="match-left"></div>
+          </div>
+          <div>
+            <h3>2. Logical Role</h3>
+            <div id="match-right"></div>
+          </div>
+        </div>
+        <div id="match-status" class="feedback-box" style="display:none;"></div>
+        <button type="button" class="action-btn secondary" onclick="resetMatchGame()">Reset Matcher</button>
+      </div>
+
+      <div class="card">
+        <h2>Game 2: Distractor Trap-Spotter</h2>
+        <p>Spot the accurate reading summary and see why trap choices fail.</p>
+        <div id="trap-game"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LOGIC & DEEP THINKING -->
+    <section id="logic" class="panel">
+      <div class="card">
+        <h2>Logic &amp; Problem Solving</h2>
+        <p>Test conditional rules, cause-versus-co-occurrence reasoning, and logical certainty.</p>
+        <div id="logic-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Deep Thinking Prompts</h2>
+        <div class="q-block">
+          <p class="q-prompt">Prompt 1: Effort vs. Method</p>
+          <p>Two students study for the exact same number of hours: one rereads highlighted notes passively, while the other practices active recall and reviews errors. Why might their results differ?</p>
+          <details>
+            <summary>Model Reasoning Guide</summary>
+            <p>Passive rereading creates familiarity, whereas active recall and error review test real retrieval before test day. Method shapes retention even when hours are equal.</p>
+          </details>
+        </div>
+        <div class="q-block">
+          <p class="q-prompt">Prompt 2: Dictionaries &amp; Inference</p>
+          <p>When reading a short English passage, what happens if you stop to translate every unknown word immediately vs. guessing meaning from context first?</p>
+          <details>
+            <summary>Model Reasoning Guide</summary>
+            <p>Translating every word breaks reading flow and slows speed; guessing from surrounding clues first builds contextual skill needed for CET-4 reading.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ADVANCED & MATH LAB -->
+    <section id="advanced" class="panel">
+      <div class="card">
+        <span class="badge purple">ADVANCED MODULE A • 5W1H &amp; ENGLISH AS A SYSTEM</span>
+        <h2 class="purple">Why / How / Where / When / What &amp; How English Works as a System</h2>
+        <p>English is not a random list of isolated words—it is a <strong>rule-governed communication system</strong> with interlocking layers: <strong>word form</strong> (morphology), <strong>word order &amp; clauses</strong> (syntax), <strong>literal/implied meaning</strong> (semantics/pragmatics), and <strong>connectors</strong> (discourse logic).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Lens</th>
+              <th>Core Question</th>
+              <th>How It Helps at CET-4 &amp; Below</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WHAT</strong></td>
+              <td>What is the core claim, action, or object?</td>
+              <td>Finds the Subject + Main Verb + Object spine before reading details.</td>
+            </tr>
+            <tr>
+              <td><strong>HOW</strong></td>
+              <td>How does it work, change, or happen step by step?</td>
+              <td>Tracks mechanisms, processes, and cause-to-effect chains.</td>
+            </tr>
+            <tr>
+              <td><strong>WHY</strong></td>
+              <td>Why does this happen, or why does the author say it?</td>
+              <td>Separates reasons/motives from simple descriptions or co-occurrences.</td>
+            </tr>
+            <tr>
+              <td><strong>WHEN</strong></td>
+              <td>When does it apply—always, sometimes, before, or after?</td>
+              <td>Catches time shifts, past/present/future contrast, and frequency limits.</td>
+            </tr>
+            <tr>
+              <td><strong>WHERE</strong></td>
+              <td>Where does the claim hold—in lab tests, daily life, or one group?</td>
+              <td>Prevents overgeneralizing one setting or sample to every situation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="badge purple">ADVANCED MODULE B • REVERSE ARGUMENTS &amp; DEBATING OTHERS</span>
+        <h2 class="purple">Reverse Arguments &amp; Structured Debating / Rebuttal</h2>
+        <p>Strong critical thinking means stepping outside your first opinion to test it from the opposite angle—and responding to other people's arguments fairly and logically.</p>
+        <div class="grid-2">
+          <div class="q-block" style="margin:0;">
+            <h3>Reverse Arguments (Flipping the Lens)</h3>
+            <ul>
+              <li><strong>Reverse the Conclusion:</strong> Ask, <em>"What if the opposite were true? What evidence would support that?"</em></li>
+              <li><strong>Reverse Cause &amp; Effect:</strong> Ask, <em>"Could Y cause X instead of X causing Y, or could Z cause both?"</em></li>
+              <li><strong>Steel-Man the Other Side:</strong> State the strongest, fairest version of an opposing view—never a weak caricature (straw man).</li>
+            </ul>
+          </div>
+          <div class="q-block" style="margin:0;">
+            <h3>Arguing &amp; Debating Against Others</h3>
+            <ul>
+              <li><strong>Step 1 — State Their Claim Clearly:</strong> Summarize what the other person actually said.</li>
+              <li><strong>Step 2 — Pinpoint the Weak Link:</strong> Is the flaw an <em>unproven assumption</em>, <em>weak evidence</em>, <em>extreme word ("all/never")</em>, or <em>wrong cause</em>?</li>
+              <li><strong>Step 3 — Offer a Counter-Example or Condition:</strong> Give a concrete case where the claim breaks down or needs limits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge purple">ADVANCED MODULE C • MATHEMATICS FOR UNDERSTANDING ENGLISH</span>
+        <h2 class="purple">Using Mathematics to Understand English (CET-4 &amp; Below)</h2>
+        <p>Math gives crystal-clear models for English grammar, vocabulary scope, and logic—even if you are building from ENG 020–070+:</p>
+        <ul>
+          <li><strong>Set Theory (Venn Logic &amp; Modifiers):</strong> Adding an adjective or clause narrows a set. <em>"All students"</em> = Set S. <em>"Students who review weekly"</em> = a smaller subset inside S. A trap option often treats a subset as equal to the whole set.</li>
+          <li><strong>Boolean Logic (AND, OR, NOT):</strong> <em>"Both A and B"</em> requires both parts to be true; if one part fails, the whole claim fails. <em>"Either A or B"</em> needs at least one. <em>"Not (A and B)"</em> does not mean "not A and not B"—it means at least one is false!</li>
+          <li><strong>Proportions &amp; Quantifiers (Some vs. Most vs. All):</strong> In English, <em>"some"</em> means "at least one (possibly all in logic, though 'not all' is common in conversation)", <em>"most"</em> means "&gt;50%", and <em>"every/all"</em> means "100% with zero exceptions".</li>
+          <li><strong>Combinatorics (Slot-Filling in Grammar):</strong> A basic clause is like slots: <code>[Subject Noun Phrase] + [Verb Phrase] + [Object / Complement]</code>. Checking which word fits a slot is just like checking valid types for each slot in a formula.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="purple">Interactive Advanced, Logic &amp; Math-English Checks</h2>
+        <p>Select an answer to see <strong>why the right answer is correct</strong> and <strong>why each wrong option is incorrect</strong>.</p>
+        <div id="advanced-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: DISCLAIMERS & PRIVACY -->
+    <section id="disclaimers" class="panel">
+      <div class="card">
+        <h2>Disclaimers &amp; Zero Data Collection Policy</h2>
+        <ul>
+          <li><strong>Volunteer &amp; Non-Profit Resource:</strong> This website is provided as a free, volunteer, non-profit educational aid for learners building foundational English skills.</li>
+          <li><strong>No Official Affiliation:</strong> This site has <strong>no official affiliation</strong> with, sponsorship from, or endorsement by Linyi University, any company or employer, or the official CET-4 examination authority.</li>
+          <li><strong>Foundation Practice Only:</strong> Content on this site is designed for ENG 020–070+ skill-building and logical reasoning; it does not represent official CET-4 test papers or guarantee exam results.</li>
+          <li><strong>Strict Zero Data Collection:</strong> We do not collect, store, transmit, or analyze user data, personal information, cookies, browser storage, or analytics. Everything runs locally in your browser.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container" style="padding-bottom:0;">
+      <strong>Disclaimer:</strong> Free volunteer non-profit study resource. Not affiliated with Linyi University, any company, or CET-4. Zero user data collected.
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "rq1",
+        target: "reading-q1",
+        tag: "Reading 1 • Main Idea & Detail",
+        prompt: "According to the passage, why are short breaks helpful during study sessions?",
+        options: [
+          {
+            label: "A. They replace the need to study carefully.",
+            correct: false,
+            why: "Incorrect. The passage states short breaks protect the quality of study hours, not that they replace careful studying."
+          },
+          {
+            label: "B. They help reset focus and organize new ideas.",
+            correct: true,
+            why: "Correct. The passage directly states that a short break helps the brain reset focus and organize new ideas."
+          },
+          {
+            label: "C. They prove that six hours of nonstop study is best.",
+            correct: false,
+            why: "Incorrect. The passage questions six-hour unbroken cramming because attention drops sharply without breaks."
+          },
+          {
+            label: "D. They require sleeping for several hours between topics.",
+            correct: false,
+            why: "Incorrect. The passage describes five-to-ten-minute breaks such as standing up, drinking water, or looking away from a screen."
+          }
+        ]
+      },
+      {
+        id: "rq2",
+        target: "reading-q2",
+        tag: "Reading 2 • Cause & Effect",
+        prompt: "What made zippers practical for everyday clothing?",
+        options: [
+          {
+            label: "A. Removing all buttons and laces from every garment worldwide.",
+            correct: false,
+            why: "Incorrect. The passage notes clothes became faster to fasten, not that buttons or laces disappeared everywhere."
+          },
+          {
+            label: "B. Making the teeth out of soft paper instead of metal.",
+            correct: false,
+            why: "Incorrect. Paper would not fasten clothes reliably; the passage cites an improved interlocking shape and a sliding lock."
+          },
+          {
+            label: "C. Improving the interlocking shape and adding a sliding lock.",
+            correct: true,
+            why: "Correct. Early designs jammed or popped open until inventors improved the interlocking shape and added a sliding lock."
+          },
+          {
+            label: "D. Keeping early jammed teeth unchanged for historical style.",
+            correct: false,
+            why: "Incorrect. Jamming and popping open were early flaws that had to be solved."
+          }
+        ]
+      },
+      {
+        id: "ex1",
+        target: "exercise-list",
+        tag: "Exercise 1 • Contrast Connector",
+        prompt: "The forecast predicted heavy rain all afternoon; ______, the campus stayed dry and sunny.",
+        options: [
+          {
+            label: "A. therefore",
+            correct: false,
+            why: "Incorrect. 'Therefore' introduces an expected result, whereas dry sunshine contrasts with predicted heavy rain."
+          },
+          {
+            label: "B. however",
+            correct: true,
+            why: "Correct. 'However' signals a direct contrast between predicted rain and actual dry, sunny weather."
+          },
+          {
+            label: "C. similarly",
+            correct: false,
+            why: "Incorrect. 'Similarly' connects matching or comparable situations, not opposite outcomes."
+          },
+          {
+            label: "D. for example",
+            correct: false,
+            why: "Incorrect. 'For example' gives an illustration rather than a contrast."
+          }
+        ]
+      },
+      {
+        id: "ex2",
+        target: "exercise-list",
+        tag: "Exercise 2 • Sentence Spine & Agreement",
+        prompt: "The list of recommended vocabulary words ______ helpful for reviewing before class.",
+        options: [
+          {
+            label: "A. are",
+            correct: false,
+            why: "Incorrect. 'Words' is plural, but it sits inside the prepositional phrase 'of recommended vocabulary words' rather than serving as the main subject."
+          },
+          {
+            label: "B. is",
+            correct: true,
+            why: "Correct. The singular head noun is 'The list', so the singular verb 'is' agrees with it."
+          },
+          {
+            label: "C. were being",
+            correct: false,
+            why: "Incorrect. This uses a past progressive verb form without a past time frame and conflicts with the singular subject 'list'."
+          },
+          {
+            label: "D. have",
+            correct: false,
+            why: "Incorrect. 'Have' is plural and does not fit 'The list is helpful'."
+          }
+        ]
+      },
+      {
+        id: "ex3",
+        target: "exercise-list",
+        tag: "Exercise 3 • Core Academic Verb",
+        prompt: "Regular practice in reading aloud can gradually ______ a student's confidence in spoken English.",
+        options: [
+          {
+            label: "A. build",
+            correct: true,
+            why: "Correct. 'Build confidence' is a natural collocation meaning to develop or strengthen confidence over time."
+          },
+          {
+            label: "B. forbid",
+            correct: false,
+            why: "Incorrect. 'Forbid' means to prohibit or ban, which does not fit 'confidence in spoken English'."
+          },
+          {
+            label: "C. erase",
+            correct: false,
+            why: "Incorrect. 'Erase' means to wipe out or remove completely, contradicting constructive practice."
+          },
+          {
+            label: "D. doubt",
+            correct: false,
+            why: "Incorrect. 'Doubt' means to question or feel uncertain, not to grow confidence."
+          }
+        ]
+      },
+      {
+        id: "tg1",
+        target: "trap-game",
+        tag: "Trap-Spotter • Extreme Language Trap",
+        prompt: "Statement: 'Many students find listening sections challenging at first, though scores often improve with steady practice.' Which choice is accurate?",
+        options: [
+          {
+            label: "A. Every student on earth fails listening sections permanently.",
+            correct: false,
+            why: "Incorrect (Trap!). 'Every' and 'permanently' overstate the text, which says 'many' find it challenging at first and scores 'often improve'."
+          },
+          {
+            label: "B. Steady practice frequently helps learners improve their listening results.",
+            correct: true,
+            why: "Correct. It aligns with 'often improve' without adding extreme claims."
+          },
+          {
+            label: "C. Listening is the only section that exists on any exam.",
+            correct: false,
+            why: "Incorrect (Trap!). 'Only' introduces an unsupported extreme claim."
+          }
+        ]
+      },
+      {
+        id: "lg1",
+        target: "logic-list",
+        tag: "Logic 1 • Conditional Deduction",
+        prompt: "Rule: If a practice set is timed, students practice pacing. Fact: Lin is NOT doing a timed practice set right now. What follows with certainty?",
+        options: [
+          {
+            label: "A. Lin is not practicing pacing right now.",
+            correct: false,
+            why: "Incorrect. Denying the 'if' condition ('not timed') does not prove pacing cannot happen in another way."
+          },
+          {
+            label: "B. Nothing about pacing is guaranteed from these two statements alone.",
+            correct: true,
+            why: "Correct. 'If P, then Q' with 'not P' (denying the antecedent) is a logical fallacy—pacing is not guaranteed either way."
+          },
+          {
+            label: "C. Lin has already finished the entire CET-4 exam.",
+            correct: false,
+            why: "Incorrect. No information about finishing the exam is provided."
+          }
+        ]
+      },
+      {
+        id: "lg2",
+        target: "logic-list",
+        tag: "Logic 2 • Cause vs. Co-Occurrence",
+        prompt: "Observation: During finals week, coffee sales rise and library seats fill up. A student claims: 'Drinking coffee forces the library to build more seats.' What is the flaw?",
+        options: [
+          {
+            label: "A. It confuses two busy-period trends with direct causation.",
+            correct: true,
+            why: "Correct. Finals week drives both higher coffee demand and higher library use—coffee does not physically create library seats."
+          },
+          {
+            label: "B. Coffee never exists near university libraries.",
+            correct: false,
+            why: "Incorrect. That is false and does not identify the reasoning flaw."
+          },
+          {
+            label: "C. Students never study during finals week.",
+            correct: false,
+            why: "Incorrect. Finals week is when students study heavily."
+          }
+        ]
+      },
+      {
+        id: "adv1",
+        target: "advanced-list",
+        tag: "Math-English • Boolean Negation (NOT (A AND B))",
+        prompt: "A rule says: 'You do NOT pass this drill by both guessing randomly AND skipping review.' Which situation breaks the rule (fails the 'do NOT' restriction)?",
+        options: [
+          {
+            label: "A. A student guesses randomly on a hard item AND skips reviewing mistakes.",
+            correct: true,
+            why: "Correct. In boolean logic, NOT (A AND B) is violated only when BOTH A and B are true at the same time."
+          },
+          {
+            label: "B. A student guesses randomly on one word but carefully reviews every mistake.",
+            correct: false,
+            why: "Incorrect. Since skipping review (B) is false, (A AND B) is false—so the student does NOT violate the rule."
+          },
+          {
+            label: "C. A student skips review on one day while never guessing randomly.",
+            correct: false,
+            why: "Incorrect. Because guessing randomly (A) is false, the combined condition (A AND B) is false."
+          }
+        ]
+      },
+      {
+        id: "adv2",
+        target: "advanced-list",
+        tag: "Reverse Argument & Debate • Countering a Claim",
+        prompt: "Opponent claims: 'Because one mobile app helped me learn 20 words in a week, every learner should drop textbooks completely.' What is the strongest logical rebuttal?",
+        options: [
+          {
+            label: "A. One person's short-term result on 20 words does not prove dropping textbooks helps all learners in every skill area.",
+            correct: true,
+            why: "Correct. It directly challenges the leap from a narrow sample (one person, 20 words) to a sweeping universal rule ('every learner', 'completely')."
+          },
+          {
+            label: "B. Yelling that the opponent knows nothing about English.",
+            correct: false,
+            why: "Incorrect. Personal attacks (ad hominem) do not address the logic or evidence of the argument."
+          },
+          {
+            label: "C. Claiming that mobile phones have never existed.",
+            correct: false,
+            why: "Incorrect. That is factually false and weakens your credibility in a debate."
+          }
+        ]
+      },
+      {
+        id: "adv3",
+        target: "advanced-list",
+        tag: "System & 5W1H • English Sentence Architecture",
+        prompt: "In 'Although vocabulary size matters (WHY/CONCESSION), clear sentence structure determines whether a reader understands complex ideas (HOW/CORE CLAIM)', how do the two parts work together as a system?",
+        options: [
+          {
+            label: "A. The first clause concedes one factor while the second identifies a key mechanism for clear meaning.",
+            correct: true,
+            why: "Correct. 'Although' sets up a contrast/concession, and the main clause states how sentence structure affects comprehension."
+          },
+          {
+            label: "B. It means words have no meaning in English at all.",
+            correct: false,
+            why: "Incorrect. The sentence explicitly says vocabulary size 'matters'—it does not say words have zero meaning."
+          },
+          {
+            label: "C. It is a question asking 'Where' the reader lives.",
+            correct: false,
+            why: "Incorrect. It is a complex declarative statement about meaning and structure, not a location question."
+          }
+        ]
+      }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: "m1", left: "however / on the other hand", right: "Shows contrast or an unexpected turn" },
+      { id: "m2", left: "as a result / consequently", right: "Shows cause-and-effect outcome" },
+      { id: "m3", left: "for instance / such as", right: "Introduces a concrete example" },
+      { id: "m4", left: "although / even though", right: "Concedes a point before stating the main clause" }
+    ];
+
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function renderQuestions() {
+      QUESTIONS.forEach((q) => {
+        const host = document.getElementById(q.target);
+        if (!host) return;
+
+        const block = document.createElement("div");
+        block.className = "q-block";
+        block.innerHTML = `<span class="badge">${q.tag}</span><div class="q-prompt">${q.prompt}</div>`;
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback-box";
+        feedback.style.display = "none";
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            block.querySelectorAll(".opt-btn").forEach((b) => {
+              b.classList.remove("selected-right", "selected-wrong");
+            });
+            btn.classList.add(opt.correct ? "selected-right" : "selected-wrong");
+
+            const rightOpt = q.options.find((o) => o.correct);
+            const allExplanations = q.options
+              .map((o) => {
+                const status = o.correct
+                  ? `<span class="right-tag">✔ Correct</span>`
+                  : `<span class="wrong-tag">✘ Incorrect</span>`;
+                return `<div>${status} — <strong>${o.label.slice(0, 2)}</strong>: ${o.why}</div>`;
+              })
+              .join("<br/>");
+
+            feedback.style.display = "block";
+            feedback.innerHTML = `
+              <div><strong>Your pick (${q.options[idx].label.slice(0, 2)}):</strong> ${
+                opt.correct
+                  ? '<span class="right-tag">Right choice!</span>'
+                  : `<span class="wrong-tag">Not quite.</span> Best choice is <strong>${rightOpt.label.slice(0, 2)}</strong>.`
+              }</div>
+              <hr style="border:0;border-top:1px solid var(--border);margin:0.6rem 0;"/>
+              ${allExplanations}
+            `;
+          });
+          block.appendChild(btn);
+        });
+
+        block.appendChild(feedback);
+        host.appendChild(block);
+      });
+    }
+
+    function resetMatchGame() {
+      selectedLeft = null;
+      matchedCount = 0;
+      const leftEl = document.getElementById("match-left");
+      const rightEl = document.getElementById("match-right");
+      const statusEl = document.getElementById("match-status");
+      leftEl.innerHTML = "";
+      rightEl.innerHTML = "";
+      statusEl.style.display = "none";
+
+      const shuffledRight = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+
+      MATCH_PAIRS.forEach((pair) => {
+        const lBtn = document.createElement("div");
+        lBtn.className = "match-item";
+        lBtn.textContent = pair.left;
+        lBtn.dataset.id = pair.id;
+        lBtn.addEventListener("click", () => {
+          if (lBtn.classList.contains("matched")) return;
+          leftEl.querySelectorAll(".match-item").forEach((el) => el.classList.remove("active-pick"));
+          lBtn.classList.add("active-pick");
+          selectedLeft = pair.id;
+        });
+        leftEl.appendChild(lBtn);
+      });
+
+      shuffledRight.forEach((pair) => {
+        const rBtn = document.createElement("div");
+        rBtn.className = "match-item";
+        rBtn.textContent = pair.right;
+        rBtn.dataset.id = pair.id;
+        rBtn.addEventListener("click", () => {
+          if (rBtn.classList.contains("matched") || !selectedLeft) return;
+          const lNode = leftEl.querySelector(`[data-id="${selectedLeft}"]`);
+          statusEl.style.display = "block";
+
+          if (selectedLeft === pair.id) {
+            lNode.classList.remove("active-pick");
+            lNode.classList.add("matched");
+            rBtn.classList.add("matched");
+            matchedCount += 1;
+            selectedLeft = null;
+            statusEl.innerHTML =
+              matchedCount === MATCH_PAIRS.length
+                ? `<span class="right-tag">All ${MATCH_PAIRS.length} pairs matched!</span> Great job identifying logic signals.`
+                : `<span class="right-tag">Matched!</span> (${matchedCount}/${MATCH_PAIRS.length} complete)`;
+          } else {
+            statusEl.innerHTML = `<span class="wrong-tag">Not a match.</span> Check whether the phrase signals contrast, cause/effect, an example, or concession.`;
+          }
+        });
+        rightEl.appendChild(rBtn);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("section.panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    renderQuestions();
+    resetMatchGame();
+  </script>
+</body>
+</html>
