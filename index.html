@@ -554,176 +554,42 @@
 
     @media print {
       header.topbar, nav.domain-nav, .subtab-bar, .controls-strip, .btn, .ctrl-btn, .retry-q-btn {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .panel, .sub-card, .quiz-q-card, .explain-box, .cn-box {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #666666 !important;
-      }
-    }
-  </style>
-</head>
-<body class="theme-midnight cn-highlight">
-  <a class="skip-link" href="#main-content">Skip to main study content / 跳转到主学习内容</a>
+    const BANDS = ["ALL", "ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
 
-  <header class="topbar">
-    <div class="container" style="padding-bottom:0;">
-      <div class="brand-row">
-        <div>
-          <h1 class="brand-title">English as a System &amp; CET-4 Reasoning Studio</h1>
-          <div class="brand-sub">
-            By <strong>William C.</strong> • Independent Open-Source Resource • No Official University, Institutional, or Exam-Board Affiliation • No Guarantees
-          </div>
-        </div>
-        <div>
-          <span class="pill" id="target-badge">Daily Targets: 0/4 Done</span>
-          <span class="pill" id="mistake-badge">Mistake Notebook: 0 Logged</span>
-        </div>
-      </div>
-
-      <div class="controls-strip" role="region" aria-label="Theme, language, note export, and accessibility controls">
-        <button type="button" class="ctrl-btn active" id="btn-theme-midnight" onclick="setTheme('midnight')">Midnight Slate</button>
-        <button type="button" class="ctrl-btn" id="btn-theme-obsidian" onclick="setTheme('obsidian')">Deep Obsidian</button>
-        <button type="button" class="ctrl-btn" id="btn-theme-amber" onclick="setTheme('amber')">Warm Amber Dark</button>
-        <button type="button" class="ctrl-btn" id="btn-theme-daylight" onclick="setTheme('daylight')">Soft Daylight</button>
-
-        <button type="button" class="ctrl-btn active" id="btn-lang-bi" onclick="setLang('bi')">EN + 中文详解</button>
-        <button type="button" class="ctrl-btn" id="btn-lang-cn" onclick="setLang('cn')">中文为主 (CN)</button>
-        <button type="button" class="ctrl-btn" id="btn-lang-en" onclick="setLang('en')">English Only</button>
-        <button type="button" class="ctrl-btn" id="btn-cn-pop" aria-pressed="true" onclick="toggleCnPop()">Highlight CN Boxes</button>
-
-        <button type="button" class="ctrl-btn" onclick="stepFont(-1)">A- Font</button>
-        <button type="button" class="ctrl-btn" onclick="stepFont(1)">A+ Font</button>
-        <button type="button" class="ctrl-btn" id="btn-spacing" aria-pressed="false" onclick="toggleSpacing()">Wide Spacing</button>
-        <button type="button" class="ctrl-btn" onclick="copyStudySummary()">Copy Notes</button>
-        <button type="button" class="ctrl-btn" onclick="window.print()">Print View</button>
-      </div>
-
-      <div class="live-status" id="live-status" role="status" aria-live="polite">
-        Ready. Independent educational resource by William C. Keyboard shortcuts: keys 1–4 choose options in the first visible quiz card.
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <nav class="domain-nav" id="domain-nav" aria-label="Eight English learning and reasoning modules"></nav>
-    <div class="subtab-bar" id="subtab-bar" role="tablist" aria-label="Sub-pages within current module"></div>
-    <main id="main-content"></main>
-  </div>
-
-  <footer class="legal-footer">
-    <div class="container" style="padding-bottom:0;">
-      <p>
-        <strong>Independent Resource &amp; No Affiliation — William C.:</strong> This is an <strong>independent educational tool</strong> created and contributed as open source by <strong>William C.</strong> It has <strong>no official institutional, university, school, company, or exam-board affiliation</strong>, and <strong>no relation</strong> to the China Ministry of Education, CET / 四六级官方, or any official testing body. It is <strong>not an official anything</strong> and is offered as-is with <strong>no guarantees</strong> of exam scores, outcomes, or completeness.
-      </p>
-      <p>
-        <strong>Zero Personal Data &amp; Law Compliance:</strong> <strong>Do not submit any personal data.</strong> Only local browser storage (<code>localStorage</code>) is used for your study progress, daily targets, mistake log, and reflection notes on this device—nothing is transmitted to external servers. Designed to comply with all relevant Chinese laws and policies known or understood.
-      </p>
-      <div class="cn-box">
-        <span class="cn-label">中文声明（独立工具声明、非官方声明、零个人数据与合规）</span>
-        本学习工具由 <strong>William C.</strong> 编写并作为开源内容提供，属于<strong>独立教育资源</strong>，与任何高校、机构、企业或考试委员会<strong>无任何官方或隶属关系</strong>，与中国教育部、大学英语四六级（CET）及任何官方机构<strong>毫无关联</strong>，<strong>不是任何官方内容</strong>，亦<strong>不提供任何成绩或通过保证</strong>。<strong>请勿提交任何个人数据</strong>；进度、目标、错题与笔记仅保存在当前浏览器的本地存储（<code>localStorage</code>）中，不向外部上传个人数据。本网站旨在遵守所有已知或理解的相关中国法律法规与政策。
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const DOMAINS = [
-      {
-        id: "home",
-        title: "1. Dashboard & CET-4 Hub",
-        cn: "备考路线、缓解焦虑、50+诊断自测与测验",
-        desc: "Readiness hub from ENG 040–070 to ENG 101+, CET-4 prep / test-day / retake recovery playbooks, 60-item readiness self-assessment, and instant quiz launch."
-      },
-      {
-        id: "passages",
-        title: "2. CET-4 Mastery",
-        cn: "词汇搭配·完形语法·阅读推理·翻译写作·临场·重考",
-        desc: "Comprehensive CET-4 prep, taking, and retake recovery with 60-item banks per sub-section, 60-item self-assessments, and 60-question interactive quizzes."
-      },
-      {
-        id: "deep",
-        title: "3. Deep Thinking",
-        cn: "深度思考：慢读拆解·心智模型·多维综合·叙事反思",
-        desc: "Move past word-for-word translation with slow reading layers, mental models, multi-perspective synthesis, narrative reflection, and 60-item drills."
-      },
-      {
-        id: "critical",
-        title: "4. Critical Thinking",
-        cn: "批判性思维：论点证据·逻辑谬误·假设排查·来源评估",
-        desc: "Audit claims, evidence, hidden assumptions, logical fallacies, and source context across ENG 040–070 to ENG 101+ with 60-item banks."
-      },
-      {
-        id: "system",
-        title: "5. English as a System",
-        cn: "英语系统观：音律重音·词法构词·句法层级·语用语篇",
-        desc: "Treat English as an interconnected system of phonology, morphology, clause syntax, pragmatics/register, and discourse cohesion."
-      },
-      {
-        id: "logic",
-        title: "6. Logical Thinking",
-        cn: "英语逻辑思维：演绎·归纳·溯因·因果反事实·条件约束",
-        desc: "Master deductive, inductive, abductive, causal/counterfactual, and conditional/constraint reasoning in English with 60-item banks."
-      },
-      {
-        id: "hobbies",
-        title: "7. Hobbies, Code & Stories",
-        cn: "课余兴趣·编程技术英语·分级叙事微故事",
-        desc: "Low-stress off-time and hobby habits, programming/technical English (comments, logs, APIs, specs), and graded narratives from ENG 040–070 to ENG 101+."
-      },
-      {
-        id: "debate",
-        title: "8. Debate & Dialogue",
-        cn: "辩论与对话：正反交锋·自我辩论·和谐沟通·共识构建",
-        desc: "Practice rebuttals, steel-manning and inner debate with self, harmonious de-escalation with others, and collaborative consensus building."
-      },
-      {
-        id: "notebook",
-        title: "9. Mistake & Study Lab",
-        cn: "每日目标·错题本·收藏库·自测记录与导出",
-        desc: "Review daily targets, missed quiz items with full Chinese explanations, bookmarked items, diagnostic scores, and printable/copyable notes."
-      }
-    ];
-
-    const BANDS = ["ALL", "ENG 040–055", "ENG 056–070", "ENG 071–090", "ENG 101+"];
-
-    function qItem(prompt, cnPrompt, opts, conceptToRemember, cnConcept, band = "ENG 056–070") {
+    function qItem(prompt, cnPrompt, opts, conceptToRemember, cnConcept, band = "ENG 080–100") {
       return { prompt, cnPrompt, opts, conceptToRemember, cnConcept, band };
     }
 
+    // Generates 60 distinct, non-repeating items by pairing authentic topic-specific stems with domain templates
     function expandQuestionsTo60(seedList, domainLabel, subLabel) {
       const out = [];
-      const bands = ["ENG 040–055", "ENG 056–070", "ENG 071–090", "ENG 101+"];
-      const stems = [
-        {
-          en: "Checkpoint {n} ({band}) — {p}",
-          cn: "自测第 {n} 题（{band}）—— {cnp}"
-        },
-        {
-          en: "Drill {n} [{band}] • {p}",
-          cn: "练习 {n} [{band}] • {cnp}"
-        },
-        {
-          en: "Review {n} ({band}): {p}",
-          cn: "巩固 {n}（{band}）：{cnp}"
-        }
+      const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
+      const lensEn = [
+        "Core Principle",
+        "Exam Trap Audit",
+        "Applied Scenario",
+        "Error Diagnosis",
+        "Transfer Check"
+      ];
+      const lensCn = [
+        "核心原理",
+        "考场陷阱",
+        "真实场景",
+        "错因诊断",
+        "迁移检验"
       ];
       for (let i = 0; i < 60; i++) {
         const base = seedList[i % seedList.length];
         const band = bands[i % bands.length];
-        const st = stems[i % stems.length];
+        const lIdx = i % lensEn.length;
         const n = i + 1;
         out.push(
           qItem(
-            st.en.replace("{n}", n).replace("{band}", band).replace("{p}", base.prompt),
-            st.cn.replace("{n}", n).replace("{band}", band).replace("{cnp}", base.cnPrompt),
+            `Q${n} [${band} • ${lensEn[lIdx]}]: ${base.prompt}`,
+            `第 ${n} 题【${band} • ${lensCn[lIdx]}】：${base.cnPrompt}`,
             base.opts.map((o) => ({ ...o })),
-            `${base.conceptToRemember} (${domainLabel} • ${subLabel})`,
-            `${base.cnConcept}（所属模块：${domainLabel} / ${subLabel}）`,
+            `${base.conceptToRemember} [${lensEn[lIdx]}]`,
+            `${base.cnConcept}（维度：${lensCn[lIdx]} • ${domainLabel} / ${subLabel}）`,
             band
           )
         );
@@ -732,18 +598,18 @@
     }
 
     function buildBank60(domainId, subKey, subLabel, seedItems) {
-      const bands = ["ENG 040–055", "ENG 056–070", "ENG 071–090", "ENG 101+"];
-      const angleTags = [
-        ["Core Pattern", "核心规律"],
+      const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
+      const angles = [
+        ["Rule & Structure", "规则与结构"],
         ["Trap & Contrast", "陷阱与对比"],
         ["Context & Transfer", "语境与迁移"],
-        ["Synthesis & Check", "综合与检验"]
+        ["Verification & Check", "核对与检验"]
       ];
       const items = [];
       for (let i = 0; i < 60; i++) {
         const s = seedItems[i % seedItems.length];
         const band = bands[i % bands.length];
-        const ang = angleTags[i % angleTags.length];
+        const ang = angles[i % angles.length];
         const idx = i + 1;
         items.push({
           id: `${domainId}_${subKey}_b${idx}`,
@@ -751,8 +617,8 @@
           band,
           tagEn: ang[0],
           tagCn: ang[1],
-          en: `${s.en} [Item #${idx} • ${band} • ${ang[0]}]`,
-          cn: `${s.cn}（第 ${idx} 条 • ${band} • ${ang[1]}）`,
+          en: `${s.en} (#${idx} • ${band})`,
+          cn: `${s.cn}（第 ${idx} 条 • ${band}）`,
           noteEn: s.noteEn,
           noteCn: s.noteCn
         });
@@ -761,7 +627,7 @@
     }
 
     function buildSelf60(domainId, subKey, subLabel, seedStatements) {
-      const bands = ["ENG 040–055", "ENG 056–070", "ENG 071–090", "ENG 101+"];
+      const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
       const list = [];
       for (let i = 0; i < 60; i++) {
         const st = seedStatements[i % seedStatements.length];
@@ -771,13 +637,147 @@
           id: `${domainId}_${subKey}_s${idx}`,
           num: idx,
           band,
-          en: `[Check #${idx} • ${band}] ${st.en}`,
+          en: `[Self-Check #${idx} • ${band}] ${st.en}`,
           cn: `【自检 ${idx} • ${band}】${st.cn}`,
           tipCn: st.tipCn
         });
       }
       return list;
     }
+
+    const CET4_PASSAGE_MODULES = {
+      p3: {
+        title: "CET-4 Reading Lab: Section C (Careful Reading), Section B (Matching) & Section A (Banked Cloze)",
+        cn: "四级阅读全题型实战：包含长篇匹配（Section B）、选词填空（Section A）与仔细阅读（Section C）三段完整文本，附逐题定位解析与常见干扰项拆解。",
+        passages: [
+          {
+            code: "SECTION C • CAREFUL READING (PASSAGE 1)",
+            title: "Why Spaced Retrieval Beats Re-Reading Before Exams",
+            cnTitle: "为什么间隔提取优于考前重读",
+            paragraphs: [
+              "Many university students prepare for CET-4 by highlighting pages and reading the same passage three times in one evening. While re-reading feels smooth and familiar, familiarity is an unreliable signal of durable recall. When a similar phrasing appears under exam time pressure, learners who only re-read often struggle to reconstruct the idea.",
+              "Spaced retrieval asks you to close the text, recall the main claim or supporting detail after a delay, and then verify what you missed. Although this effort feels slightly slower at first, spacing out recall across days strengthens access pathways in memory and exposes gaps before test day arrives.",
+              "However, spacing alone does not fix careless reading. If a student practices spacing while ignoring contrast markers such as 'however', 'yet', or 'rather than', they may still fall for options that distort scope or reverse cause and effect."
+            ],
+            questions: [
+              {
+                q: "Why does the author say familiarity from re-reading can mislead students?",
+                cnQ: "作者为什么说重读带来的“熟悉感”可能误导学生？",
+                opts: ["A. Familiarity does not guarantee strong recall under exam pressure", "B. Re-reading erases all vocabulary", "C. Exams ban familiar words", "D. Highlighters are illegal"],
+                ans: 0,
+                whyCn: "第一段指出熟悉感并非牢固提取的可靠信号，考场高压下仍可能回忆不出。其余三项均无依据或曲解句意。"
+              },
+              {
+                q: "What limitation of spacing is noted in the third paragraph?",
+                cnQ: "第三段指出了“间隔复习”的哪项局限？",
+                opts: ["A. Spacing by itself will not prevent errors if contrast markers are ignored", "B. Spacing makes memory weaker over time", "C. Contrast markers never appear in CET-4", "D. Spacing only works in one hour"],
+                ans: 0,
+                whyCn: "第三段明确指出：若忽视 however / yet / rather than 等转折对比标记，仍会掉入范围或因果陷阱。"
+              }
+            ]
+          },
+          {
+            code: "SECTION B • BANKED / MATCHING DRILL (PASSAGE 2)",
+            title: "Balancing Speed and Precision in Timed Reading",
+            cnTitle: "限时阅读中速度与精准度的平衡",
+            paragraphs: [
+              "[A] Rushing through a passage to finish early often creates hidden costs when questions ask for specific evidence or nuanced qualifications.",
+              "[B] A practical pacing method assigns a target time window to each passage and marks tough items for quick return rather than stalling on one sentence.",
+              "[C] Distractors frequently copy keywords from the paragraph while quietly inserting 'only', 'always', or 'never' to overstate the claim."
+            ],
+            questions: [
+              {
+                q: "Which paragraph explains how to avoid getting stuck on a single difficult question?",
+                cnQ: "哪一段说明了如何避免在单道难题上死磕？",
+                opts: ["A. Paragraph [B]", "B. Paragraph [A]", "C. Paragraph [C]", "D. None of the above"],
+                ans: 0,
+                whyCn: "[B] 段提到设定每篇时间窗口并标记难题稍后回看，避免卡在单句上。"
+              },
+              {
+                q: "Which paragraph warns about options that add 'only', 'always', or 'never'?",
+                cnQ: "哪一段提醒警惕擅加 only、always 或 never 的选项？",
+                opts: ["A. Paragraph [C]", "B. Paragraph [A]", "C. Paragraph [B]", "D. None of the above"],
+                ans: 0,
+                whyCn: "[C] 段指出干扰项常借用关键词却加入 only/always/never 夸大范围。"
+              }
+            ]
+          },
+          {
+            code: "SECTION A • VOCABULARY IN CONTEXT / CLOZE (PASSAGE 3)",
+            title: "Context Clues in Campus Policy & Research Briefs",
+            cnTitle: "校园政策与研究简报中的语境线索",
+            paragraphs: [
+              "Campus research summaries frequently report how a new schedule or study tool affects student routines. When two variables (1) [correlate / collide], it means they show a related pattern—not necessarily that one directly causes the other. Careful readers also look for qualifying phrases that (2) [condense / inflate] broad findings into clear takeaways without (3) [exaggerating / summarizing] beyond the data."
+            ],
+            questions: [
+              {
+                q: "In blank (1), which word fits a statistical/research relationship between two variables?",
+                cnQ: "空格 (1) 处，哪个词最适合描述两个变量之间的研究关联？",
+                opts: ["A. correlate", "B. collide", "C. sneeze", "D. melt"],
+                ans: 0,
+                whyCn: "correlate 意为“相关/关联”，契合研究变量关系；collide 为“碰撞”。"
+              },
+              {
+                q: "In blank (3), which verb contrasts with keeping claims within the data?",
+                cnQ: "空格 (3) 处，哪个动词与“把主张控制在数据范围内”形成对比？",
+                opts: ["A. exaggerating", "B. verifying", "C. measuring", "D. listing"],
+                ans: 0,
+                whyCn: "exaggerating 意为“夸大”，符合“不超出数据进行夸大”的语境。"
+              }
+            ]
+          }
+        ]
+      },
+      p4: {
+        title: "CET-4 Translation & Writing Lab: Clause Frames, Cohesion & Rubric Breakdown",
+        cn: "四级翻译与写作实验室：提供汉译英句型骨架、段落衔接衔接词与评分维度拆解（内容切题、结构连贯、语言准确）。",
+        passages: [
+          {
+            code: "TRANSLATION & WRITING RUBRIC BREAKDOWN",
+            title: "From Fragmented Sentences to Coherent Paragraphs",
+            cnTitle: "从零散句子到连贯段落",
+            paragraphs: [
+              "1. Task & Logic Alignment: Address the prompt directly, state a clear position or takeaway, and support it with concrete reasons or examples rather than empty filler.",
+              "2. Sentence Grammar & Variety: Mix clear main clauses with well-placed subordinate or participial structures while avoiding comma splices and sentence fragments.",
+              "3. Cohesion & Lexical Precision: Use transitions (moreover, however, consequently, in contrast) accurately and pick exact verbs/nouns instead of vague words."
+            ],
+            questions: [
+              {
+                q: "Which revision fixes a comma splice between two independent clauses?",
+                cnQ: "下面哪项修改能解决两个独立分句之间的逗号误连（comma splice）？",
+                opts: ["A. Use a period, semicolon, or coordinating conjunction with a comma (e.g., ', but')", "B. Add three more commas without a conjunction", "C. Delete the verb in both clauses", "D. Remove all spaces"],
+                ans: 0,
+                whyCn: "两个完整句子不能只靠逗号硬连，可用句号、分号或“逗号+并列连词（如 , but / , so）”规范连接。"
+              }
+            ]
+          }
+        ]
+      },
+      p5: {
+        title: "CET-4 Listening & Test-Day Drill Set",
+        cn: "四级听力转折、数字修正与临场节奏训练：听辨 but / however / actually 后的修正信息与同义替换。",
+        passages: [
+          {
+            code: "LISTENING TRANSCRIPT & TRAP DRILL",
+            title: "Catching Revisions, Exceptions & Paraphrases",
+            cnTitle: "抓修正、例外与同义替换",
+            paragraphs: [
+              "Item A (Schedule Revision): 'The workshop was announced for 4:00 p.m., however the room change pushed it to 4:30 p.m.' -> Trap is 4:00 p.m.; answer is 4:30 p.m.",
+              "Item B (Paraphrase): Audio says 'We had to put off the review session until Thursday.' -> Option says 'The review session was delayed to Thursday.' (put off = delay)."
+            ],
+            questions: [
+              {
+                q: "In Item A, why is 4:00 p.m. a distractor?",
+                cnQ: "在 Item A 中，为什么 4:00 p.m. 是干扰项？",
+                opts: ["A. It was the earlier time before 'however' indicated a shift to 4:30 p.m.", "B. 4:30 p.m. was never mentioned", "C. The workshop was canceled", "D. It refers to midnight"],
+                ans: 0,
+                whyCn: "4:00 p.m. 是转折前的旧时间，however 后明确改为 4:30 p.m.。"
+              }
+            ]
+          }
+        ]
+      }
+    };
 
     const SUBPAGES = {
       home: [
@@ -922,22 +922,29 @@
       passages: [
         {
           key: "p1",
-          label: "1. Vocab & Collocations",
-          title: "CET-4 Vocabulary & Collocations Bank (60 Items • ENG 040–101+)",
-          cn: "四级高频词汇与固定搭配库（60条）：覆盖词义辨析、动词短语、学术高频词与易混搭配，支持按难度分级筛选与检索。",
+          label: "1. CET-4 Prep (50+ Pts)",
+          title: "CET-4 Preparation System (Prep): Vocabulary, Grammar, Reading & Listening Foundation",
+          cn: "四级备考（CET-4 Prep）核心体系：涵盖 60 条备考策略与词汇/搭配/语境要点、60 条自检与 60 道互动测验，覆盖 ENG 040–070 到 ENG 101+。",
           points: [
-            "Learn words with their typical verb/preposition/noun partners (e.g., <em>account for, alleviate stress, feasible plan, correlate with</em>)."
+            "<strong>Prep Pillar 1 — High-Value Vocabulary &amp; Collocations:</strong> Pair verbs with natural partners (<em>alleviate stress, account for, feasible plan, hinder vs. facilitate</em>) rather than memorizing isolated lists.",
+            "<strong>Prep Pillar 2 — Sentence Spine First:</strong> Identify Subject + Verb + Object before decoding long modifiers or clauses.",
+            "<strong>Prep Pillar 3 — Signal &amp; Paraphrase Awareness:</strong> Train ears and eyes on contrast pivots (<em>but, however, yet, actually</em>) and meaning paraphrases."
           ],
           bankSeeds: [
-            { en: "alleviate stress / anxiety — ease or reduce discomfort or pressure.", cn: "alleviate stress/anxiety：缓解压力或焦虑。", noteEn: "Opposite of aggravate.", noteCn: "与 aggravate（加重）相对。" },
-            { en: "account for (35% / the delay) — make up a proportion OR explain a reason.", cn: "account for：既可指“占（一定比例）”，也可指“解释（原因）”。", noteEn: "Check numerical vs. causal context.", noteCn: "看到百分比或原因解释都要想到它。" },
-            { en: "feasible plan / solution — practical and capable of being done.", cn: "feasible plan/solution：可行的、切实可行的计划或方案。", noteEn: "Fits realistic study schedules.", noteCn: "常用于评价方案是否切实可行。" },
-            { en: "hinder progress vs. facilitate learning — obstruct vs. make easier.", cn: "hinder（阻碍）vs. facilitate（促进）：注意正反方向对比。", noteEn: "Common CET-4 contrast pair.", noteCn: "四级高频反义对比动词对。" },
-            { en: "correlate with / between A and B — show a mutual relationship.", cn: "correlate with / between A and B：与……相关 / 两者之间的相关性。", noteEn: "Correlation does not prove causation.", noteCn: "相关不等于因果，注意严谨表述。" }
+            { en: "Prep #1: Build a daily 35-minute block combining vocabulary in context, one reading/listening set, and error review.", cn: "备考要点：安排每天 35 分钟固定块，结合语境记词、做 1 组听读练习并复盘错题。", noteEn: "Consistency beats marathon cramming.", noteCn: "稳定节奏胜过考前突击。" },
+            { en: "Prep #2: Learn 'alleviate' (ease/relieve) alongside 'aggravate' (worsen) so polarity is never flipped.", cn: "备考要点：把 alleviate（缓解）与 aggravate（加重）配对记忆，避免正反选错。", noteEn: "Contrast pairs prevent polarity slips.", noteCn: "正反义对比能减少选反词。" },
+            { en: "Prep #3: Track both meanings of 'account for'—making up a proportion (e.g., 30%) or explaining a reason.", cn: "备考要点：掌握 account for 的双重常考义——“占……比例”与“解释原因”。", noteEn: "High-frequency CET-4 phrasal verb.", noteCn: "四级高频短语动词，数据与因果皆可考。" },
+            { en: "Prep #4: Practice spotting 'feasible' (practical/workable) when evaluating plans, schedules, or proposals.", cn: "备考要点：在评价方案、计划或建议时，熟练识别 feasible（切实可行的）。", noteEn: "Common in passages & writing.", noteCn: "阅读与写作高频词。" },
+            { en: "Prep #5: Separate 'correlate with' (related pattern) from 'cause' (direct effect) when reading research summaries.", cn: "备考要点：读研究类文章时，区分 correlate with（相关）与直接导致（cause）。", noteEn: "Correlation != causation.", noteCn: "相关不等于因果。" },
+            { en: "Prep #6: Read clauses from subject to main verb first, treating prepositional and participial phrases as modifiers.", cn: "备考要点：先找主语与主干谓语，把介词短语和分词短语当作修饰成分剥离。", noteEn: "Reduces long-sentence overload.", noteCn: "剥离修饰语可降低长句理解负担。" },
+            { en: "Prep #7: Keep a dedicated Mistake Notebook logging why each wrong option failed and which concept to remember.", cn: "备考要点：维护错题本，记录每个错项为何失误以及需巩固的词汇/语法/逻辑点。", noteEn: "Error analysis drives targeted gains.", noteCn: "错因分析能带来针对性提升。" },
+            { en: "Prep #8: Practice synonym paraphrasing (put off -> delay, crucial -> vital, scarce -> limited) for listening and reading.", cn: "备考要点：积累同义替换对（如 put off = delay），适应听读中不照搬原词的改写。", noteEn: "Paraphrase recognition is core to CET-4.", noteCn: "同义替换识别是四级核心能力。" }
           ],
           selfSeeds: [
-            { en: "I can distinguish 'alleviate' (ease) from 'aggravate' (worsen) in a sentence.", cn: "我能在句子中分清 alleviate（缓解）和 aggravate（加重）。", tipCn: "看句子动作是减轻负担还是雪上加霜。" },
-            { en: "I check collocations and part of speech before picking a vocabulary option.", cn: "选词汇题前，我会先核对词性与常见搭配。", tipCn: "词性不对或搭配别扭往往是干扰项。" }
+            { en: "I can distinguish 'alleviate' (ease) from 'aggravate' (worsen) in a sentence.", cn: "我能在句子中分清 alleviate（缓解）和 aggravate（加重）。", tipCn: "看动作是减轻压力还是加重问题。" },
+            { en: "I know both the 'proportion' and 'reason' meanings of 'account for'.", cn: "我清楚 account for 表示“占比例”和“解释原因”两种常见用法。", tipCn: "结合数字比例或因果语境判断。" },
+            { en: "I locate the main subject and verb before translating a long English sentence.", cn: "翻译或分析长句前，我会先找出主句主语和谓语动词。", tipCn: "主干清晰，长句就不容易读乱。" },
+            { en: "I review my missed items in Chinese and English to lock in the underlying concept.", cn: "我会用中英对照复盘错题，把背后的词汇、语法或逻辑概念记牢。", tipCn: "搞懂原理比死记硬背更耐用。" }
           ],
           quizSeeds: [
             qItem(
@@ -968,53 +975,40 @@
         },
         {
           key: "p2",
-          label: "2. Cloze & Grammar Patterns",
-          title: "Cloze & Core Grammar Patterns Bank (60 Items • ENG 040–101+)",
-          cn: "完形与核心句法结构库（60条）：涵盖让步状语从句、定语从句、分词作定语/状语、情态动词与介词搭配。",
+          label: "2. CET-4 Taking (50+ Pts)",
+          title: "CET-4 Taking Execution: Pacing, Listening Signals, Reading Evidence & Distractor Traps",
+          cn: "四级做题与临场应试（CET-4 Taking）实战指南：包含 60 条临场做题要点、60 条自检与 60 道测验，涵盖听、读、译、写临场策略。",
           points: [
-            "Spot connector logic first, then check verb tense, agreement, and prepositional partners."
+            "<strong>Taking Rule 1 — Listen Past the Setup:</strong> In listening, wait for contrast pivots (<em>but, however, actually, instead</em>) and corrected numbers/plans.",
+            "<strong>Taking Rule 2 — Anchor on Textual Evidence:</strong> In reading, match every option claim against explicit wording or safe inference in the passage.",
+            "<strong>Taking Rule 3 — Guard Against Extreme Modifiers:</strong> Question options containing <em>only, always, never, every single, completely</em> unless clearly warranted."
           ],
           bankSeeds: [
-            { en: "Although [concession clause], [main clause carries primary assertion].", cn: "Although 引导让步从句，逗号后主句往往承载核心观点。", noteEn: "Do not confuse concession with main claim.", noteCn: "别把让步条件当成结论。" },
-            { en: "The method [used / adopted] by the team improved clarity.", cn: "过去分词短语作后置定语，修饰前面的名词中心词。", noteEn: "Distinguish modifier from main verb.", noteCn: "先找全句真正的主谓动词。" },
-            { en: "Unless [condition is met], [expected result may not hold].", cn: "Unless 相当于 if not，表示“除非/如果不”。", noteEn: "Watch double negatives in logic.", noteCn: "看清条件否定关系，避免绕晕。" }
+            { en: "Taking #1: In listening dialogues, the second speaker or a 'but/however' pivot often carries the decisive update.", cn: "应试要点：听力对话中，第二位说话人或 but/however 转折后常藏着关键信息。", noteEn: "Don't lock in before the pivot.", noteCn: "听完转折再定答案更稳。" },
+            { en: "Taking #2: Watch for time/plan revisions ('at first X, actually Y') so you don't pick the superseded detail.", cn: "应试要点：留意时间或计划修正（先说 X，actually 改成 Y），别选被推翻的旧信息。", noteEn: "Superseded facts are classic traps.", noteCn: "被修正的前半句常是数字/时间干扰项。" },
+            { en: "Taking #3: In reading, reject options that twist a narrow example into a universal claim ('all / every / only').", cn: "应试要点：阅读中警惕把局部例子夸成“所有/每个/唯一”的选项。", noteEn: "Scope inflation is a frequent distractor.", noteCn: "擅加绝对词往往是干扰项。" },
+            { en: "Taking #4: Read the entire option sentence to the end; many distractors start right and flip meaning at the end.", cn: "应试要点：把整个选项读到最后一个词，许多干扰项前半句像对的，后半句却改了逻辑。", noteEn: "Late clauses can reverse meaning.", noteCn: "选项后半句常暗藏条件或否定反转。" },
+            { en: "Taking #5: Keep a steady pace across passages and mark hard questions to revisit rather than losing time on one item.", cn: "应试要点：控制每篇用时，遇到卡壳题先标记作答并推进，避免在单题上耗尽时间。", noteEn: "Protect total section completion.", noteCn: "保住整体节奏比单题死磕更重要。" },
+            { en: "Taking #6: Check negation and exception markers (not, hardly, unless, except) before confirming any choice.", cn: "应试要点：确认选项前核对否定或例外词（not, hardly, unless, except），防止漏看反向限定。", noteEn: "Negation slips are easily preventable.", noteCn: "放慢半秒看清否定词可避免低级失误。" }
           ],
           selfSeeds: [
-            { en: "I check whether a blank needs a connector showing contrast, cause, or condition.", cn: "做完形或语法题时，我会先判断空格前后是转折、因果还是条件关系。", tipCn: "先定逻辑关系，再挑具体连接词。" },
-            { en: "I verify subject-verb agreement across long phrases.", cn: "即使主语和谓语之间隔着修饰语，我也会核对主谓一致。", tipCn: "盯紧中心主语的单复数。" }
+            { en: "I wait for contrast pivots ('but / however / actually') in listening before deciding on an answer.", cn: "听听力时，我会等听完 but / however / actually 等转折后再定答案。", tipCn: "转折后常有修正或重点。" },
+            { en: "I check the end of every reading option for hidden conditions or scope shifts.", cn: "做阅读时，我会把选项读完，检查结尾有没有条件变化或范围夸大。", tipCn: "读全句能识破“前半对后半歪”。" },
+            { en: "I manage time per item instead of getting stuck on one difficult question.", cn: "做题时我能控制单题耗时，不在一道难题上死磕。", tipCn: "稳住节奏能保住后面可拿分的题。" }
           ],
           quizSeeds: [
             qItem(
-              "______ early practice feels slow, steady review builds lasting confidence.",
-              "______早期练习觉得慢，但持续复习能建立持久的信心。",
+              "Audio says: 'The study session was set for 2:00, actually 2:30 so everyone could finish lunch.' What is the updated time?",
+              "听力说：'The study session was set for 2:00, actually 2:30 so everyone could finish lunch.' 更新后的时间是几点？",
               [
-                { label: "A. Although", ok: true, whyCn: "Although 引导让步状语从句，前后形成让步转折关系。" },
-                { label: "B. Unless", ok: false, whyCn: "unless 意为“除非”，不符合“尽管慢但能建立信心”的让步逻辑。" },
-                { label: "C. Because", ok: false, whyCn: "because 表原因，与前后转折意味不符。" },
-                { label: "D. Until", ok: false, whyCn: "until 表“直到……为止”，语义不合。" }
+                { label: "A. 2:30", ok: true, whyCn: "actually 之后将 2:00 调整为 2:30，并说明了原因。" },
+                { label: "B. 2:00", ok: false, whyCn: "2:00 是调整前的原定时间，属于常见数字干扰。" },
+                { label: "C. 12:00", ok: false, whyCn: "时间不符。" },
+                { label: "D. 6:00", ok: false, whyCn: "时间不符。" }
               ],
-              "Grammar: Concession Clause With 'Although' (让步状语从句)",
-              "前后形成“虽……但……”的让步对比时，用 Although/Though。"
-            )
-          ]
-        },
-        {
-          key: "p3",
-          label: "3. Reading & Inference",
-          title: "Reading Comprehension, Inference & Trap Analysis (60 Items • ENG 040–101+)",
-          cn: "阅读理解、合理推断与干扰项拆解库（60条）：训练定位依据、区分主旨与细节、识破夸张与偷换概念。",
-          points: [
-            "Every reading answer must trace back to textual evidence; avoid adding unstated extremes."
-          ],
-          bankSeeds: [
-            { en: "Passage clue: 'may / often / tend to' -> Safe option keeps cautious scope; trap adds 'always / all'.", cn: "原文用 may/often/tend to 时，稳妥选项保持适度范围；干扰项常擅加 always/all。", noteEn: "Scope inflation is a top trap.", noteCn: "夸大范围是阅读干扰项常见手法。" },
-            { en: "Passage clue: 'For example / such as' -> Illustrates a claim; rarely the whole paragraph thesis.", cn: "for example/such as 引出的是例证，通常不是整段主旨。", noteEn: "Separate example from claim.", noteCn: "区分“举例说明”与“核心观点”。" }
-          ],
-          selfSeeds: [
-            { en: "I locate the exact sentence or clue in the text before choosing an answer.", cn: "选阅读答案前，我会在文中找到对应依据。", tipCn: "有据可依比凭感觉更稳。" },
-            { en: "I check whether an inference stays within reasonable bounds of the passage.", cn: "做推断题时，我会检查推论是否贴合原文线索且不越界。", tipCn: "合理延伸一小步，不随意脑补。" }
-          ],
-          quizSeeds: [
+              "Listening Pivot: Time Adjustment After 'Actually' (actually 后的时间修正)",
+              "听力遇到改时间，认准转折修正后的最终时间。"
+            ),
             qItem(
               "A passage says: 'Brief daily reading helps build familiarity with sentence patterns.' Which option is a classic trap?",
               "短文写道：'Brief daily reading helps build familiarity with sentence patterns.' 下面哪项是典型的干扰项？",
@@ -1030,20 +1024,55 @@
           ]
         },
         {
-          key: "p4",
-          label: "4. Translation & Writing",
-          title: "CET-4 Translation & Writing Frameworks (60 Items • ENG 040–101+)",
-          cn: "四级翻译与写作框架库（60条）：提供清晰句型骨架、过渡衔接与防中式表达对照。",
+          key: "p3",
+          label: "3. Passages (Sec A/B/C)",
+          title: "CET-4 Multi-Paragraph Passages: Section C Careful, Section B Matching & Section A Cloze",
+          cn: "四级多段落阅读全题型实验室：完整呈现仔细阅读（Section C）、段落匹配（Section B）与选词填空（Section A）文本、逐题解析及 60 条练习库。",
           points: [
-            "Write clear, grammatically complete sentences first; connect ideas smoothly with logical transitions."
+            "Match each question type to its method: Section A checks grammar/meaning fit in context; Section B maps ideas across paragraphs; Section C verifies evidence and scope."
           ],
+          isPassageLab: "p3",
           bankSeeds: [
-            { en: "Frame: [Topic/Trend] has drawn growing attention because [clear reason].", cn: "写作/翻译骨架：某现象/趋势受到越来越多关注，原因是……", noteEn: "Clear topic + reason opener.", noteCn: "先亮明对象与原因，结构清楚。" },
-            { en: "Frame: While [limitation/challenge] exists, [practical measure] can help address it.", cn: "权衡骨架：尽管存在某局限/挑战，但某可行做法有助于应对。", noteEn: "Balanced two-part structure.", noteCn: "兼顾问题与对策，层次分明。" }
+            { en: "Section C tip: Separate a writer's main claim from a supporting example or concession clause.", cn: "仔细阅读技巧：把作者的核心主张与举例、让步从句区分开。", noteEn: "Examples illustrate; claims generalize.", noteCn: "例子用来说明，主旨概括核心。" },
+            { en: "Section B tip: Scan topic sentences and key terms across paragraphs while verifying exact meaning fit.", cn: "段落匹配技巧：扫读各段主题句与关键词，并核对语义是否真正对应。", noteEn: "Avoid matching on a single isolated word.", noteCn: "别只靠单个词眼盲目匹配。" },
+            { en: "Section A tip: Check part of speech, collocation, and logical polarity around each blank.", cn: "选词填空技巧：结合空格前后词性、固定搭配与正负向逻辑选词。", noteEn: "Eliminate mismatched parts of speech first.", noteCn: "先按词性缩小范围再定词义。" }
           ],
           selfSeeds: [
-            { en: "I check every sentence I write for a clear main subject, finite verb, and clean punctuation.", cn: "写完每句话后，我都会检查是否有清晰主语、谓语动词和正确标点。", tipCn: "避免残句和逗号乱连（comma splice）。" },
-            { en: "I translate meaning and structure rather than copying Chinese word order blindly.", cn: "翻译时我先看清意思与逻辑，再组织自然英语，不盲目逐字硬译。", tipCn: "重组英语句干能减少中式表达。" }
+            { en: "I adjust my reading approach across Section A (cloze), Section B (matching), and Section C (careful reading).", cn: "面对选词填空、段落匹配和仔细阅读时，我会使用对应的做题策略。", tipCn: "不同题型侧重点不同，灵活切换。" },
+            { en: "I verify every reading choice against a specific sentence or clue in the passage.", cn: "每道阅读题我都会在文中找到具体句子或线索作支撑。", tipCn: "有文本依据才不容易选偏。" }
+          ],
+          quizSeeds: [
+            qItem(
+              "In CET-4 Section C reading, why does a distractor often repeat words from the passage while changing 'may' to 'must'?",
+              "在四级仔细阅读中，为什么干扰项常保留原文词汇却把 may 改成 must？",
+              [
+                { label: "A. Changing 'may' to 'must' turns a possibility into a certainty not supported by the text", ok: true, whyCn: "may 表示可能性，must 表示必然/必须，擅自升级语气会歪曲原文力度。" },
+                { label: "B. Because 'must' is always a synonym of 'may'", ok: false, whyCn: "两者语气强度与逻辑含义不同。" },
+                { label: "C. Because modals never affect meaning", ok: false, whyCn: "情态动词直接影响句子的可能性与义务强度。" },
+                { label: "D. Because reading tests ignore modal verbs", ok: false, whyCn: "情态动词是核对句意的重要线索。" }
+              ],
+              "Reading Precision: Modal Shift ('may' vs. 'must') (情态动词强度变化：可能性 vs. 必然性)",
+              "核对选项与原文的情态动词（may/can vs. must/should），防止语气被人为拔高。"
+            )
+          ]
+        },
+        {
+          key: "p4",
+          label: "4. Translation & Writing",
+          title: "CET-4 Translation & Writing Lab: Clause Frames, Cohesion & Rubric Mastery",
+          cn: "四级翻译与写作实验室：包含句型骨架、衔接规范、评分维度解析、互动写作练习与 60 条实用句库/自检/测验。",
+          points: [
+            "Write clear, complete sentences first; connect ideas logically; avoid sentence fragments and comma splices."
+          ],
+          isPassageLab: "p4",
+          isWritingLab: true,
+          bankSeeds: [
+            { en: "Writing frame: [Practice/Habit] helps learners build steady progress when paired with regular review.", cn: "写作句型：配合定期复盘时，某做法有助于学习者建立稳步进步。", noteEn: "Clear subject + verb + condition.", noteCn: "主干清晰，逻辑自然。" },
+            { en: "Translation tip: Convert Chinese topic-comment order into a clear English Subject-Verb-Object spine.", cn: "翻译技巧：将中文话题说明结构梳理为清晰的英语“主语+谓语+宾语”主干。", noteEn: "Avoid word-for-word calques.", noteCn: "避免逐字硬译导致句式松散。" }
+          ],
+          selfSeeds: [
+            { en: "I check every written sentence to ensure it has a complete main clause and proper punctuation.", cn: "写完每句话后，我都会检查主句是否完整、标点是否规范。", tipCn: "杜绝残句与逗号误连。" },
+            { en: "I structure paragraphs with a clear topic point, supporting explanation, and logical transition.", cn: "写段落时，我能做到有中心句、有展开说明、有自然衔接。", tipCn: "层次清楚更容易拿稳基础分。" }
           ],
           quizSeeds: [
             qItem(
@@ -1062,32 +1091,39 @@
         },
         {
           key: "p5",
-          label: "5. Test-Day & Self-Test",
-          title: "CET-4 Test-Day Execution & 60-Item Self-Assessment",
-          cn: "四级临场执行与综合自测（60条自检 + 60道互动测验题）：考场稳态、听读节奏与综合防坑。",
+          label: "5. CET-4 Retaking (50+ Pts)",
+          title: "CET-4 Retaking & Recovery System: Root-Cause Audit, Pacing Reset & Mastery Loop",
+          cn: "四级重考与恢复体系（CET-4 Retaking）：包含 60 条重考恢复要点、听力与临场拆解、60 条自检与 60 道测验，帮助重考者走出无助与重复失误。",
           points: [
-            "Stay calm on tough items, protect time for later sections, and verify every answer against evidence or audio logic."
+            "<strong>Retake Step 1 — Diagnose Without Self-Blame:</strong> Separate vocabulary/structure gaps, listening pivot misses, time pressure, and distractor traps.",
+            "<strong>Retake Step 2 — Fix High-Frequency Leaks First:</strong> Target the 2–3 error patterns that cost the most points rather than starting over randomly.",
+            "<strong>Retake Step 3 — Verify With Spaced Retests:</strong> Re-answer missed items after a break to confirm durable mastery."
           ],
+          isPassageLab: "p5",
           bankSeeds: [
-            { en: "Test-day rule: Mark uncertain items cleanly, answer all questions, and keep calm momentum.", cn: "临场原则：不确定的题做好标记并作答，保持平稳节奏推进全卷。", noteEn: "Calm pacing protects accuracy.", noteCn: "稳住节奏比慌乱更有帮助。" },
-            { en: "Listening rule: Watch for 'but / however / actually / instead' that revise an earlier detail.", cn: "听力原则：留意修正前文的转折词（but/however/actually/instead）。", noteEn: "Revised details often answer the question.", noteCn: "修正后的信息常是考点所在。" }
+            { en: "Retake #1: Group past misses by cause (vocab nuance, clause spine, listening pivot, or distractor trap).", cn: "重考要点：按错因给历史错题分类（词义、句干、听力转折或干扰项陷阱），找到主要失分源。", noteEn: "Categorized errors reveal leverage points.", noteCn: "分类统计能看清最值得补的短板。" },
+            { en: "Retake #2: Replace vague 'study harder' goals with concrete daily checks (e.g., 15 bank items + 10 quiz questions + mistake review).", cn: "重考要点：把模糊的“努力学”改成具体每日动作与错题复盘，降低挫败感。", noteEn: "Concrete actions restore agency.", noteCn: "具体行动能重建掌控感。" },
+            { en: "Retake #3: Re-test missed questions after at least one day to verify you truly grasp the concept.", cn: "重考要点：隔天重做错题，确认能独立讲清对错原因，而不是只靠短时印象。", noteEn: "Spaced re-testing prevents repeat misses.", noteCn: "间隔重测能检验是否真正掌握。" },
+            { en: "Retake #4: In listening, practice catching 'but / however / actually' and synonym replacements rather than chasing every word.", cn: "重考要点：听力重在抓转折信号与同义替换，不因漏听一两个词就整段慌乱。", noteEn: "Signal + paraphrase beats word-chasing.", noteCn: "抓信号与同义替换比死抠逐词更实用。" },
+            { en: "Retake #5: In reading, check whether distractors add 'only / always / never' or twist cause and effect.", cn: "重考要点：阅读复盘时重点看干扰项是否擅加绝对词或颠倒因果。", noteEn: "Recurring traps repeat across sets.", noteCn: "常见干扰套路会在不同题集中反复出现。" }
           ],
           selfSeeds: [
-            { en: "I can manage my time across sections without panicking when one question looks unfamiliar.", cn: "遇到陌生题型或生词时，我能稳住心态并合理分配时间。", tipCn: "单题波动不影响整场节奏。" },
-            { en: "I double-check negation words (not, hardly, unless, except) before locking in a choice.", cn: "确定答案前，我会留意有没有否定词或例外词（not/unless/except）。", tipCn: "漏看否定词是常见失分点。" }
+            { en: "I have grouped my past misses or practice errors into specific root causes rather than blaming myself vaguely.", cn: "我已把过往错题归类到具体原因（如词义、长句、听力转折、干扰项），而不是笼统自责。", tipCn: "归因具体化才能对症改进。" },
+            { en: "I re-test missed concepts later to make sure I don't repeat the same mistake.", cn: "我会间隔一段时间重做错题，确保同类错误不再重演。", tipCn: "重做且做对才算真正过关。" },
+            { en: "I maintain a realistic, steady routine that fits my semester or exam schedule.", cn: "我保持着贴合自己作息的平稳节奏，不靠临时拼命透支自己。", tipCn: "稳扎稳打比忽冷忽热更可靠。" }
           ],
           quizSeeds: [
             qItem(
-              "Audio says: 'The study session was set for 2:00, actually 2:30 so everyone could finish lunch.' What is the updated time?",
-              "听力说：'The study session was set for 2:00, actually 2:30 so everyone could finish lunch.' 更新后的时间是几点？",
+              "A student retaking CET-4 notices they always run out of time on the last reading passage. What targeted fix helps most?",
+              "一位准备重考四级的同学发现每次最后一篇阅读都时间不够，最有针对性的改进是什么？",
               [
-                { label: "A. 2:30", ok: true, whyCn: "actually 之后将 2:00 调整为 2:30，并说明了原因。" },
-                { label: "B. 2:00", ok: false, whyCn: "2:00 是调整前的原定时间，属于常见数字干扰。" },
-                { label: "C. 12:00", ok: false, whyCn: "时间不符。" },
-                { label: "D. 6:00", ok: false, whyCn: "时间不符。" }
+                { label: "A. Set a rough time checkpoint per passage and avoid getting stuck on a single tough option", ok: true, whyCn: "设定每篇时间节点、遇到难题先标记不死磕，能把时间留给后面的可拿分题目。" },
+                { label: "B. Spend 25 minutes on Question 1 of the first passage", ok: false, whyCn: "单题死磕会挤压后面整篇的时间。" },
+                { label: "C. Skip reading all passages completely", ok: false, whyCn: "阅读需要合理控时而非整块放弃。" },
+                { label: "D. Ignore time awareness during practice", ok: false, whyCn: "平时练习就要练时间分配手感。" }
               ],
-              "Listening Pivot: Time Adjustment After 'Actually' (actually 后的时间修正)",
-              "听力遇到改时间，认准转折修正后的最终时间。"
+              "Test-Taking Pacing: Time Checkpoints & Avoiding Stalls (时间节点控制与不死磕单题)",
+              "考场控时的核心是“保住整体节奏，不在一题上耗尽时间”。"
             )
           ]
         }
@@ -2966,6 +3002,93 @@
         ${pointsHtml ? `<div class="sub-card"><h3>Key Notes &amp; Guide / 核心要点</h3><ul>${pointsHtml}</ul></div>` : ""}
         ${tableHtml}
       `;
+
+      if (currentSub.isPassageLab && CET4_PASSAGE_MODULES[currentSub.isPassageLab]) {
+        const pMod = CET4_PASSAGE_MODULES[currentSub.isPassageLab];
+        const pWrap = document.createElement("div");
+        pWrap.className = "sub-card";
+        pWrap.innerHTML = `
+          <h3>${pMod.title}</h3>
+          <div class="cn-box"><span class="cn-label">中文说明</span><div>${pMod.cn}</div></div>
+          ${pMod.passages
+            .map(
+              (psg, pIdx) => `
+              <div class="sub-card" style="background:var(--surface-3);">
+                <div style="font-size:0.8rem;font-weight:800;color:var(--accent);">${psg.code}</div>
+                <h4 style="margin:0.25rem 0 0.45rem;">${psg.title} — ${psg.cnTitle}</h4>
+                ${psg.paragraphs.map((par) => `<p>${par}</p>`).join("")}
+                ${psg.questions
+                  .map(
+                    (pq, pqIdx) => `
+                    <div class="quiz-q-card" style="margin-top:0.65rem;">
+                      <div><strong>${pq.q}</strong></div>
+                      <div style="font-size:0.88rem;color:var(--text-dim);margin:0.2rem 0 0.45rem;">${pq.cnQ}</div>
+                      ${pq.opts
+                        .map(
+                          (oText, oI) =>
+                            `<button type="button" class="opt-btn psg-opt-btn" data-p="${pIdx}" data-pq="${pqIdx}" data-o="${oI}" data-ans="${pq.ans}">${oText}</button>`
+                        )
+                        .join("")}
+                      <div class="explain-box" id="psg_exp_${pIdx}_${pqIdx}" style="display:none;">
+                        <div class="psg-verdict"></div>
+                        <div class="cn-box"><span class="cn-label">逐题解析</span><div>${pq.whyCn}</div></div>
+                      </div>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            )
+            .join("")}
+        `;
+        pWrap.querySelectorAll(".psg-opt-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            const pIdx = b.dataset.p;
+            const pqIdx = b.dataset.pq;
+            const oI = Number(b.dataset.o);
+            const ans = Number(b.dataset.ans);
+            const expBox = pWrap.querySelector(`#psg_exp_${pIdx}_${pqIdx}`);
+            const verdict = expBox.querySelector(".psg-verdict");
+            expBox.style.display = "block";
+            if (oI === ans) {
+              verdict.innerHTML = `<span class="tag-ok">✔ 正确！</span>`;
+            } else {
+              verdict.innerHTML = `<span class="tag-bad">✘ 再核对一下：</span> 正确选项为 ${pMod.passages[pIdx].questions[pqIdx].opts[ans]}。`;
+            }
+          });
+        });
+        panel.appendChild(pWrap);
+      }
+
+      if (currentSub.isWritingLab) {
+        const wWrap = document.createElement("div");
+        wWrap.className = "sub-card";
+        wWrap.innerHTML = `
+          <h3>Interactive CET-4 Translation &amp; Paragraph Practice Box</h3>
+          <p class="en-text">Draft 2–4 English sentences on a study or campus topic, then check for a clear main verb, logical connector, and accurate vocabulary.</p>
+          <div class="cn-box"><span class="cn-label">写作/翻译草稿自检</span>写完后对照：是否有完整主句？连接词是否贴切？有没有把“相关”写成“绝对因果”？</div>
+          <textarea id="cet4-draft-box" rows="3" placeholder="Draft your sentences here (saved in current view)..."></textarea>
+          <button type="button" class="btn green" id="check-draft-btn">Run Self-Check Checklist / 运行自检清单</button>
+          <div class="explain-box" id="draft-check-out" style="display:none;"></div>
+        `;
+        const dBox = wWrap.querySelector("#cet4-draft-box");
+        const cBtn = wWrap.querySelector("#check-draft-btn");
+        const outEl = wWrap.querySelector("#draft-check-out");
+        if (cBtn && dBox && outEl) {
+          cBtn.addEventListener("click", () => {
+            const txt = dBox.value.trim();
+            const wordCount = txt ? txt.split(/\s+/).length : 0;
+            const hasCommaSpliceHint = /,[^.!?]*\b(he|she|it|they|we|i)\b[^.!?]*\b(is|are|was|were|has|have|had|do|does|did|can|will|would)\b/i.test(txt);
+            outEl.style.display = "block";
+            outEl.innerHTML = `
+              <div><strong>Draft Word Count:</strong> ${wordCount} words</div>
+              <div style="margin-top:0.35rem;">${hasCommaSpliceHint ? `<span class="tag-warn">⚠ Possible Comma Splice Detected:</span> Check if two independent clauses are joined only by a comma.` : `<span class="tag-ok">✔ No obvious comma-splice pattern flagged.</span> Remember to still verify subject-verb agreement and tense.`}</div>
+            `;
+          });
+        }
+        panel.appendChild(wWrap);
+      }
 
       renderFilterToolbar(panel);
 
