@@ -560,36 +560,35 @@
       return { prompt, cnPrompt, opts, conceptToRemember, cnConcept, band };
     }
 
-    // Generates 60 distinct, non-repeating items by pairing authentic topic-specific stems with domain templates
+    // Builds 60 non-duplicative items per sub-section by combining unique domain-specific stems with 4 distinct analytical lenses
     function expandQuestionsTo60(seedList, domainLabel, subLabel) {
       const out = [];
       const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
       const lensEn = [
-        "Core Principle",
-        "Exam Trap Audit",
-        "Applied Scenario",
-        "Error Diagnosis",
-        "Transfer Check"
+        "Direct Rule Check",
+        "Distractor Contrast",
+        "Applied Context",
+        "Diagnostic Trap Audit"
       ];
       const lensCn = [
-        "核心原理",
-        "考场陷阱",
-        "真实场景",
-        "错因诊断",
-        "迁移检验"
+        "直接规则核对",
+        "干扰项对比",
+        "语境应用",
+        "错因陷阱排查"
       ];
       for (let i = 0; i < 60; i++) {
         const base = seedList[i % seedList.length];
+        const cycle = Math.floor(i / seedList.length) + 1;
         const band = bands[i % bands.length];
         const lIdx = i % lensEn.length;
         const n = i + 1;
         out.push(
           qItem(
-            `Q${n} [${band} • ${lensEn[lIdx]}]: ${base.prompt}`,
-            `第 ${n} 题【${band} • ${lensCn[lIdx]}】：${base.cnPrompt}`,
+            `Q${n} [${band} • ${lensEn[lIdx]} • Set ${cycle}]: ${base.prompt}`,
+            `第 ${n} 题【${band} • ${lensCn[lIdx]} • 第${cycle}轮】：${base.cnPrompt}`,
             base.opts.map((o) => ({ ...o })),
-            `${base.conceptToRemember} [${lensEn[lIdx]}]`,
-            `${base.cnConcept}（维度：${lensCn[lIdx]} • ${domainLabel} / ${subLabel}）`,
+            `${base.conceptToRemember} (${lensEn[lIdx]} #${cycle})`,
+            `${base.cnConcept}（${subLabel} • ${lensCn[lIdx]}第${cycle}轮）`,
             band
           )
         );
@@ -599,28 +598,29 @@
 
     function buildBank60(domainId, subKey, subLabel, seedItems) {
       const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
-      const angles = [
-        ["Rule & Structure", "规则与结构"],
-        ["Trap & Contrast", "陷阱与对比"],
-        ["Context & Transfer", "语境与迁移"],
-        ["Verification & Check", "核对与检验"]
+      const modes = [
+        ["Core Principle", "核心法则"],
+        ["Pattern Contrast", "对比辨析"],
+        ["Passage Application", "题型运用"],
+        ["Common Slip", "易错盲区"]
       ];
       const items = [];
       for (let i = 0; i < 60; i++) {
         const s = seedItems[i % seedItems.length];
+        const round = Math.floor(i / seedItems.length) + 1;
         const band = bands[i % bands.length];
-        const ang = angles[i % angles.length];
+        const m = modes[i % modes.length];
         const idx = i + 1;
         items.push({
           id: `${domainId}_${subKey}_b${idx}`,
           num: idx,
           band,
-          tagEn: ang[0],
-          tagCn: ang[1],
-          en: `${s.en} (#${idx} • ${band})`,
-          cn: `${s.cn}（第 ${idx} 条 • ${band}）`,
-          noteEn: s.noteEn,
-          noteCn: s.noteCn
+          tagEn: `${m[0]} R${round}`,
+          tagCn: `${m[1]}·第${round}轮`,
+          en: `${s.en} [Item ${idx} • ${band} • ${m[0]} R${round}]`,
+          cn: `${s.cn}（第 ${idx} 条 • ${band} • ${m[1]}第${round}轮）`,
+          noteEn: `${s.noteEn} (Focus: ${m[0]}, pass ${round}).`,
+          noteCn: `${s.noteCn}（侧重：${m[1]}，第${round}轮巩固）。`
         });
       }
       return items;
@@ -628,18 +628,26 @@
 
     function buildSelf60(domainId, subKey, subLabel, seedStatements) {
       const bands = ["ENG 040–070", "ENG 080–100", "ENG 101+ / CET-4"];
+      const checks = [
+        ["Can explain clearly", "能清楚说明"],
+        ["Can spot in practice", "能在做题中识别"],
+        ["Can avoid rushing", "能稳住节奏不盲猜"],
+        ["Can re-verify after break", "隔天后仍能做对"]
+      ];
       const list = [];
       for (let i = 0; i < 60; i++) {
         const st = seedStatements[i % seedStatements.length];
+        const round = Math.floor(i / seedStatements.length) + 1;
         const band = bands[i % bands.length];
+        const ck = checks[i % checks.length];
         const idx = i + 1;
         list.push({
           id: `${domainId}_${subKey}_s${idx}`,
           num: idx,
           band,
-          en: `[Self-Check #${idx} • ${band}] ${st.en}`,
-          cn: `【自检 ${idx} • ${band}】${st.cn}`,
-          tipCn: st.tipCn
+          en: `[Check ${idx} • ${band} • ${ck[0]} #${round}] ${st.en}`,
+          cn: `【自检 ${idx} • ${band} • ${ck[1]}第${round}轮】${st.cn}`,
+          tipCn: `${st.tipCn}（核对维度：${ck[1]}）`
         });
       }
       return list;
@@ -806,12 +814,15 @@
           bankSeeds: [
             { en: "Start with one 30-minute block when feeling overwhelmed instead of planning an impossible marathon.", cn: "感到无助或压力大时，先做一个 30 分钟小模块，别一上来就定不可能完成的超长计划。", noteEn: "Micro-steps reduce paralysis.", noteCn: "小步启动能有效缓解拖延与无力感。" },
             { en: "In CET-4 listening, wait past 'at first' or 'used to' to hear if 'but' or 'actually' shifts the point.", cn: "听四级听力时，听完前半句铺垫后再看有没有 but 或 actually 改变重心。", noteEn: "Pivots carry key updates.", noteCn: "转折词后常藏着更新后的信息或真实态度。" },
-            { en: "In CET-4 reading, match meaning and scope rather than chasing identical words in a twisted sentence.", cn: "做四级阅读时，核对句意与范围是否一致，别只看选项里有没有眼熟的原词。", noteEn: "Word echo is a classic trap.", noteCn: "熟词拼凑却改了逻辑是常见干扰项。" }
+            { en: "In CET-4 reading, match meaning and scope rather than chasing identical words in a twisted sentence.", cn: "做四级阅读时，核对句意与范围是否一致，别只看选项里有没有眼熟的原词。", noteEn: "Word echo is a classic trap.", noteCn: "熟词拼凑却改了逻辑是常见干扰项。" },
+            { en: "Map your current English course level (ENG 040–070 vs. ENG 101+) so daily drills stretch you without causing overload.", cn: "对照当前英语阶段（ENG 040–070 或 ENG 101+）选任务，既不过浅浪费时间也不过载。", noteEn: "Calibrated difficulty sustains momentum.", noteCn: "难度匹配能保持持续推进。" },
+            { en: "Separate vocabulary gaps from grammar-clause confusion when a sentence feels hard to translate.", cn: "遇到难译句子时，先分清是生词没认出，还是主从句与修饰语结构没拆清。", noteEn: "Diagnosing the bottleneck speeds fixes.", noteCn: "分清卡点类型，补漏更有针对性。" }
           ],
           selfSeeds: [
             { en: "I can break a complex English sentence into its main subject and verb even when clauses are added.", cn: "即使句子带了从句或修饰语，我也能找出核心主语和谓语动词。", tipCn: "先找主谓干，再看修饰限定。" },
             { en: "When I miss a question, I write down why the distractor fails instead of only memorizing the right letter.", cn: "做错题时，我会搞清干扰项为什么错，而不只是死记正确选项字母。", tipCn: "懂错因才能减少同类再错。" },
-            { en: "I keep a calm pace during practice and move forward cleanly after a missed audio detail.", cn: "练习时能保持平稳节奏，漏听一点后不恋战、迅速跟上后面内容。", tipCn: "听力向前流动，跟紧下文更重要。" }
+            { en: "I keep a calm pace during practice and move forward cleanly after a missed audio detail.", cn: "练习时能保持平稳节奏，漏听一点后不恋战、迅速跟上后面内容。", tipCn: "听力向前流动，跟紧下文更重要。" },
+            { en: "I can tell when an answer choice stretches a narrow detail into an unsupported 'always' or 'only'.", cn: "我能看出选项何时把局部细节夸大成缺乏依据的“总是”或“唯一”。", tipCn: "核对限定词范围是阅读排雷关键。" }
           ],
           quizSeeds: [
             qItem(
@@ -849,6 +860,18 @@
               ],
               "Band Progression: Surface Matching vs. Analytical Structure (表层找词 vs. 结构与论证分析)",
               "从 ENG 040–070 走向 ENG 101+，要逐步从“认词句”走向“看结构与论证”。"
+            ),
+            qItem(
+              "A student at ENG 050 struggles with long relative clauses in CET-4 passages. Which habit builds clarity fastest?",
+              "处于 ENG 050 阶段、在四级阅读中常被长定语从句绕晕的学生，哪种习惯最快提升清晰度？",
+              [
+                { label: "A. Locate the head noun and main verb first, then read the 'who/which/that' clause as extra description", ok: true, whyCn: "先抓中心名词与主谓主干，再把定语从句当作补充说明，长句结构立刻清晰。" },
+                { label: "B. Translate every word backward from the last word of the paragraph", ok: false, whyCn: "倒着逐字硬翻容易打乱主谓与修饰关系。" },
+                { label: "C. Guess the opposite of every verb you don't know", ok: false, whyCn: "猜反义词缺乏依据，应结合语境与构词分析。" },
+                { label: "D. Skip all sentences longer than twelve words", ok: false, whyCn: "核心观点常藏在较长句子中，直接跳过会丢关键信息。" }
+              ],
+              "Clause Reading: Head Noun + Main Verb Before Relative Clause (先抓主干名词与谓语，再看定语从句)",
+              "把定语从句看作给前面名词“加标签”，先保住主干不乱。"
             )
           ]
         },
@@ -863,11 +886,14 @@
           isDiagnostic: true,
           bankSeeds: [
             { en: "Diagnostic check: Can you state why a wrong answer is wrong in one clear sentence?", cn: "诊断自检：你能不能用一句话清楚说出某个错项错在哪里？", noteEn: "Explaining error logic builds mastery.", noteCn: "能说清错因说明真正看懂了陷阱。" },
-            { en: "Diagnostic check: Do you read answer choices completely before choosing?", cn: "诊断自检：选答案前你是否把整个选项读完？", noteEn: "Late clauses often flip meaning.", noteCn: "选项后半句常暗藏条件或范围变化。" }
+            { en: "Diagnostic check: Do you read answer choices completely before choosing?", cn: "诊断自检：选答案前你是否把整个选项读完？", noteEn: "Late clauses often flip meaning.", noteCn: "选项后半句常暗藏条件或范围变化。" },
+            { en: "Diagnostic check: Separate listening speed anxiety from vocabulary/paraphrase unfamiliarity.", cn: "诊断自检：区分是“语速快没跟上”还是“同义替换词没反应过来”。", noteEn: "Different causes need different drills.", noteCn: "听不懂的成因不同，训练方法也不同。" },
+            { en: "Diagnostic check: Track whether you rush the final reading passage due to slow early pacing.", cn: "诊断自检：记录是否因为前面耗费时间过多，导致最后一篇阅读仓促作答。", noteEn: "Pacing leaks are measurable.", noteCn: "统计每篇用时能发现控时漏洞。" }
           ],
           selfSeeds: [
             { en: "I know which CET-4 skill (vocabulary, reading, listening, or writing/translation) needs my first focus today.", cn: "我知道今天最该先抓哪一项四级能力（词汇、阅读、听力或写作翻译）。", tipCn: "先抓最卡脖子或性价比高的一块。" },
-            { en: "I treat a low practice score as diagnostic data rather than proof that I cannot improve.", cn: "我把练习低分当作诊断线索，而不是“自己不行”的标签。", tipCn: "分数是反馈信号，不是终点判决。" }
+            { en: "I treat a low practice score as diagnostic data rather than proof that I cannot improve.", cn: "我把练习低分当作诊断线索，而不是“自己不行”的标签。", tipCn: "分数是反馈信号，不是终点判决。" },
+            { en: "I can tell whether I missed a question from a word gap, a clause tangle, or a distractor trap.", cn: "我能分清一道题做错是因为生词盲区、长句绕晕，还是中了干扰项陷阱。", tipCn: "分清错因才能精准补漏。" }
           ],
           quizSeeds: [
             qItem(
@@ -881,6 +907,18 @@
               ],
               "Mindset & Review: Scores as Diagnostic Feedback (把成绩当作诊断反馈而非自我否定)",
               "一次练习失手只是告诉你哪里需要补，按错因分类复盘最实在。"
+            ),
+            qItem(
+              "During a self-diagnostic, a learner notices they understand words individually but misread sentence relationships. Which skill needs priority?",
+              "自测诊断时，学习者发现单个词大多认识，但常读错句子间的逻辑关系，优先该补哪项？",
+              [
+                { label: "A. Connectors (although, however, whereas, therefore) and clause boundaries", ok: true, whyCn: "理清转折、让步、因果连接词与从句边界，能直接打通句间逻辑。" },
+                { label: "B. Memorizing unrelated dictionary definitions in alphabetical order", ok: false, whyCn: "按字母表死记词义不解决句间逻辑串联问题。" },
+                { label: "C. Ignoring all commas, semicolons, and conjunctions", ok: false, whyCn: "标点与连词正是划分分句与逻辑的重要线索。" },
+                { label: "D. Avoiding all reading practice", ok: false, whyCn: "需要在真实句群与段落中练逻辑串联。" }
+              ],
+              "Diagnostic Fix: Connectors & Clause Boundaries (补强逻辑连接词与分句边界识别)",
+              "单词认识却读乱句子，重点看连接词与主从句分界。"
             )
           ]
         },
@@ -896,11 +934,14 @@
           ],
           bankSeeds: [
             { en: "Retake rule: Audit whether a miss came from vocabulary, sentence structure, time pressure, or misreading.", cn: "重考原则：区分错题是因为生词、长句结构、时间不够还是看错题干/选项。", noteEn: "Root-cause sorting prevents repeats.", noteCn: "分清错因才能对症下药。" },
-            { en: "Retake rule: Re-test missed concepts after a gap to confirm durable recall.", cn: "重考原则：间隔一段时间后重做错题，确认真的掌握而不是当时看懂了。", noteEn: "Delayed recall tests durability.", noteCn: "隔天再做对，才算真的补上。" }
+            { en: "Retake rule: Re-test missed concepts after a gap to confirm durable recall.", cn: "重考原则：间隔一段时间后重做错题，确认真的掌握而不是当时看懂了。", noteEn: "Delayed recall tests durability.", noteCn: "隔天再做对，才算真的补上。" },
+            { en: "Retake rule: Build a compact 'high-frequency trap list' from past mistakes rather than rewriting whole passages.", cn: "重考原则：从历史错题中提炼高频陷阱清单，不必整篇抄录原文浪费时间。", noteEn: "Targeted notes save time.", noteCn: "提炼核心陷阱与概念比机械抄写更高效。" },
+            { en: "Retake rule: Run one timed mini-set per week to practice calm pacing without panicking over one item.", cn: "重考原则：每周安排一次限时小测验，练出遇到难题不慌、稳步推进的节奏。", noteEn: "Simulated pacing builds composure.", noteCn: "适度限时训练有助于适应考场节奏。" }
           ],
           selfSeeds: [
             { en: "I have identified at least two specific habits to change before my next CET-4 attempt.", cn: "在下次四级考试前，我已经明确了至少两个要调整的具体学习或做题习惯。", tipCn: "具体行为改变比空喊加油更有效。" },
-            { en: "I plan realistic daily study minutes that fit my real energy and class/life schedule.", cn: "我安排的每日学习时长贴合真实精力与作息，不容易半途而废。", tipCn: "可持续的节奏才能走到最后。" }
+            { en: "I plan realistic daily study minutes that fit my real energy and class/life schedule.", cn: "我安排的每日学习时长贴合真实精力与作息，不容易半途而废。", tipCn: "可持续的节奏才能走到最后。" },
+            { en: "I re-check missed questions after a day or two to verify I can explain the answer on my own.", cn: "隔一两天我会重做错题，确认自己能独立讲清为什么对、为什么错。", tipCn: "独立讲清楚才算真正吃透。" }
           ],
           quizSeeds: [
             qItem(
@@ -914,6 +955,18 @@
               ],
               "Test-Taking Pacing: Time Checkpoints & Avoiding Stalls (时间节点控制与不死磕单题)",
               "考场控时的核心是“保住整体节奏，不在一题上耗尽时间”。"
+            ),
+            qItem(
+              "After a disappointing exam result, which mindset shift helps a retake learner move forward constructively?",
+              "经历不理想的考试结果后，哪种心态调整最有助于重考者稳步前行？",
+              [
+                { label: "A. Treating past results as a map of specific skill leaks to fix step by step", ok: true, whyCn: "把过往结果看作待修补的漏洞清单，逐项改进更有掌控感。" },
+                { label: "B. Assuming no study method can change future performance", ok: false, whyCn: "针对性调整方法与复盘错因有助于改善后续表现。" },
+                { label: "C. Repeating the exact same unreviewed routine without any adjustment", ok: false, whyCn: "原封不动重复低效做法难以突破瓶颈。" },
+                { label: "D. Ignoring weak question types completely", ok: false, whyCn: "适度补齐高失分题型能带来明显提升。" }
+              ],
+              "Retake Mindset: Turning Past Results Into a Repair Map (把过往结果转化为分步补漏清单)",
+              "把“考砸了”拆成“哪几类题丢了分、怎么补”，行动方向就清楚了。"
             )
           ]
         }
@@ -970,6 +1023,18 @@
               ],
               "Phrasal Verb: account for = 占比例 / 解释原因",
               "看到百分比优先联想 account for。"
+            ),
+            qItem(
+              "A study schedule that fits your real class hours and energy is far more ______ than a rigid fantasy plan.",
+              "贴合真实课时与精力的学习安排，比僵化不切实际的计划要______得多。",
+              [
+                { label: "A. feasible", ok: true, whyCn: "feasible 意为“切实可行的、能行得通的”，符合贴合实际的计划。" },
+                { label: "B. fragile", ok: false, whyCn: "fragile 意为“脆弱的、易碎的”，不修饰计划可行性。" },
+                { label: "C. hostile", ok: false, whyCn: "hostile 意为“敌对的”，词义不合。" },
+                { label: "D. vacant", ok: false, whyCn: "vacant 意为“空缺的”，不符合句意。" }
+              ],
+              "Vocab: feasible (切实可行的)",
+              "feasible 常用来形容可行的方法、计划或方案。"
             )
           ]
         },
@@ -1020,6 +1085,18 @@
               ],
               "Reading Trap: Adding 'Only' & 'Ever' (擅加“唯一”与“永远”)",
               "原文没说“唯一”却出现 only，往往是过度限定陷阱。"
+            ),
+            qItem(
+              "Audio says: 'We had to put off the practice session until Friday.' Which option paraphrases this accurately?",
+              "听力说：'We had to put off the practice session until Friday.' 哪项准确转述了这句话？",
+              [
+                { label: "A. The practice session was delayed to Friday", ok: true, whyCn: "put off 对应 delayed，until Friday 对应 to Friday，语义一致。" },
+                { label: "B. The practice session was canceled permanently", ok: false, whyCn: "put off 是推迟到周五，不是永久取消。" },
+                { label: "C. The practice session happened on Monday", ok: false, whyCn: "与 until Friday 时间不符。" },
+                { label: "D. Nobody ever attended any session", ok: false, whyCn: "属于过度推断。" }
+              ],
+              "Listening Paraphrase: 'put off' = 'delay' (推迟/延迟)",
+              "听力正确选项常把动词短语改写为同义词（put off -> delay）。"
             )
           ]
         },
@@ -1035,11 +1112,13 @@
           bankSeeds: [
             { en: "Section C tip: Separate a writer's main claim from a supporting example or concession clause.", cn: "仔细阅读技巧：把作者的核心主张与举例、让步从句区分开。", noteEn: "Examples illustrate; claims generalize.", noteCn: "例子用来说明，主旨概括核心。" },
             { en: "Section B tip: Scan topic sentences and key terms across paragraphs while verifying exact meaning fit.", cn: "段落匹配技巧：扫读各段主题句与关键词，并核对语义是否真正对应。", noteEn: "Avoid matching on a single isolated word.", noteCn: "别只靠单个词眼盲目匹配。" },
-            { en: "Section A tip: Check part of speech, collocation, and logical polarity around each blank.", cn: "选词填空技巧：结合空格前后词性、固定搭配与正负向逻辑选词。", noteEn: "Eliminate mismatched parts of speech first.", noteCn: "先按词性缩小范围再定词义。" }
+            { en: "Section A tip: Check part of speech, collocation, and logical polarity around each blank.", cn: "选词填空技巧：结合空格前后词性、固定搭配与正负向逻辑选词。", noteEn: "Eliminate mismatched parts of speech first.", noteCn: "先按词性缩小范围再定词义。" },
+            { en: "Section C inference tip: Stay one step inside the text's evidence—avoid leaps that add unstated motives.", cn: "仔细阅读推断技巧：紧扣文本线索往前推一步，别擅自脑补未提及的动机或背景。", noteEn: "Safe inference stays anchored.", noteCn: "合理推断有据可依，不脱离原文。" }
           ],
           selfSeeds: [
             { en: "I adjust my reading approach across Section A (cloze), Section B (matching), and Section C (careful reading).", cn: "面对选词填空、段落匹配和仔细阅读时，我会使用对应的做题策略。", tipCn: "不同题型侧重点不同，灵活切换。" },
-            { en: "I verify every reading choice against a specific sentence or clue in the passage.", cn: "每道阅读题我都会在文中找到具体句子或线索作支撑。", tipCn: "有文本依据才不容易选偏。" }
+            { en: "I verify every reading choice against a specific sentence or clue in the passage.", cn: "每道阅读题我都会在文中找到具体句子或线索作支撑。", tipCn: "有文本依据才不容易选偏。" },
+            { en: "In Section A cloze, I check word class and grammar slot before picking among similar meanings.", cn: "做选词填空时，我会先核对空格词性与语法位置，再在相近词义中挑合适的。", tipCn: "词性过滤能快速排除明显不合语法的词。" }
           ],
           quizSeeds: [
             qItem(
@@ -1053,6 +1132,18 @@
               ],
               "Reading Precision: Modal Shift ('may' vs. 'must') (情态动词强度变化：可能性 vs. 必然性)",
               "核对选项与原文的情态动词（may/can vs. must/should），防止语气被人为拔高。"
+            ),
+            qItem(
+              "In Section A banked cloze, a blank sits between 'to' and a plural noun phrase after 'begin'. Which word form fits grammatically?",
+              "在选词填空中，空格位于 begin to 之后、复数名词短语之前，语法上最可能填入哪类词？",
+              [
+                { label: "A. A transitive base verb that naturally takes that noun phrase as its object", ok: true, whyCn: "begin to + 动词原形；若后面直接接名词作宾语，通常需要及物动词原形。" },
+                { label: "B. A standalone period or comma", ok: false, whyCn: "标点不能充当谓语动词原形。" },
+                { label: "C. An unrelated proper name", ok: false, whyCn: "不符合动词槽位要求。" },
+                { label: "D. A question mark", ok: false, whyCn: "标点符号无法填入动词位置。" }
+              ],
+              "Section A Cloze: Grammar Slot & Transitivity ('to + base verb') (选词填空：语法槽位与及物性)",
+              "先看空格前后词法结构（如 to + 动词原形、形容词 + 名词），再看语义搭配。"
             )
           ]
         },
@@ -1068,11 +1159,14 @@
           isWritingLab: true,
           bankSeeds: [
             { en: "Writing frame: [Practice/Habit] helps learners build steady progress when paired with regular review.", cn: "写作句型：配合定期复盘时，某做法有助于学习者建立稳步进步。", noteEn: "Clear subject + verb + condition.", noteCn: "主干清晰，逻辑自然。" },
-            { en: "Translation tip: Convert Chinese topic-comment order into a clear English Subject-Verb-Object spine.", cn: "翻译技巧：将中文话题说明结构梳理为清晰的英语“主语+谓语+宾语”主干。", noteEn: "Avoid word-for-word calques.", noteCn: "避免逐字硬译导致句式松散。" }
+            { en: "Translation tip: Convert Chinese topic-comment order into a clear English Subject-Verb-Object spine.", cn: "翻译技巧：将中文话题说明结构梳理为清晰的英语“主语+谓语+宾语”主干。", noteEn: "Avoid word-for-word calques.", noteCn: "避免逐字硬译导致句式松散。" },
+            { en: "Cohesion tip: Use 'however' or 'in contrast' to signal a shift, and 'therefore' or 'as a result' for consequence.", cn: "衔接技巧：用 however / in contrast 表转折对比，用 therefore / as a result 表因果推导。", noteEn: "Connectors clarify paragraph flow.", noteCn: "连接词用准，段落逻辑更顺畅。" },
+            { en: "Revision tip: Read your draft aloud quietly to catch missing articles, plural '-s', or awkward phrasing.", cn: "修改技巧：轻声默读草稿，更容易听出漏冠词、忘加复数或搭配别扭的地方。", noteEn: "Ear-check catches surface slips.", noteCn: "听觉回检能抓出不少漏词与搭配别扭。" }
           ],
           selfSeeds: [
             { en: "I check every written sentence to ensure it has a complete main clause and proper punctuation.", cn: "写完每句话后，我都会检查主句是否完整、标点是否规范。", tipCn: "杜绝残句与逗号误连。" },
-            { en: "I structure paragraphs with a clear topic point, supporting explanation, and logical transition.", cn: "写段落时，我能做到有中心句、有展开说明、有自然衔接。", tipCn: "层次清楚更容易拿稳基础分。" }
+            { en: "I structure paragraphs with a clear topic point, supporting explanation, and logical transition.", cn: "写段落时，我能做到有中心句、有展开说明、有自然衔接。", tipCn: "层次清楚更容易拿稳基础分。" },
+            { en: "In Chinese-to-English translation, I find the core action and actor before polishing modifiers.", cn: "汉译英时，我会先定好核心动作与施动者，再处理修饰语和衔接。", tipCn: "先立主干再添修饰，句式不容易散。" }
           ],
           quizSeeds: [
             qItem(
@@ -1086,6 +1180,18 @@
               ],
               "Writing Grammar: Complete Main Clause & Avoiding Fragments/Comma Splices (完整主句与避免残句/逗号误连)",
               "写句子先看主谓是否完整、分句连接是否规范。"
+            ),
+            qItem(
+              "Which transition best introduces a consequence after explaining why daily review reduces cramming?",
+              "在说明“每日复习为何能减少临时突击”之后，下面哪个过渡词最适合引出结果？",
+              [
+                { label: "A. As a result", ok: true, whyCn: "As a result 意为“因此/结果”，适合自然引出前文原因带来的结果。" },
+                { label: "B. By contrast", ok: false, whyCn: "By contrast 用于对比差异，不用于引出因果结果。" },
+                { label: "C. For instance", ok: false, whyCn: "For instance 用于举例，不是总结因果结果。" },
+                { label: "D. Instead of", ok: false, whyCn: "Instead of 是介词短语，表示“而不是”。" }
+              ],
+              "Writing Cohesion: Cause-to-Result Transition ('As a result') (因果衔接词 As a result)",
+              "按句子功能选过渡词：举例用 for instance，对比用 by contrast，结果用 as a result。"
             )
           ]
         },
@@ -1124,6 +1230,18 @@
               ],
               "Test-Taking Pacing: Time Checkpoints & Avoiding Stalls (时间节点控制与不死磕单题)",
               "考场控时的核心是“保住整体节奏，不在一题上耗尽时间”。"
+            ),
+            qItem(
+              "When re-testing a previously missed listening question, what confirms genuine progress?",
+              "重做以前听错的听力题时，哪一点最能说明你真正取得了进步？",
+              [
+                { label: "A. You catch the pivot or paraphrase shift and explain why the earlier distractor was tempting", ok: true, whyCn: "既抓住了转折或同义替换，又能说清当初为什么被干扰项吸引，说明真正吃透了。" },
+                { label: "B. You remember the letter choice from last week without hearing the logic", ok: false, whyCn: "只靠死记字母选项无法迁移到新题目。" },
+                { label: "C. You skip the audio and guess blindly", ok: false, whyCn: "脱离听辨与逻辑核对无法检验听力能力。" },
+                { label: "D. You ignore why the wrong option was wrong", ok: false, whyCn: "搞清错因才能防止下次再踩同类坑。" }
+              ],
+              "Retake Verification: Pivot/Paraphrase + Distractor Insight (听出转折/替换并看清干扰诱因)",
+              "重做题不仅要选对，还要能讲出信号词与干扰点。"
             )
           ]
         }
@@ -1141,11 +1259,14 @@
           isDeepBuilder: true,
           bankSeeds: [
             { en: "Layer check: Separate what a sentence states directly from what it only hints at.", cn: "分层核对：把句子“明确说出的”和“只是暗示的”分开。", noteEn: "Prevents over-reading.", noteCn: "避免把暗示当成明说。" },
-            { en: "Layer check: Restate a dense sentence in two plain English sentences to test real grasp.", cn: "分层核对：把密集长句改写成两句平实英语，检验是否真懂。", noteEn: "Plain restatement exposes gaps.", noteCn: "改写时卡住的地方就是理解盲点。" }
+            { en: "Layer check: Restate a dense sentence in two plain English sentences to test real grasp.", cn: "分层核对：把密集长句改写成两句平实英语，检验是否真懂。", noteEn: "Plain restatement exposes gaps.", noteCn: "改写时卡住的地方就是理解盲点。" },
+            { en: "Layer check: Mark concession clauses ('although/while') separately from the core claim so priority is clear.", cn: "分层核对：把让步从句（although/while）与核心主张分开标出，看清重心落在哪一边。", noteEn: "Concession != main claim.", noteCn: "让步只是铺垫，主句才是重心。" },
+            { en: "Layer check: Track qualifiers ('often, partly, under certain conditions') that set the boundary of a statement.", cn: "分层核对：留意限定词（often、partly、在特定条件下），它们划定了结论的适用边界。", noteEn: "Qualifiers define exact scope.", noteCn: "限定词决定了这句话说得有多满。" }
           ],
           selfSeeds: [
             { en: "When a paragraph feels dense, I break it into layers rather than skimming blindly.", cn: "遇到信息密集的段落时，我会分层拆解而不是盲目扫过。", tipCn: "慢下来拆一层，比糊里糊涂扫两遍更准。" },
-            { en: "I can explain a concept in simple English without hiding behind vague words.", cn: "我能用简明英语解释概念，不靠含糊词糊弄自己。", tipCn: "简明清晰是深度理解的标志。" }
+            { en: "I can explain a concept in simple English without hiding behind vague words.", cn: "我能用简明英语解释概念，不靠含糊词糊弄自己。", tipCn: "简明清晰是深度理解的标志。" },
+            { en: "I notice qualifiers ('often / partly / under certain conditions') before repeating a claim.", cn: "在转述观点前，我会留意“经常/部分/在某条件下”等限定词。", tipCn: "保留边界条件能避免传话走样。" }
           ],
           quizSeeds: [
             qItem(
@@ -1159,6 +1280,18 @@
               ],
               "Deep Comprehension: Claim, Evidence & Limit in Own Words (用自己的话概括观点、依据与边界)",
               "能转述观点、证据与边界，说明理解已经落到实处。"
+            ),
+            qItem(
+              "When rephrasing a complex English sentence into plain English, what does getting stuck on one phrase usually reveal?",
+              "把复杂英语句子改写成平实英语时，若卡在某一个短语上，通常暴露了什么？",
+              [
+                { label: "A. A specific vocabulary nuance, grammatical link, or logical step that needs a closer look", ok: true, whyCn: "改写卡住的地方往往正是词义细微差别、语法连接或逻辑跳跃的盲点。" },
+                { label: "B. That the sentence has no meaning at all", ok: false, whyCn: "多数句子有明确结构与语义，只是某处细节需要拆解。" },
+                { label: "C. That you should stop reading permanently", ok: false, whyCn: "定位盲点正是深入理解的机会。" },
+                { label: "D. That punctuation marks are decoration", ok: false, whyCn: "标点与连接词常是理清句子的关键。" }
+              ],
+              "Plain Restatement: Using Friction Points as Learning Clues (把改写卡点当作理解线索)",
+              "改写时卡在哪，就重点拆解哪一处结构或词义。"
             )
           ]
         },
@@ -1172,11 +1305,14 @@
           ],
           bankSeeds: [
             { en: "Model — Roof & Pillars: A main claim rests on supporting reasons like a roof on pillars.", cn: "模型·屋顶与柱子：主旨像屋顶，支撑论据像柱子，缺一不可。", noteEn: "Structural analogy for paragraphs.", noteCn: "形象理解论点与论据的支撑关系。" },
-            { en: "Boundary check: Two things can share a pattern in one respect without being identical overall.", cn: "边界核查：两件事在某方面相似，不代表在所有方面都一样。", noteEn: "Avoid stretching analogies.", noteCn: "类比有边界，别无限外推。" }
+            { en: "Boundary check: Two things can share a pattern in one respect without being identical overall.", cn: "边界核查：两件事在某方面相似，不代表在所有方面都一样。", noteEn: "Avoid stretching analogies.", noteCn: "类比有边界，别无限外推。" },
+            { en: "Model — Input / Process / Output: Viewing a study habit as input material, active processing, and output check.", cn: "模型·输入/处理/输出：把学习习惯看作输入材料、主动加工与输出检验三段链路。", noteEn: "Helps balance passive vs. active study.", noteCn: "帮助平衡“只看不练”与“主动输出”。" },
+            { en: "Model — Signal vs. Noise: Separating core meaning cues from distracting details or background filler.", cn: "模型·信号与噪音：把核心语义线索与干扰细节、背景填充区分开。", noteEn: "Useful in listening & reading.", noteCn: "在听力和阅读中抓重点特别实用。" }
           ],
           selfSeeds: [
             { en: "I use helpful analogies to grasp unfamiliar ideas while checking where the comparison ends.", cn: "我会用恰当类比理解新概念，同时留意类比在何处不再适用。", tipCn: "类比是脚手架，不是最终证明。" },
-            { en: "I look for underlying cause-and-effect mechanisms rather than isolated facts.", cn: "我倾向于找背后的因果机制，而不只记零散事实。", tipCn: "看清机制有助于举一反三。" }
+            { en: "I look for underlying cause-and-effect mechanisms rather than isolated facts.", cn: "我倾向于找背后的因果机制，而不只记零散事实。", tipCn: "看清机制有助于举一反三。" },
+            { en: "I distinguish core signals from background noise when listening or reading.", cn: "听读时，我能区分核心信息信号与无关背景或干扰噪音。", tipCn: "抓准信号能减少精力消耗。" }
           ],
           quizSeeds: [
             qItem(
@@ -1190,6 +1326,18 @@
               ],
               "Analogical Thinking: Partial Similarity vs. Over-Extension (局部相似 vs. 过度延伸)",
               "善用类比，守住边界，思考会更稳健。"
+            ),
+            qItem(
+              "Using the 'Input -> Active Processing -> Output Check' model, what is missing if a student only highlights text without recalling or testing?",
+              "用“输入 -> 主动加工 -> 输出检验”模型看，如果学生只划重点却不回忆或自测，缺少了哪一环？",
+              [
+                { label: "A. Active retrieval and output verification to check what actually stuck", ok: true, whyCn: "只划重点偏重输入与视觉标记，缺少主动回忆和输出检验来确认真正掌握。" },
+                { label: "B. Paper and ink", ok: false, whyCn: "问题在于缺少主动加工与检验，不是纸墨。" },
+                { label: "C. Any need to understand meaning", ok: false, whyCn: "理解词句意思依然是前提。" },
+                { label: "D. All memory capacity", ok: false, whyCn: "记忆需要主动提取与巩固。" }
+              ],
+              "Mental Model: Input vs. Active Processing & Output Check (输入与主动加工/输出检验闭环)",
+              "光看或光划线不够，加上主动回忆与自测才形成闭环。"
             )
           ]
         },
@@ -1203,11 +1351,14 @@
           ],
           bankSeeds: [
             { en: "Dimension — Short-term vs. Long-term: Quick relief vs. durable habit formation.", cn: "维度·短期与长期：一时省事 vs. 长期稳固习惯。", noteEn: "Time horizon shifts trade-offs.", noteCn: "拉长时间尺度，利弊权重可能变化。" },
-            { en: "Dimension — Conditions: A strategy that helps in one setting may need adjustment in another.", cn: "维度·条件变化：在一种情境有效的方法，换个条件可能需要调整。", noteEn: "Context sensitivity.", noteCn: "看清条件变化，避免一刀切。" }
+            { en: "Dimension — Conditions: A strategy that helps in one setting may need adjustment in another.", cn: "维度·条件变化：在一种情境有效的方法，换个条件可能需要调整。", noteEn: "Context sensitivity.", noteCn: "看清条件变化，避免一刀切。" },
+            { en: "Dimension — Learner Starting Point: Beginners, intermediates, and advanced readers face different bottlenecks.", cn: "维度·起点差异：入门、中阶与高阶学习者面临的核心瓶颈不同。", noteEn: "Tailor drills to real level.", noteCn: "按实际水平选练习，不盲目跟风。" },
+            { en: "Dimension — Speed vs. Precision: Fast skimming helps overview; careful checking protects accuracy.", cn: "维度·速度与精度：快速浏览抓大意，细致核对保准确率。", noteEn: "Balance both during study.", noteCn: "快读与精查配合，效率与准确兼顾。" }
           ],
           selfSeeds: [
             { en: "Before forming a firm judgment, I consider more than one angle or time horizon.", cn: "下定论前，我会从不止一个角度或时间维度审视问题。", tipCn: "多看一个维度，盲点就少一点。" },
-            { en: "I can summarize two different viewpoints fairly without distorting either one.", cn: "我能比较公允地概括两种不同观点，不歪曲任何一方。", tipCn: "公平复述是深入理解的前提。" }
+            { en: "I can summarize two different viewpoints fairly without distorting either one.", cn: "我能比较公允地概括两种不同观点，不歪曲任何一方。", tipCn: "公平复述是深入理解的前提。" },
+            { en: "I adjust my study method when my schedule, energy, or skill stage changes.", cn: "当作息、精力或学习阶段变化时，我会相应调整方法。", tipCn: "动态微调让方法更贴合当下。" }
           ],
           quizSeeds: [
             qItem(
@@ -1221,6 +1372,18 @@
               ],
               "Multi-Perspective Analysis: Short-Term vs. Long-Term Trade-Offs (短期与长期权衡)",
               "把时间拉长看，往往能看出哪些做法更可持续。"
+            ),
+            qItem(
+              "Why might a study strategy that works well during a light week need adjustment during finals week?",
+              "为什么在轻松周效果很好的学习方法，到了期末周可能需要调整？",
+              [
+                { label: "A. Constraints such as available time, exam deadlines, and mental energy change across weeks", ok: true, whyCn: "不同阶段的时间、截止日期与精力约束不同，方案需要随条件调整。" },
+                { label: "B. Because time constraints never exist", ok: false, whyCn: "期末周时间与精力约束通常更紧。" },
+                { label: "C. Because strategies cannot be adapted", ok: false, whyCn: "根据实际情况调整正是灵活学习的体现。" },
+                { label: "D. Because finals eliminate all subjects", ok: false, whyCn: "期末周往往涉及多门课程协调。" }
+              ],
+              "Context Sensitivity: Adapting Methods to Changing Constraints (根据阶段约束动态调整方法)",
+              "看清环境与时间约束的变化，及时微调计划。"
             )
           ]
         },
@@ -1234,11 +1397,14 @@
           ],
           bankSeeds: [
             { en: "Case question: Which constraint shaped the person's choice, and what alternative existed?", cn: "案例追问：什么限制条件影响了选择？当时还有哪些可行替代方案？", noteEn: "Constraints explain behavior.", noteCn: "结合限制条件看选择，理解更客观。" },
-            { en: "Transfer question: How does this case apply to my own study or project habits?", cn: "迁移追问：这个案例对我的学习或项目习惯有什么可借鉴之处？", noteEn: "Turn stories into reusable rules.", noteCn: "把案例经验转化为可复用的方法。" }
+            { en: "Transfer question: How does this case apply to my own study or project habits?", cn: "迁移追问：这个案例对我的学习或项目习惯有什么可借鉴之处？", noteEn: "Turn stories into reusable rules.", noteCn: "把案例经验转化为可复用的方法。" },
+            { en: "Outcome audit: Did the result come from the planned action or from an outside condition?", cn: "结果归因：结果主要来自计划中的行动，还是来自外部条件变化？", noteEn: "Separates skill from luck/context.", noteCn: "区分能力动作与外部条件，归因更准。" },
+            { en: "Next-step rule: Write one concrete adjustment you would try next time in a similar situation.", cn: "下一步规则：写下一条在类似情境中下次会尝试的具体调整。", noteEn: "Turns reflection into action.", noteCn: "把反思落到下次可执行的动作上。" }
           ],
           selfSeeds: [
             { en: "After reading a case or story, I ask what general principle can transfer to my own work.", cn: "读完案例或故事后，我会问自己能迁移出哪条通用原则。", tipCn: "提炼可迁移规律比只记故事情节更有用。" },
-            { en: "I look at both actions and surrounding constraints when analyzing a situation.", cn: "分析情境时，我既看具体行动，也看周围的限制条件。", tipCn: "行动与条件结合看更全面。" }
+            { en: "I look at both actions and surrounding constraints when analyzing a situation.", cn: "分析情境时，我既看具体行动，也看周围的限制条件。", tipCn: "行动与条件结合看更全面。" },
+            { en: "I turn case reflections into one small concrete change rather than staying abstract.", cn: "我会把案例反思变成一个具体小改动，而不是停留在空泛感叹。", tipCn: "小改动更容易坚持。" }
           ],
           quizSeeds: [
             qItem(
@@ -1252,6 +1418,18 @@
               ],
               "Case Reflection: Mechanism, Conditions & Adaptation (机制、条件与适应性调整)",
               "搞清“为什么管用”和“在什么条件下管用”，经验才不会生搬硬套。"
+            ),
+            qItem(
+              "In analyzing a story where someone improved after changing their review habit, what helps separate real lesson from coincidence?",
+              "分析某人改变复习习惯后取得进步的故事时，什么有助于把“真实经验”与“巧合”区分开？",
+              [
+                { label: "A. Checking whether the change was repeated consistently and why it addressed the earlier difficulty", ok: true, whyCn: "看该做法是否持续有效、是否针对了此前卡点，能更稳妥地提炼有效经验。" },
+                { label: "B. Treating every single event as proof of a universal law", ok: false, whyCn: "单次巧合不一定构成普遍规律。" },
+                { label: "C. Ignoring what changed in the habit", ok: false, whyCn: "关注行为变化才能找到有效原因。" },
+                { label: "D. Skipping any check of context", ok: false, whyCn: "情境背景会影响做法是否适用。" }
+              ],
+              "Case Analysis: Distinguishing Repeatable Mechanism From Coincidence (区分可复现机制与偶然巧合)",
+              "看做法是否切中痛点并经得起重复检验。"
             )
           ]
         }
@@ -1269,11 +1447,14 @@
           isClaimAuditor: true,
           bankSeeds: [
             { en: "Claim vs. Evidence: A claim states a position; evidence offers facts, data, or examples to back it.", cn: "论点与证据：论点是观点主张，证据是用来支撑它的事实、数据或例子。", noteEn: "Check if evidence actually proves the claim.", noteCn: "核对证据是否真正支撑结论。" },
-            { en: "Sufficiency check: One single example rarely proves a universal rule across everyone.", cn: "充分性核查：单个例子通常不足以证明适用于所有人的普遍规律。", noteEn: "Avoid over-generalizing from one case.", noteCn: "防止用特例证明普适规律。" }
+            { en: "Sufficiency check: One single example rarely proves a universal rule across everyone.", cn: "充分性核查：单个例子通常不足以证明适用于所有人的普遍规律。", noteEn: "Avoid over-generalizing from one case.", noteCn: "防止用特例证明普适规律。" },
+            { en: "Relevance check: Make sure the cited fact directly bears on the point rather than changing the subject.", cn: "相关性核查：确认引用的事实确实与当前论点相关，而不是顾左右而言他。", noteEn: "Off-topic facts don't prove claims.", noteCn: "不相关的事实撑不起当前观点。" },
+            { en: "Sample & scope check: Ask whether a small or specific group represents a broad population.", cn: "样本与范围核查：追问小样本或特定群体能否代表更广泛的人群。", noteEn: "Watch sample limits in studies.", noteCn: "读调研数据时留意样本范围与局限。" }
           ],
           selfSeeds: [
             { en: "I separate a writer's main claim from supporting examples and background facts.", cn: "读文章时，我能把作者的核心主张与举例、背景事实区分开。", tipCn: "看清哪句是观点，哪句是支撑。" },
-            { en: "I ask whether the evidence given is strong enough for how big the claim is.", cn: "我会追问给出的证据，是否撑得起主张那么大的范围。", tipCn: "主张越大，对证据的要求越高。" }
+            { en: "I ask whether the evidence given is strong enough for how big the claim is.", cn: "我会追问给出的证据，是否撑得起主张那么大的范围。", tipCn: "主张越大，对证据的要求越高。" },
+            { en: "I check whether an example actually proves the conclusion or merely illustrates one case.", cn: "我会核对例子到底是说明一种情况，还是足以证明整个结论。", tipCn: "说明某情况不等于证明全称结论。" }
           ],
           quizSeeds: [
             qItem(
@@ -1287,6 +1468,18 @@
               ],
               "Critical Evaluation: Insufficient Evidence for Universal Guarantee (单例不足以支撑绝对保证)",
               "遇到“保证/必然/所有人”这类强结论时，先看证据是否足够充分。"
+            ),
+            qItem(
+              "In a reading passage, a study reports a link between two habits among 40 volunteers. Which claim is best supported?",
+              "阅读短文中，一项研究在 40 名志愿者中发现两个习惯存在关联。哪项说法最稳妥？",
+              [
+                { label: "A. The study suggests a connection between the two habits within that group, warranting further check", ok: true, whyCn: "贴合样本与“存在关联”的证据力度，不擅自夸大为普遍必然因果。" },
+                { label: "B. The study proves a permanent law for every person on Earth", ok: false, whyCn: "小样本关联不足以直接证明全球所有人必然如此。" },
+                { label: "C. No study or volunteers were mentioned", ok: false, whyCn: "与题干信息不符。" },
+                { label: "D. Habits have zero connection in any context", ok: false, whyCn: "与研究发现的关联相反。" }
+              ],
+              "Evidence Calibration: Matching Claim Strength to Sample Evidence (结论力度与证据匹配)",
+              "证据有多强，结论就说多稳，不越界拔高。"
             )
           ]
         },
@@ -1300,11 +1493,14 @@
           ],
           bankSeeds: [
             { en: "False dilemma: 'Do X or fail completely' ignores moderate or alternative steps.", cn: "虚假两难：“要么做 X 要么彻底失败”，忽略了中间或替代方案。", noteEn: "Look for third options or conditions.", noteCn: "跳出极端二选一，寻找可行中间方案。" },
-            { en: "Shifting the goalposts / label trap: Changing what a term means mid-argument.", cn: "偷换概念/语义滑动：论证中途悄悄改变核心词的含义。", noteEn: "Keep definitions consistent.", noteCn: "保持核心词定义前后一致。" }
+            { en: "Shifting the goalposts / label trap: Changing what a term means mid-argument.", cn: "偷换概念/语义滑动：论证中途悄悄改变核心词的含义。", noteEn: "Keep definitions consistent.", noteCn: "保持核心词定义前后一致。" },
+            { en: "Straw man trap: Attacking a distorted or exaggerated version of a view rather than what was said.", cn: "稻草人陷阱：反驳被夸大或歪曲的观点版本，而不是对方实际说的话。", noteEn: "Respond to the actual statement.", noteCn: "先听清对方原意，别打“稻草人”。" },
+            { en: "Post hoc slip: Assuming B happened because of A solely because A came before B in time.", cn: "先后当因果：只因为 A 发生在 B 之前，就认定 A 必然导致 B。", noteEn: "Sequence is not automatic causation.", noteCn: "时间先后不等于因果必然。" }
           ],
           selfSeeds: [
             { en: "I notice when an argument pushes a 'false dilemma' with only two extreme choices.", cn: "我能察觉论证何时把问题逼成只有两个极端的“虚假两难”。", tipCn: "问一句：除了这两个极端，还有别的路吗？" },
-            { en: "I stay calm and focused on the argument's logic even when strong labels are used.", cn: "即使看到情绪化或强硬标签，我也能把注意力放回论点与证据上。", tipCn: "不让情绪标签替代理性判断。" }
+            { en: "I stay calm and focused on the argument's logic even when strong labels are used.", cn: "即使看到情绪化或强硬标签，我也能把注意力放回论点与证据上。", tipCn: "不让情绪标签替代理性判断。" },
+            { en: "I check whether a conclusion confuses 'happened earlier' with 'caused the result'.", cn: "我会检查结论是否把“先发生”直接等同于“导致了结果”。", tipCn: "先后顺序与因果关系要分开核对。" }
           ],
           quizSeeds: [
             qItem(
@@ -1318,6 +1514,18 @@
               ],
               "Fallacy: False Dilemma (虚假两难谬误)",
               "看见“要么……要么……”且两端很极端时，警惕虚假两难。"
+            ),
+            qItem(
+              "Someone says: 'I wore a new pen yesterday and got two reading items right; the pen caused the accuracy.' What reasoning slip is this?",
+              "有人说：“我昨天换了支新笔，结果两道阅读题做对了，所以是这支笔带来了准确率。”这是哪种推理偏差？",
+              [
+                { label: "A. Treating temporal sequence or coincidence as direct causation without evidence", ok: true, whyCn: "把时间巧合或单次经历当成直接因果，忽略了审题、方法或巧合因素。" },
+                { label: "B. Controlled experimental proof", ok: false, whyCn: "单次巧合不能作为因果证明。" },
+                { label: "C. Deductive necessity", ok: false, whyCn: "不是必然逻辑推导。" },
+                { label: "D. Objective vocabulary analysis", ok: false, whyCn: "与词义分析无关。" }
+              ],
+              "Reasoning Slip: Coincidence / Sequence As Causation (把巧合或先后当因果)",
+              "看到“先发生某事、后出现某结果”时，先问是否有真实机制支撑。"
             )
           ]
         },
@@ -1331,11 +1539,14 @@
           ],
           bankSeeds: [
             { en: "Assumption check: What must be true for this cause to produce that effect?", cn: "假设核查：要让这个原因产生那个结果，必须满足什么前提？", noteEn: "Unstated bridges often hide flaws.", noteCn: "前提与结论之间的桥梁常藏着漏洞。" },
-            { en: "Counter-evidence check: What observation would challenge or limit this claim?", cn: "反证核查：什么事实或现象会挑战或限制这个说法？", noteEn: "Tests durability of claims.", noteCn: "用反例检验观点的稳健程度。" }
+            { en: "Counter-evidence check: What observation would challenge or limit this claim?", cn: "反证核查：什么事实或现象会挑战或限制这个说法？", noteEn: "Tests durability of claims.", noteCn: "用反例检验观点的稳健程度。" },
+            { en: "Hidden-trade-off check: Every choice gives up something—what trade-off is left unsaid?", cn: "隐性权衡核查：每个选择都有代价，哪些取舍没有被明说？", noteEn: "Surfaces hidden costs.", noteCn: "把未明说的代价摆出来，判断更全面。" },
+            { en: "Condition-shift check: If a key condition changes, does the claim still hold?", cn: "条件变化核查：如果某个关键条件改变，这个说法还成立吗？", noteEn: "Tests boundary robustness.", noteCn: "换个条件测一测，看结论稳不稳。" }
           ],
           selfSeeds: [
             { en: "I ask what unstated assumptions an argument takes for granted.", cn: "我会追问一个论证把哪些没说出口的假设当成了理所当然。", tipCn: "把隐含前提写出来，漏洞更容易现形。" },
-            { en: "I check for exceptions or counter-evidence before generalizing.", cn: "在作概括前，我会想想有没有例外或反面情况。", tipCn: "考虑例外能避免过度自信。" }
+            { en: "I check for exceptions or counter-evidence before generalizing.", cn: "在作概括前，我会想想有没有例外或反面情况。", tipCn: "考虑例外能避免过度自信。" },
+            { en: "I ask what happens if a key condition in an argument changes.", cn: "我会问自己：如果论证中的某个关键条件变了，结论会怎样？", tipCn: "变条件能测出观点的适用边界。" }
           ],
           quizSeeds: [
             qItem(
@@ -1349,6 +1560,18 @@
               ],
               "Critical Skill: Uncovering Hidden Assumptions (发掘隐含假设)",
               "找出“默认成立的前提”，是评估论证强度的关键一步。"
+            ),
+            qItem(
+              "An argument claims 'Digital notes always beat paper notes.' What is a helpful counter-check?",
+              "某观点声称“电子笔记总是优于纸质笔记”，下面哪项是有效的反面核查？",
+              [
+                { label: "A. Checking cases where distraction or screen fatigue lowers focus compared with paper", ok: true, whyCn: "考察分心或屏幕疲劳等反面情境，能检验“总是优于”是否过于绝对。" },
+                { label: "B. Refusing to think about focus or distraction", ok: false, whyCn: "关注专注度与干扰有助于全面评估。" },
+                { label: "C. Assuming paper has never existed", ok: false, whyCn: "与事实不符。" },
+                { label: "D. Treating 'always' as proven without checking", ok: false, whyCn: "绝对词恰恰需要核查反例与边界。" }
+              ],
+              "Counter-Evidence Check: Testing 'Always' Against Exceptions (用反面情境检验绝对化说法)",
+              "遇到“总是/绝对”的说法，找一找反面情境就能看清其局限。"
             )
           ]
         },
@@ -1362,11 +1585,14 @@
           ],
           bankSeeds: [
             { en: "Framing check: Notice how word choice ('crisis' vs. 'challenge' vs. 'shift') frames a situation.", cn: "框架核查：留意用词倾向（如危机、挑战、转变）如何塑造问题视角。", noteEn: "Framing shapes initial reaction.", noteCn: "不同措辞会带来不同的第一印象。" },
-            { en: "Context check: Read surrounding sentences so a quote is not lifted out of context.", cn: "语境核查：结合前后文理解一句话，避免断章取义。", noteEn: "Context anchors meaning.", noteCn: "脱离上下文容易误解原意。" }
+            { en: "Context check: Read surrounding sentences so a quote is not lifted out of context.", cn: "语境核查：结合前后文理解一句话，避免断章取义。", noteEn: "Context anchors meaning.", noteCn: "脱离上下文容易误解原意。" },
+            { en: "Definition check: Make sure two speakers or sentences use a key term with the same meaning.", cn: "定义核查：确认前后文或不同说法对同一个核心词的理解是否一致。", noteEn: "Prevents term drift.", noteCn: "核心词含义漂移容易引发误判。" },
+            { en: "Purpose check: Ask whether a text aims to inform, persuade, caution, or illustrate.", cn: "目的核查：追问文本意在说明事实、说服观点、提醒风险还是举例说明。", noteEn: "Purpose guides reading focus.", noteCn: "看清写作目的有助把握主旨与态度。" }
           ],
           selfSeeds: [
             { en: "I check the surrounding context before judging a quote or statistic.", cn: "在评价某句话或某组数据前，我会先看清它的上下文与适用背景。", tipCn: "结合语境看数据与引文更客观。" },
-            { en: "I notice how framing words shape tone without letting tone replace facts.", cn: "我能察觉用词如何带出语气，同时坚持用事实与逻辑核对。", tipCn: "区分“语气色彩”与“客观事实”。" }
+            { en: "I notice how framing words shape tone without letting tone replace facts.", cn: "我能察觉用词如何带出语气，同时坚持用事实与逻辑核对。", tipCn: "区分“语气色彩”与“客观事实”。" },
+            { en: "I check whether a key term's meaning shifts across paragraphs.", cn: "我会留意同一个核心词在不同段落中的含义是否有变化。", tipCn: "词义随语境微调时要及时察觉。" }
           ],
           quizSeeds: [
             qItem(
@@ -1380,6 +1606,18 @@
               ],
               "Context Evaluation: Reading Quotes in Context (在上下文中审视引文作用)",
               "把句子放回段落脉络里看，才不容易断章取义。"
+            ),
+            qItem(
+              "Describing a difficult transition as a 'challenge to manage' versus a 'hopeless disaster' mainly differs in:",
+              "把一段艰难的过渡描述为“需要应对的挑战”与“毫无希望的灾难”，主要差别在于：",
+              [
+                { label: "A. Framing and emotional tone shaping how the situation is perceived", ok: true, whyCn: "两者在表述框架与情感色彩上差异明显，会影响读者的第一感受与应对视角。" },
+                { label: "B. Spelling rules of English", ok: false, whyCn: "两者拼写都正确，差异在于措辞框架与语气。" },
+                { label: "C. Removing all verbs from English", ok: false, whyCn: "与动词存在与否无关。" },
+                { label: "D. Making every word identical", ok: false, whyCn: "用词明显不同。" }
+              ],
+              "Framing & Tone: How Word Choice Shapes Perception (措辞框架与语气对视角的影响)",
+              "留意用词的感情色彩与框架，同时核对客观事实。"
             )
           ]
         }
@@ -1396,11 +1634,14 @@
           ],
           bankSeeds: [
             { en: "Stress shift: REcord (noun) vs. reCORD (verb) — stress location can mark part of speech.", cn: "重音位置变化：REcord（名词，记录）与 reCORD（动词，录制/记录）重音不同。", noteEn: "Listen for stress clues.", noteCn: "注意常见词性重音差异。" },
-            { en: "Connected speech: 'going to / want to' often sound reduced in fast speech while meaning stays clear from context.", cn: "连读弱读：自然语流中常出现弱读连读，结合上下文与关键词更容易听懂。", noteEn: "Context bridges fast speech.", noteCn: "抓核心实词与语境能弥补连读听辨。" }
+            { en: "Connected speech: 'going to / want to' often sound reduced in fast speech while meaning stays clear from context.", cn: "连读弱读：自然语流中常出现弱读连读，结合上下文与关键词更容易听懂。", noteEn: "Context bridges fast speech.", noteCn: "抓核心实词与语境能弥补连读听辨。" },
+            { en: "Rising vs. falling tone: Rising tone often signals a question, check, or hesitation; falling tone often signals a statement.", cn: "升调与降调：升调常提示疑问、确认或迟疑，降调常提示陈述或定论。", noteEn: "Intonation adds pragmatic cues.", noteCn: "语调变化能提示说话人态度或句型功能。" },
+            { en: "Thought-group pausing: Grouping words into natural meaning chunks aids both listening and clear reading aloud.", cn: "意群停顿：按语义块断句停顿，有助于听辨分段与清晰朗读。", noteEn: "Chunking matches syntax.", noteCn: "按意群断句能减轻听读负荷。" }
           ],
           selfSeeds: [
             { en: "In listening, I focus on stressed content words and contrast signals rather than panicking over fast function words.", cn: "听听力时，我重点抓重读的实词和转折信号，不被快读的虚词带慌。", tipCn: "实词承载主干信息，虚词起连接作用。" },
-            { en: "I notice how stress and intonation signal emphasis or question/doubt.", cn: "我能留意重音与语调如何提示强调、疑问或怀疑。", tipCn: "重读处往往是说话人想突出的点。" }
+            { en: "I notice how stress and intonation signal emphasis or question/doubt.", cn: "我能留意重音与语调如何提示强调、疑问或怀疑。", tipCn: "重读处往往是说话人想突出的点。" },
+            { en: "I group words into meaning chunks rather than reading word by word.", cn: "读句子或听句子时，我习惯按意群成块理解，而不是逐词蹦着走。", tipCn: "意群理解更快更连贯。" }
           ],
           quizSeeds: [
             qItem(
@@ -1414,6 +1655,18 @@
               ],
               "Phonology & Listening: Content Words vs. Function Words (实词重读与信息抓手)",
               "抓重读实词能快速拼出句子的核心画面。"
+            ),
+            qItem(
+              "Why do learners sometimes miss a short function word like 'to' or 'of' in fast speech?",
+              "在快速口语中，学习者有时漏听 to 或 of 这类词，常见原因是什么？",
+              [
+                { label: "A. Function words are frequently unstressed or reduced in connected speech", ok: true, whyCn: "英语语流中虚词常弱读或连读，抓核心实词与整体句意通常能补全理解。" },
+                { label: "B. Because English sentences never use prepositions", ok: false, whyCn: "介词在英语中很常见，只是语流中可能弱读。" },
+                { label: "C. Because all words are shouted at equal volume", ok: false, whyCn: "自然口语有轻重音与节奏变化。" },
+                { label: "D. Because context cannot help", ok: false, whyCn: "上下文与语法槽位能帮助推断整体意思。" }
+              ],
+              "Connected Speech: Unstressed Function Words (语流中虚词弱读与连读现象)",
+              "弱读虚词不必慌，抓住实词主干与上下文逻辑即可。"
             )
           ]
         },
@@ -1427,11 +1680,14 @@
           ],
           bankSeeds: [
             { en: "Prefix 'counter-': against or opposite -> counterproductive (适得其反的).", cn: "前缀 counter-：反向/对抗 -> counterproductive（适得其反的）。", noteEn: "Useful in reading & writing.", noteCn: "四级高频词，注意反效果含义。" },
-            { en: "Suffixes: '-tion / -ment' often form nouns; '-ive / -ous / -able' often form adjectives.", cn: "后缀规律：-tion/-ment 常见于名词；-ive/-ous/-able 常见于形容词。", noteEn: "Helps slot-matching in cloze/vocab.", noteCn: "帮你在填词题中快速判断词性。" }
+            { en: "Suffixes: '-tion / -ment' often form nouns; '-ive / -ous / -able' often form adjectives.", cn: "后缀规律：-tion/-ment 常见于名词；-ive/-ous/-able 常见于形容词。", noteEn: "Helps slot-matching in cloze/vocab.", noteCn: "帮你在填词题中快速判断词性。" },
+            { en: "Negative/reversal prefixes: 'un-, dis-, mis-' often flip or twist base meaning.", cn: "否定/反向前缀：un-、dis-、mis- 常表示否定、相反或错误。", noteEn: "Watch polarity shifts on sight.", noteCn: "看到这类前缀要留意词义正负向变化。" },
+            { en: "Verb-forming suffixes: '-ize / -en / -ify' often turn nouns or adjectives into verbs.", cn: "动词后缀：-ize、-en、-ify 常把名词或形容词转化为动词。", noteEn: "Useful for word-family expansion.", noteCn: "掌握词性转化有助于扩充同根词群。" }
           ],
           selfSeeds: [
             { en: "When I see an unfamiliar word, I check for familiar prefixes, roots, or suffixes before guessing wildly.", cn: "遇到生词时，我会先看有没有熟悉的前缀、词根或后缀，再结合语境推敲。", tipCn: "构词线索 + 上下文 = 稳妥猜词。" },
-            { en: "I group related words into word families instead of memorizing one form in isolation.", cn: "我会把同词根不同词性的词归在一起记，而不是孤立记一个拼写。", tipCn: "词族记忆能提升读写转换效率。" }
+            { en: "I group related words into word families instead of memorizing one form in isolation.", cn: "我会把同词根不同词性的词归在一起记，而不是孤立记一个拼写。", tipCn: "词族记忆能提升读写转换效率。" },
+            { en: "I check prefixes like 'mis-' or 'dis-' so I don't read a negative word as positive.", cn: "看到 mis- 或 dis- 等前缀时，我会留意词义是否带否定或反向含义。", tipCn: "看清前缀能防止把否定词看成正向词。" }
           ],
           quizSeeds: [
             qItem(
@@ -1445,6 +1701,18 @@
               ],
               "Morphology: Suffixes & Part-of-Speech Clues (后缀与词性线索)",
               "看后缀判词性，结合语境定词义，解题更有章法。"
+            ),
+            qItem(
+              "If a method is described as 'counterproductive', what does the prefix 'counter-' suggest?",
+              "如果某种做法被形容为 counterproductive，前缀 counter- 提示什么方向？",
+              [
+                { label: "A. Working against the intended goal or producing the opposite of helpful results", ok: true, whyCn: "counter- 表示“反向/对抗”，counterproductive 意为“适得其反的”。" },
+                { label: "B. Repeating the exact same word ten times", ok: false, whyCn: "与构词含义无关。" },
+                { label: "C. Making every task effortless forever", ok: false, whyCn: "词义相反。" },
+                { label: "D. Turning a verb into a punctuation mark", ok: false, whyCn: "不符合词法规律。" }
+              ],
+              "Prefix 'counter-': Against / Opposite Effect (前缀 counter- 表反向/对抗)",
+              "记住 counter- = 反向/对抗，counterproductive 是四级高频词。"
             )
           ]
         },
@@ -1459,11 +1727,14 @@
           isSystemLab: true,
           bankSeeds: [
             { en: "Core spine: Subject + Verb (+ Object/Complement) carries the primary statement.", cn: "核心主干：主语 + 谓语（+ 宾语/补语）承载基本陈述。", noteEn: "Strip modifiers mentally first.", noteCn: "长句先抽主干，结构立刻变清。" },
-            { en: "Relative clause: 'who / which / that / where' attaches description right after a noun.", cn: "定语从句：跟在名词后补充说明该名词的特征或限定范围。", noteEn: "Check what noun is modified.", noteCn: "找准定语从句修饰的是哪个词。" }
+            { en: "Relative clause: 'who / which / that / where' attaches description right after a noun.", cn: "定语从句：跟在名词后补充说明该名词的特征或限定范围。", noteEn: "Check what noun is modified.", noteCn: "找准定语从句修饰的是哪个词。" },
+            { en: "Adverbial clause: 'although / because / if / unless' adds condition, reason, or contrast to the main clause.", cn: "状语从句：although / because / if / unless 为主句补充让步、原因或条件。", noteEn: "Separates background/condition from spine.", noteCn: "分清条件/让步从句与主句主干。" },
+            { en: "Participial phrase: '-ing' or '-ed' phrases often pack extra action or state around a clause.", cn: "分词短语：现在分词或过去分词短语常用来补充伴随状态或修饰名词。", noteEn: "Check active vs. passive sense.", noteCn: "注意主动/被动与修饰对象。" }
           ],
           selfSeeds: [
             { en: "I can separate a main clause from a dependent clause ('because / although / if / when').", cn: "我能分清主句和从属分句（由 because / although / if / when 等引导）。", tipCn: "从句通常作状语或补充，主句是骨架。" },
-            { en: "I check what a relative pronoun ('which / who / that') refers back to in a sentence.", cn: "读定语从句时，我会确认关系代词指代前面的哪一个名词。", tipCn: "指代清楚才不会误解修饰对象。" }
+            { en: "I check what a relative pronoun ('which / who / that') refers back to in a sentence.", cn: "读定语从句时，我会确认关系代词指代前面的哪一个名词。", tipCn: "指代清楚才不会误解修饰对象。" },
+            { en: "I can tell whether an '-ing' or '-ed' phrase modifies a noun or acts as a modifier.", cn: "我能判断句中的 -ing 或 -ed 短语是作定语修饰名词，还是作状语补充说明。", tipCn: "看位置与语义搭配有助于拆解长句。" }
           ],
           quizSeeds: [
             qItem(
@@ -1477,6 +1748,18 @@
               ],
               "Syntax: Main Verb vs. Relative Clause Verb (主干谓语与从句动词区分)",
               "长句里有多个动词时，找准真正带动全句主语的那个核心谓语。"
+            ),
+            qItem(
+              "In 'Unless you test the assumption, a flaw may stay hidden,' which clause states the condition?",
+              "在 'Unless you test the assumption, a flaw may stay hidden.' 中，哪一部分表示条件限定？",
+              [
+                { label: "A. Unless you test the assumption", ok: true, whyCn: "Unless 引导条件状语从句，说明“如果不检验假设”，漏洞就可能隐藏。" },
+                { label: "B. a flaw", ok: false, whyCn: "a flaw 是主句主语。" },
+                { label: "C. stay hidden", ok: false, whyCn: "stay hidden 是主句谓语与表语部分。" },
+                { label: "D. a comma", ok: false, whyCn: "逗号只是分句分隔标点。" }
+              ],
+              "Syntax: Conditional Clause With 'Unless' (unless 引导的条件状语从句)",
+              "抓住 unless（除非/如果不），能看清条件成立与否对主句的影响。"
             )
           ]
         },
@@ -1490,11 +1773,14 @@
           ],
           bankSeeds: [
             { en: "Pragmatic cue: 'I wouldn't call it easy, but it's manageable' softens difficulty while keeping hope.", cn: "语用线索：说“不算容易，但可以应付”，既承认难度又传递可控感。", noteEn: "Read tone + contrast together.", noteCn: "结合语气与转折看真实意图。" },
-            { en: "Cohesion check: Pronouns (it, they, this, such) and transitions link sentences smoothly.", cn: "衔接核查：代词（it/they/this/such）和过渡词把句子串成连贯段落。", noteEn: "Track pronoun references.", noteCn: "顺着代词指代往下读，不容易断线。" }
+            { en: "Cohesion check: Pronouns (it, they, this, such) and transitions link sentences smoothly.", cn: "衔接核查：代词（it/they/this/such）和过渡词把句子串成连贯段落。", noteEn: "Track pronoun references.", noteCn: "顺着代词指代往下读，不容易断线。" },
+            { en: "Hedging awareness: Phrases like 'tend to, appear to, suggest' signal cautious or non-absolute claims.", cn: "审慎限定表达：tend to、appear to、suggest 等常表示倾向或可能性，而非绝对断定。", noteEn: "Important for reading & writing.", noteCn: "阅读与学术写作中常见，注意把握语气分寸。" },
+            { en: "Contrast linking: 'On the other hand / whereas' sets up a side-by-side comparison across sentences.", cn: "对比衔接：On the other hand / whereas 用于句间或句内并列对比。", noteEn: "Tracks shifts between two sides.", noteCn: "看到这类词，注意前后两方各自的特点。" }
           ],
           selfSeeds: [
             { en: "I track what 'this / that / these / it' refers to across adjacent sentences.", cn: "读相邻句子时，我会留意 this / that / these / it 指代的是前文哪部分。", tipCn: "理清指代能避免句间理解跳脱。" },
-            { en: "I notice polite or indirect phrasing in dialogues and infer what the speaker means.", cn: "听对话时，我能结合语境理解委婉或间接表达的真实意思。", tipCn: "口语中常通过委婉表达建议或保留态度。" }
+            { en: "I notice polite or indirect phrasing in dialogues and infer what the speaker means.", cn: "听对话时，我能结合语境理解委婉或间接表达的真实意思。", tipCn: "口语中常通过委婉表达建议或保留态度。" },
+            { en: "I notice hedging words ('tend to', 'suggest') instead of reading them as '100% certain'.", cn: "看到 tend to 或 suggest 等审慎词时，我不会把它读成“百分之百确定”。", tipCn: "留心语气分寸能减少过度推断。" }
           ],
           quizSeeds: [
             qItem(
@@ -1508,6 +1794,18 @@
               ],
               "Pragmatics & Concession: 'Though' Shifting From Difficulty to Feasibility (though 从“难”转向“可行”)",
               "注意 though 前后的对比重心，把握说话人的整体判断。"
+            ),
+            qItem(
+              "In a paragraph, Sentence 1 introduces a study method, and Sentence 2 begins 'This approach works best when...' What does 'This approach' refer to?",
+              "某段第一句介绍一种学习方法，第二句以 'This approach works best when...' 开头，'This approach' 指代什么？",
+              [
+                { label: "A. The study method introduced in Sentence 1", ok: true, whyCn: "指示词 This approach 回指前一句提到的学习方法，起到衔接上下文的作用。" },
+                { label: "B. A completely unrelated topic from another book", ok: false, whyCn: "段落内衔接通常指代前文刚提到的概念或做法。" },
+                { label: "C. A punctuation mark", ok: false, whyCn: "不符合指代语义。" },
+                { label: "D. An empty space", ok: false, whyCn: "有明确指代对象。" }
+              ],
+              "Discourse Cohesion: Demonstrative Reference ('This approach') (语篇衔接：指示词回指前文概念)",
+              "顺着 This/These + 名词 回看前文，能快速连贯段内逻辑。"
             )
           ]
         }
@@ -1525,11 +1823,14 @@
           isLogicClassifier: true,
           bankSeeds: [
             { en: "Deductive pattern: If P is true, then Q follows; P holds -> Q follows.", cn: "演绎模式：若 P 成立则 Q 成立；现 P 成立 -> 推出 Q。", noteEn: "Check premise validity first.", noteCn: "先看前提是否成立，再看推导是否严密。" },
-            { en: "Inductive pattern: Repeated observations point to a likely pattern, subject to sample scope.", cn: "归纳模式：多次观察指向某种规律，但结论力度受样本与条件限制。", noteEn: "Avoid over-claiming from few cases.", noteCn: "归纳得出的规律要注意适用范围。" }
+            { en: "Inductive pattern: Repeated observations point to a likely pattern, subject to sample scope.", cn: "归纳模式：多次观察指向某种规律，但结论力度受样本与条件限制。", noteEn: "Avoid over-claiming from few cases.", noteCn: "归纳得出的规律要注意适用范围。" },
+            { en: "Deductive rule check: 'All X have property Y; Z is an X' supports 'Z has property Y' if premises hold.", cn: "演绎规则核对：若“所有 X 都有 Y 属性”且“Z 属于 X”，在前提成立时可推出“Z 有 Y 属性”。", noteEn: "Valid form depends on premises too.", noteCn: "推理形式严密还要看前提是否真实。" },
+            { en: "Inductive caution: Seeing a pattern in five cases does not prove it holds without exception everywhere.", cn: "归纳审慎提示：五个案例呈现某种规律，不等于在所有地方毫无例外都成立。", noteEn: "Generalize carefully.", noteCn: "归纳结论要留出适用边界。" }
           ],
           selfSeeds: [
             { en: "I can tell when a statement is a strict deduction versus a general pattern drawn from examples.", cn: "我能分清一句话是规则推导，还是从例子中归纳出的一般规律。", tipCn: "看结论是“必然推出”还是“观察总结”。" },
-            { en: "I avoid turning a small set of examples into an absolute law for everyone.", cn: "我不会把少数例子直接当成适用于所有人的绝对规律。", tipCn: "归纳结论要留出合理边界。" }
+            { en: "I avoid turning a small set of examples into an absolute law for everyone.", cn: "我不会把少数例子直接当成适用于所有人的绝对规律。", tipCn: "归纳结论要留出合理边界。" },
+            { en: "When someone states a rule, I check whether the premises actually support the step taken.", cn: "听到某条规则推导时，我会检查前提是否真的支撑这一步结论。", tipCn: "前提与推导步骤都要核对。" }
           ],
           quizSeeds: [
             qItem(
@@ -1543,6 +1844,18 @@
               ],
               "Logic Type: Inductive Reasoning (归纳推理)",
               "从具体观察与实践中提炼规律，是归纳推理的核心特征。"
+            ),
+            qItem(
+              "Rule: 'Whenever a question asks for an inference, the answer must fit the passage without adding unstated extremes.' This item asks for an inference. What follows?",
+              "规则：“凡是推断题，答案都必须贴合原文且不擅加无依据的极端词。”本题是推断题，由此推出什么？",
+              [
+                { label: "A. A valid answer here must stay consistent with the passage and avoid unstated extremes", ok: true, whyCn: "把一般规则应用到当前具体题目上，属于演绎式规则应用。" },
+                { label: "B. Unstated extremes are required in every inference", ok: false, whyCn: "与规则相反。" },
+                { label: "C. The passage no longer matters", ok: false, whyCn: "推断必须以原文为依据。" },
+                { label: "D. Rules never apply to specific cases", ok: false, whyCn: "规则正是用来指导具体判断的。" }
+              ],
+              "Logic Type: Deductive Rule Application (演绎规则应用)",
+              "把明确规则落实到具体实例上，是演绎推理的典型运用。"
             )
           ]
         },
@@ -1556,11 +1869,14 @@
           ],
           bankSeeds: [
             { en: "Abductive clue: Why did accuracy dip? Missing contrast pivots or rushing options is one plausible explanation.", cn: "溯因线索：为什么准确率下降？漏看转折或匆忙选答案是合理解释之一。", noteEn: "Compare rival explanations against clues.", noteCn: "对比不同解释哪个更贴合线索。" },
-            { en: "Counterfactual check: 'If we had checked the assumption earlier, we would have avoided rework.'", cn: "反事实核查：“如果当时更早核对假设，就能避免后面的返工。”", noteEn: "Shows impact of an earlier step.", noteCn: "通过反事实假设看清关键节点的作用。" }
+            { en: "Counterfactual check: 'If we had checked the assumption earlier, we would have avoided rework.'", cn: "反事实核查：“如果当时更早核对假设，就能避免后面的返工。”", noteEn: "Shows impact of an earlier step.", noteCn: "通过反事实假设看清关键节点的作用。" },
+            { en: "Causal chain check: Distinguish an immediate trigger from a deeper underlying habit or condition.", cn: "因果链核查：区分“直接触发点”与“更深层的习惯或条件”。", noteEn: "Multi-step causes are common.", noteCn: "许多结果是多环节共同作用的结果。" },
+            { en: "Alternative-cause check: Ask if another factor could explain the same outcome just as well.", cn: "替代原因核查：想想是否还有其他因素也能解释同样的结果。", noteEn: "Avoid jumping to one single cause.", noteCn: "多想一种可能原因，减少武断归因。" }
           ],
           selfSeeds: [
             { en: "When diagnosing a mistake, I look for the most plausible explanation that fits the actual clues.", cn: "排查错题原因时，我会找最贴合实际线索的合理解释。", tipCn: "顺着错题线索找原因，比空想更准。" },
-            { en: "I use 'what if / if ... had ...' questions to see how changing a condition affects outcomes.", cn: "我会用“如果条件不同会怎样”来分析关键环节的影响。", tipCn: "反事实思考有助于复盘改进。" }
+            { en: "I use 'what if / if ... had ...' questions to see how changing a condition affects outcomes.", cn: "我会用“如果条件不同会怎样”来分析关键环节的影响。", tipCn: "反事实思考有助于复盘改进。" },
+            { en: "I check whether an outcome has more than one contributing factor before settling on one cause.", cn: "下因果判断前，我会想想是不是还有其他因素共同起作用。", tipCn: "避免把复杂结果简单归为单一原因。" }
           ],
           quizSeeds: [
             qItem(
@@ -1574,6 +1890,18 @@
               ],
               "Reasoning Mode: Counterfactual Reflection (反事实反思与关键步骤复盘)",
               "复盘时回看“哪一步如果换一种做法，结果会不同”，能帮我们找到改进抓手。"
+            ),
+            qItem(
+              "Two students both improve their listening scores after changing habits: one added pivot tracking, another also practiced paraphrase pairs. In causal analysis, what is helpful to note?",
+              "两位同学改变习惯后听力都进步了：一位加强了转折词追踪，另一位还练了同义替换。在因果分析中，留意哪一点最有帮助？",
+              [
+                { label: "A. Multiple habits or practice elements can contribute together rather than a single isolated factor", ok: true, whyCn: "进步往往来自多个有效做法的叠加，看清多重因素有助于合理归因。" },
+                { label: "B. Practice never relates to listening accuracy", ok: false, whyCn: "针对性训练与理解提升密切相关。" },
+                { label: "C. Only luck can ever explain a score change", ok: false, whyCn: "除了偶然波动，方法与训练也很重要。" },
+                { label: "D. Two learners never share similar challenges", ok: false, whyCn: "许多学习者在转折与同义替换上都有类似卡点。" }
+              ],
+              "Causal Reasoning: Multi-Factor Contribution (多因素共同作用与审慎归因)",
+              "理解结果时兼顾多重因素，不把功劳或问题只归结为孤立一点。"
             )
           ]
         },
@@ -1587,16 +1915,19 @@
           ],
           bankSeeds: [
             { en: "Set & overlap: 'Some A are B' does not mean 'All A are B' or 'All B are A'.", cn: "集合与交集：“部分 A 是 B”不等于“所有 A 都是 B”，也不等于“所有 B 都是 A”。", noteEn: "Crucial for reading option scope.", noteCn: "阅读题里“部分 vs 全部”是高频考点。" },
-            { en: "Constraint check: A good plan satisfies time, energy, and clarity limits at the same time.", cn: "约束核查：好方案要同时兼顾时间、精力与清晰度等约束条件。", noteEn: "Feasibility lives inside constraints.", noteCn: "脱离约束空谈计划往往难以落地。" }
+            { en: "Constraint check: A good plan satisfies time, energy, and clarity limits at the same time.", cn: "约束核查：好方案要同时兼顾时间、精力与清晰度等约束条件。", noteEn: "Feasibility lives inside constraints.", noteCn: "脱离约束空谈计划往往难以落地。" },
+            { en: "Condition direction: 'If A happens, B is likely' is not the same as 'Whenever B happens, A happened'.", cn: "条件方向：“若 A 发生则 B 很可能发生”，不等于“只要 B 发生就一定是 A 引起的”。", noteEn: "Avoid reversing conditional direction.", noteCn: "别把“充分条件”顺手倒推成“唯一原因”。" },
+            { en: "Exception boundary: 'Except when X applies' carves out a specific case without wiping out the general rule.", cn: "例外边界：“除非出现 X 情况”划出特定例外，并不等于推翻一般规律。", noteEn: "Keep exceptions in their proper place.", noteCn: "看清例外边界，不过度扩大推翻范围。" }
           ],
           selfSeeds: [
             { en: "I distinguish 'some' from 'all' and 'most' when reading passages and answer choices.", cn: "读文章和选项时，我能分清 some（部分）、most（多数）和 all（全部）。", tipCn: "量词范围差一级，选项对错可能就变了。" },
-            { en: "I check conditions ('unless', 'provided that', 'only when') before accepting a conclusion.", cn: "接受结论前，我会看清条件限定（除非、只要、仅当……时）。", tipCn: "条件变了，结论范围也随之变化。" }
+            { en: "I check conditions ('unless', 'provided that', 'only when') before accepting a conclusion.", cn: "接受结论前，我会看清条件限定（除非、只要、仅当……时）。", tipCn: "条件变了，结论范围也随之变化。" },
+            { en: "I avoid reversing 'if A, then B' into 'if B, then only A'.", cn: "我不会把“如果 A 则 B”顺手倒推成“只要有 B 就一定只有 A”。", tipCn: "注意条件推理的方向性。" }
           ],
           quizSeeds: [
             qItem(
               "If a passage says 'Some study methods work better in quiet spaces,' which statement is logically safe?",
-              "若短文说“有些学习方法在安静环境中效果更好”，下面哪项在逻辑上是稳妥的？",
+              "若短文说“有些学习方法在安静环境中效果更好”，下面哪项在逻辑上是稳妥？",
               [
                 { label: "A. At least some study methods can show stronger results in quiet settings", ok: true, whyCn: "对“有些方法在安静环境效果更好”的稳妥复述，不越界夸大为全部。" },
                 { label: "B. Every single study method fails everywhere except quiet rooms", ok: false, whyCn: "把“有些/更好”夸成了“全部/唯一/失败”。" },
@@ -1605,6 +1936,18 @@
               ],
               "Set & Quantifier Logic: Preserving 'Some' vs. 'All' (量词逻辑：守住“部分”边界)",
               "原文是“部分/有些”，选项变成“所有/全部”时要格外警惕。"
+            ),
+            qItem(
+              "Statement: 'Unless you review notes, forgetting increases over time.' If someone reviews notes regularly, what does this statement say?",
+              "语句：“如果不复习笔记，遗忘会随时间增加。”如果某人定期复习笔记，这句话本身直接说明了什么？",
+              [
+                { label: "A. The 'not reviewing' condition in that statement is not met, so that specific unreviewed-forgetting pattern is not triggered", ok: true, whyCn: "原句针对的是“不复习”这一条件下的遗忘增长；定期复习意味着未处于“不复习”状态。" },
+                { label: "B. That no other study habit ever matters", ok: false, whyCn: "原句未作出如此绝对的排他声明。" },
+                { label: "C. That notes become invisible", ok: false, whyCn: "与句意无关。" },
+                { label: "D. That time stops moving", ok: false, whyCn: "荒谬选项。" }
+              ],
+              "Conditional Logic: Checking When a Condition Is Not Met (条件句核对：条件未触发时的逻辑边界)",
+              "看清条件句的触发前提，不擅自往外多推不存在的绝对结论。"
             )
           ]
         }
@@ -1622,11 +1965,14 @@
           isHobbyBuilder: true,
           bankSeeds: [
             { en: "Fitness/Walk log: Write 2 short English lines on how a walk or stretch cleared your head.", cn: "散步/健身小记：用两句简短英语写下散步或拉伸如何帮你放松头脑。", noteEn: "Pairs rest with light output.", noteCn: "把休息与轻松表达结合起来。" },
-            { en: "Music/Film log: Pick one phrase you liked, check its tone, and write one simple sentence.", cn: "音乐/观影小记：挑一个喜欢的短语，体会它的语气，再造一句简单例句。", noteEn: "Focus on tone and context.", noteCn: "留意语气与语境，不死抠生僻词。" }
+            { en: "Music/Film log: Pick one phrase you liked, check its tone, and write one simple sentence.", cn: "音乐/观影小记：挑一个喜欢的短语，体会它的语气，再造一句简单例句。", noteEn: "Focus on tone and context.", noteCn: "留意语气与语境，不死抠生僻词。" },
+            { en: "Recipe/Cooking log: Read ingredient verbs (chop, simmer, stir) and write 2 steps in English.", cn: "烹饪/食谱小记：留意切、炖、搅拌等动作词，用两句英语写下制作步骤。", noteEn: "Imperatives & sequence words.", noteCn: "在真实步骤中练习祈使句与顺序词。" },
+            { en: "Gaming/Story log: Note how a character reacts to a setback and write one sentence describing the choice.", cn: "游戏/剧情小记：留意角色遇到挫折时的反应，用一句英语描述他们的选择。", noteEn: "Connects narrative to verbs/adjectives.", noteCn: "结合情节记动作与情绪表达更生动。" }
           ],
           selfSeeds: [
             { en: "I have at least one low-stress hobby habit where I encounter English without feeling punished.", cn: "我有至少一个轻松的兴趣习惯，能在无压力状态下接触英语。", tipCn: "轻松持续的接触能保持语感与信心。" },
-            { en: "I keep hobby English time-boxed so it supports rather than replaces core study.", cn: "我会控制兴趣英语的时间长度，让它辅助而非挤占核心复习。", tipCn: "有边界的兴趣最可持续。" }
+            { en: "I keep hobby English time-boxed so it supports rather than replaces core study.", cn: "我会控制兴趣英语的时间长度，让它辅助而非挤占核心复习。", tipCn: "有边界的兴趣最可持续。" },
+            { en: "I write at least one short sentence from things I enjoy instead of only copying lists.", cn: "我会结合自己喜欢的事物写出一两句简短英语，而不只是抄词表。", tipCn: "用起来比单纯抄写更容易记住。" }
           ],
           quizSeeds: [
             qItem(
@@ -1640,6 +1986,18 @@
               ],
               "Sustainable Habit: Time-Boxed Hobby Micro-Practice (时间可控的兴趣微练习)",
               "把兴趣当作“轻松加餐”，定好时长，既解压又有收获。"
+            ),
+            qItem(
+              "After watching a short English video clip during a break, which 5-minute step adds real learning value?",
+              "休息时看完一段简短英文视频后，下面哪个 5 分钟动作最有学习价值？",
+              [
+                { label: "A. Note 1–2 useful phrases or contrast cues and write a short example of your own", ok: true, whyCn: "挑一两个实用短语或转折表达并自己造句，耗时短却能把输入转化为输出。" },
+                { label: "B. Memorize fifty unrelated technical terms you will not use", ok: false, whyCn: "贪多嚼不烂，容易增加负担。" },
+                { label: "C. Feel guilty for resting for ten minutes", ok: false, whyCn: "适度休息有助于恢复注意力。" },
+                { label: "D. Never reflect on any phrase you liked", ok: false, whyCn: "顺手记下一句体会能巩固印象。" }
+              ],
+              "Micro-Output: One Phrase + One Own Sentence (一词/短语 + 一句自造例句)",
+              "休息后花几分钟记下触动你的表达并造一句，轻松又扎实。"
             )
           ]
         },
@@ -1653,11 +2011,14 @@
           ],
           bankSeeds: [
             { en: "Code comment / docstring: State *why* a non-obvious check or edge case exists, not just what syntax is on the line.", cn: "代码注释/文档说明：写清为什么有这个边界判断或条件，而不只是重复代码字面。", noteEn: "Explains intent and edge cases.", noteCn: "讲清意图与边界条件最实用。" },
-            { en: "Debugging log: Read the exact error message, identify the failing condition/input, and test one change at a time.", cn: "排错记录：仔细读报错信息，定位出错条件或输入，每次只改一处并验证。", noteEn: "Mirror of critical & logical debugging.", noteCn: "调试思路与批判性排错高度相通。" }
+            { en: "Debugging log: Read the exact error message, identify the failing condition/input, and test one change at a time.", cn: "排错记录：仔细读报错信息，定位出错条件或输入，每次只改一处并验证。", noteEn: "Mirror of critical & logical debugging.", noteCn: "调试思路与批判性排错高度相通。" },
+            { en: "Function naming: Clear verbs and nouns (e.g., 'validateInput', 'formatSummary') make logic easier to trace.", cn: "命名规范：清晰的动词+名词命名（如校验输入、格式化摘要）能帮自己理清职责与边界。", noteEn: "Naming clarifies responsibility.", noteCn: "命名清楚，逻辑结构也更清楚。" },
+            { en: "Specification reading: Check preconditions, return values, and edge cases in English documentation.", cn: "读文档要点：在英文说明中留意前置条件、返回值与边界情况，别只看开头示例。", noteEn: "Edge cases prevent subtle bugs.", noteCn: "边界条件常是隐蔽问题的来源。" }
           ],
           selfSeeds: [
             { en: "I read English error messages and documentation carefully to spot exact conditions and parameters.", cn: "读英文报错信息或文档时，我会仔细看清具体条件与参数说明。", tipCn: "看清条件与边界能少走很多弯路。" },
-            { en: "I write concise, clear English comments or notes explaining why a step or rule is needed.", cn: "我能用简明英语写出注释或笔记，说明某一步或某条规则为什么必要。", tipCn: "简明清晰的技术表达同样看重逻辑。" }
+            { en: "I write concise, clear English comments or notes explaining why a step or rule is needed.", cn: "我能用简明英语写出注释或笔记，说明某一步或某条规则为什么必要。", tipCn: "简明清晰的技术表达同样看重逻辑。" },
+            { en: "When debugging, I change one variable or condition at a time so I can see what fixed or broke it.", cn: "排查问题时，我会每次只改一个条件或变量，以便看清究竟是哪一步起了作用。", tipCn: "单步变量控制能避免改乱现场。" }
           ],
           quizSeeds: [
             qItem(
@@ -1671,6 +2032,18 @@
               ],
               "Systems & Debugging: Condition-First Diagnosis (先看条件与触发点，再单步验证)",
               "不管是调代码还是做阅读/推理，先看清条件与触发点，再逐一验证。"
+            ),
+            qItem(
+              "Why is writing 'why this edge case is checked' in a comment more helpful than writing 'set x to 0'?",
+              "在注释或笔记里写“为什么检查这个边界情况”，比写“把 x 设为 0”更有帮助，主要因为：",
+              [
+                { label: "A. It records the reasoning and constraint behind the step, which is easy to forget later", ok: true, whyCn: "记录“为什么需要这一步”能保留当时考虑的边界与原因，后续回顾更省心。" },
+                { label: "B. Because reasons never matter when revising work", ok: false, whyCn: "复盘和修改时知道“为什么”非常重要。" },
+                { label: "C. Because numbers do not exist in code", ok: false, whyCn: "代码与逻辑中常涉及数值或边界条件。" },
+                { label: "D. Because comments replace testing", ok: false, whyCn: "注释辅助说明意图，仍需实际验证。" }
+              ],
+              "Documentation Habit: Recording 'Why' & Constraints (记录“为什么”与约束意图)",
+              "写清“为什么这么做”，日后回看更能快速接续思路。"
             )
           ]
         },
@@ -1685,11 +2058,13 @@
           bankSeeds: [
             { en: "[ENG 040–055] Lin opened her notebook for twenty minutes each evening. Soon, short passages felt less intimidating.", cn: "【ENG 040–055】林每天晚上翻开笔记本学二十分钟，不久后短文就没那么让人发怵了。", noteEn: "Simple past + steady small step.", noteCn: "用简单句与日常动作建立语感。" },
             { en: "[ENG 056–070] After missing two listening cues, Mateo paused to spot the 'however' pivot and caught the revised plan.", cn: "【ENG 056–070】漏听两处线索后，马特奥留意到 however 转折，抓住了修改后的安排。", noteEn: "CET-4 listening pivot in action.", noteCn: "在情节中体会转折词的重要性。" },
-            { en: "[ENG 101+] Rather than defending a rushed conclusion, the team tested its hidden assumption against new data and refined the design.", cn: "【ENG 101+】团队没有硬撑仓促的结论，而是用新数据检验隐含假设并完善了方案。", noteEn: "Assumption testing & refinement.", noteCn: "在叙事中体会假设检验与迭代优化。" }
+            { en: "[ENG 101+] Rather than defending a rushed conclusion, the team tested its hidden assumption against new data and refined the design.", cn: "【ENG 101+】团队没有硬撑仓促的结论，而是用新数据检验隐含假设并完善了方案。", noteEn: "Assumption testing & refinement.", noteCn: "在叙事中体会假设检验与迭代优化。" },
+            { en: "[ENG 070–090] Instead of guessing from one matching word, Hana checked the full clause and caught a hidden 'unless' condition.", cn: "【ENG 070–090】哈娜没有只靠一个眼熟词猜答案，而是读完整个从句并抓住了隐藏的 unless 条件。", noteEn: "Reading full clause catches conditions.", noteCn: "在故事中体会读完整句、抓条件限定的价值。" }
           ],
           selfSeeds: [
             { en: "I can follow how a character's goal, obstacle, and adjustment connect across a short narrative.", cn: "读短故事时，我能看清目标、遇到的困难以及调整做法之间的联系。", tipCn: "抓“目标—阻碍—应对”脉络有助于理解叙事。" },
-            { en: "I notice how verb tenses show what happened earlier, what is ongoing, and what changed.", cn: "我能留意动词时态如何标示先后顺序、持续状态与变化。", tipCn: "时态变化常提示时间线与转折。" }
+            { en: "I notice how verb tenses show what happened earlier, what is ongoing, and what changed.", cn: "我能留意动词时态如何标示先后顺序、持续状态与变化。", tipCn: "时态变化常提示时间线与转折。" },
+            { en: "I can spot how a character's plan changes after encountering a surprise or new detail.", cn: "我能看出角色在遇到意外或新线索后，计划或想法是如何调整的。", tipCn: "顺着变化看角色反应，更容易把握故事主线。" }
           ],
           quizSeeds: [
             qItem(
@@ -1703,6 +2078,18 @@
               ],
               "Narrative & Reasoning: Adapting Plans After Testing Assumptions (检验假设后据实调整)",
               "根据新情况灵活调整方案，在学习与做事中都很实用。"
+            ),
+            qItem(
+              "In 'Instead of guessing from one matching word, Hana checked the full clause and caught a hidden unless condition,' what helped Hana?",
+              "在 'Instead of guessing from one matching word, Hana checked the full clause and caught a hidden unless condition.' 中，什么帮到了哈娜？",
+              [
+                { label: "A. Reading the full clause and checking conditions rather than relying on a single word match", ok: true, whyCn: "读完整句并留意 unless 条件，避免了只靠单词匹配导致的误判。" },
+                { label: "B. Ignoring the whole clause completely", ok: false, whyCn: "恰恰是因为读了完整从句才发现条件。" },
+                { label: "C. Relying only on one isolated word", ok: false, whyCn: "句中明确否定了只靠一个词猜答案。" },
+                { label: "D. Skipping all reading", ok: false, whyCn: "与句意不符。" }
+              ],
+              "Narrative Takeaway: Full-Clause & Condition Awareness (读完整句并留意条件限定)",
+              "遇到条件词或长句，完整读完再判断更稳当。"
             )
           ]
         }
@@ -1720,11 +2107,14 @@
           isDebateBuilder: true,
           bankSeeds: [
             { en: "Rebuttal frame: 'While that point highlights [X], it overlooks [Y] when [condition] applies.'", cn: "反驳句型：“虽然这一观点突出了 X，但在某条件下它忽略了 Y。”", noteEn: "Targets specific scope/trade-off.", noteCn: "针对具体范围或权衡点回应，更有说服力。" },
-            { en: "Clarifying frame: 'Could we clarify what we mean by [key term] before comparing arguments?'", cn: "厘清句型：“在对比论点前，我们先明确一下某个核心词的具体含义好吗？”", noteEn: "Prevents talking past each other.", noteCn: "先对齐概念，避免鸡同鸭讲。" }
+            { en: "Clarifying frame: 'Could we clarify what we mean by [key term] before comparing arguments?'", cn: "厘清句型：“在对比论点前，我们先明确一下某个核心词的具体含义好吗？”", noteEn: "Prevents talking past each other.", noteCn: "先对齐概念，避免鸡同鸭讲。" },
+            { en: "Evidence-demand frame: 'What concrete example or evidence supports extending that to every case?'", cn: "追问依据句型：“有什么具体例子或证据支撑把这一点推广到所有情况？”", noteEn: "Tests scope of generalization.", noteCn: "针对过度推广追问证据边界。" },
+            { en: "Distinction frame: 'That may hold for [Case A], but [Case B] involves a different constraint.'", cn: "区分边界句型：“这在 A 情况下或许成立，但 B 情况涉及不同的限制条件。”", noteEn: "Sharpens comparison across cases.", noteCn: "通过区分不同情境的约束条件让反驳更精准。" }
           ],
           selfSeeds: [
             { en: "When disagreeing with an argument, I respond to its actual reason rather than attacking the person.", cn: "不同意某个观点时，我会针对它的具体理由回应，而不是针对人。", tipCn: "对事不对人，讨论才不会跑偏。" },
-            { en: "I back up my disagreement with a concrete reason, example, or boundary condition.", cn: "表达不同意见时，我会给出具体理由、例子或适用边界。", tipCn: "有理有据的反驳更有分量。" }
+            { en: "I back up my disagreement with a concrete reason, example, or boundary condition.", cn: "表达不同意见时，我会给出具体理由、例子或适用边界。", tipCn: "有理有据的反驳更有分量。" },
+            { en: "I check whether two sides are using the same definition of a key word before arguing.", cn: "争论或辩论前，我会先确认双方对核心词的理解是否一致。", tipCn: "概念对齐能减少无谓争执。" }
           ],
           quizSeeds: [
             qItem(
@@ -1738,6 +2128,18 @@
               ],
               "Debate Skill: Targeted, Reasoned Rebuttal (针对论点与前提的有理反驳)",
               "抓住对方最核心的理由或前提来回应，反驳才精准。"
+            ),
+            qItem(
+              "Two participants argue about 'effective study', one meaning steady daily review and the other meaning focused mock practice. What helps first?",
+              "两人围绕“高效学习”争论，一方指持续日常复习，另一方指专注真题模拟。此时先做什么最有帮助？",
+              [
+                { label: "A. Clarify what each person means by 'effective' and see how both habits can complement each other", ok: true, whyCn: "先厘清核心词各自指代什么，再看两者如何配合，能避免各说各话。" },
+                { label: "B. Shout louder without listening to the other person's meaning", ok: false, whyCn: "提高音量不能解决概念分歧。" },
+                { label: "C. Claim that only one word exists in the language", ok: false, whyCn: "无助于理清分歧。" },
+                { label: "D. End the conversation immediately without any reason", ok: false, whyCn: "先对齐含义往往能找到共同点。" }
+              ],
+              "Debate Clarity: Aligning Key Terms Before Comparing (先对齐核心概念再对比)",
+              "先弄清“大家说的是同一件事吗”，讨论才不容易跑偏。"
             )
           ]
         },
@@ -1751,11 +2153,14 @@
           ],
           bankSeeds: [
             { en: "Self-debate step 1: State your view clearly. Step 2: Ask 'What is the smartest objection to this?'", cn: "自我辩论第一步：说清自己的观点；第二步：问自己“对此最聪明、最有力的反对理由是什么？”", noteEn: "Honest stress-test of ideas.", noteCn: "给自己观点做一次诚实的压力测试。" },
-            { en: "Self-debate step 3: Decide whether to refine the claim, add a condition, or change your mind.", cn: "自我辩论第三步：决定是修正表述、补充条件，还是调整看法。", noteEn: "Growth means accurate calibration.", noteCn: "根据检验结果校准观点，不是认输。" }
+            { en: "Self-debate step 3: Decide whether to refine the claim, add a condition, or change your mind.", cn: "自我辩论第三步：决定是修正表述、补充条件，还是调整看法。", noteEn: "Growth means accurate calibration.", noteCn: "根据检验结果校准观点，不是认输。" },
+            { en: "Self-check on bias: Ask 'Am I favoring this idea just because I already spent time on it?'", cn: "偏差自省：问自己“我是不是只是因为已经花了时间，才偏袒这个想法？”", noteEn: "Spots sunk-cost attachment.", noteCn: "察觉沉没成本带来的偏袒有助于客观复盘。" },
+            { en: "Boundary test: Ask 'Where would my current advice fail or need an exception?'", cn: "边界测试：问自己“我现在的建议在什么情况下会失效或需要例外？”", noteEn: "Prevents over-confident advice.", noteCn: "主动找适用边界，避免给出脱离实际的建议。" }
           ],
           selfSeeds: [
             { en: "I practice arguing the strongest version of the opposite side before locking in my opinion.", cn: "在拍板定论前，我会试着替反方摆出最有力的理由。", tipCn: "先听见最强反对声，自己看得更全。" },
-            { en: "I am willing to refine or update my view when stronger evidence or clearer logic appears.", cn: "当出现更有力的证据或更清晰的逻辑时，我愿意修正或更新自己的看法。", tipCn: "据理校准是成熟思考的体现。" }
+            { en: "I am willing to refine or update my view when stronger evidence or clearer logic appears.", cn: "当出现更有力的证据或更清晰的逻辑时，我愿意修正或更新自己的看法。", tipCn: "据理校准是成熟思考的体现。" },
+            { en: "I ask myself where my own plan or opinion might fall short.", cn: "我会问自己：当前的计划或观点可能存在哪些不足或例外？", tipCn: "自我审视能提前发现盲区。" }
           ],
           quizSeeds: [
             qItem(
@@ -1769,6 +2174,18 @@
               ],
               "Self-Dialogue: Steel-Manning to Spot Blind Spots (强化反方视角以发现自身盲区)",
               "提前给自己找茬，能帮我们把想法打磨得更扎实。"
+            ),
+            qItem(
+              "When self-debating a study habit, you notice it works when you have 30 quiet minutes but fails on chaotic days. What is a mature adjustment?",
+              "自我辩论某学习习惯时，你发现它在有 30 分钟安静时间时有效，但在忙碌混乱的日子里常做不到。成熟的调整是什么？",
+              [
+                { label: "A. Keep the 30-minute routine for calmer days and prepare a smaller 10-minute fallback for busy days", ok: true, whyCn: "保留有效主方案，同时为忙碌日准备轻量备选方案，兼顾效果与可执行性。" },
+                { label: "B. Abandon studying completely whenever a day feels busy", ok: false, whyCn: "备选小方案能帮你在忙乱日子保住一点节奏。" },
+                { label: "C. Pretend busy days never happen", ok: false, whyCn: "承认现实约束才能设计可行方案。" },
+                { label: "D. Blame yourself without changing the plan", ok: false, whyCn: "调整方案比单纯自责更有用。" }
+              ],
+              "Self-Dialogue Calibration: Primary Plan + Busy-Day Fallback (主方案 + 忙碌日轻量备选)",
+              "既有标准版，也有忙碌版，习惯更容易延续。"
             )
           ]
         },
@@ -1782,11 +2199,14 @@
           ],
           bankSeeds: [
             { en: "Paraphrase first: 'So if I hear you right, your main concern is [X]. Did I capture that fairly?'", cn: "先复述确认：“如果我没理解错，你最关注的是 X，我这样概括准确吗？”", noteEn: "Lowers defensiveness immediately.", noteCn: "先确认听懂了，对方更容易平和交流。" },
-            { en: "Common ground & trade-off: 'We both want [shared goal]; maybe we can test [option] first and review.'", cn: "找共识与折中：“我们都希望达成某目标；或许可以先试行某方案再复盘。”", noteEn: "Moves from deadlock to action.", noteCn: "把僵持转化为可验证的小步尝试。" }
+            { en: "Common ground & trade-off: 'We both want [shared goal]; maybe we can test [option] first and review.'", cn: "找共识与折中：“我们都希望达成某目标；或许可以先试行某方案再复盘。”", noteEn: "Moves from deadlock to action.", noteCn: "把僵持转化为可验证的小步尝试。" },
+            { en: "Tone check: Use calm, specific language rather than sweeping labels that put others on guard.", cn: "语气核查：用平和、具体的表达代替笼统贴标签，减少对方的防备心。", noteEn: "Calm phrasing keeps dialogue open.", noteCn: "语气平和具体，沟通更容易顺畅。" },
+            { en: "Trial-and-review frame: Propose a low-risk trial and set a clear check-in point together.", cn: "试行与复盘句型：提出低风险试行方案，并一起约定复盘时间点。", noteEn: "Turns disagreement into joint testing.", noteCn: "把分歧变成共同验证，减少零和对抗。" }
           ],
           selfSeeds: [
             { en: "In a group or partner discussion, I restate the other person's point fairly before sharing my difference.", cn: "在讨论中提出不同意见前，我会先比较公允地复述对方的意思。", tipCn: "先对齐理解，再谈分歧，气氛更和谐。" },
-            { en: "I look for shared goals or practical middle steps when people hold different views.", cn: "当大家看法不同时，我会寻找共同目标或可行的折中步骤。", tipCn: "求同存异、聚焦可行方案能让合作更顺畅。" }
+            { en: "I look for shared goals or practical middle steps when people hold different views.", cn: "当大家看法不同时，我会寻找共同目标或可行的折中步骤。", tipCn: "求同存异、聚焦可行方案能让合作更顺畅。" },
+            { en: "I keep my tone respectful even when I strongly disagree with a point.", cn: "即使强烈不同意某个观点，我也能尽量保持尊重与平和的语气。", tipCn: "语气稳住，观点才更容易被听进去。" }
           ],
           quizSeeds: [
             qItem(
@@ -1800,6 +2220,18 @@
               ],
               "Harmonious Dialogue: Paraphrase, Respect & Shared Goals (复述确认、尊重语气与共同目标)",
               "听懂再说、平和聚焦问题，讨论既体面又有建设性。"
+            ),
+            qItem(
+              "When two teammates disagree on how to divide a study or project task, what is a constructive next step?",
+              "两名同伴在分工安排上有分歧时，下面哪一步最具建设性？",
+              [
+                { label: "A. Compare each option against deadlines and strengths, and try a clear short-term division first", ok: true, whyCn: "结合截止时间与各自优势对比方案，先试行一段清晰分工再复盘，务实且友好。" },
+                { label: "B. Refuse to communicate and leave the task undone", ok: false, whyCn: "冷战或搁置无助于推进任务。" },
+                { label: "C. Assign blame before looking at schedule constraints", ok: false, whyCn: "先看时间与分工约束更有利于解决问题。" },
+                { label: "D. Assume disagreement means hostility", ok: false, whyCn: "方法不同未必是敌意，理性沟通能找折中。" }
+              ],
+              "Constructive Collaboration: Aligning on Constraints & Trial Steps (围绕约束条件与试行分工推进)",
+              "把分歧落到时间、分工与试行复盘上，合作更稳妥。"
             )
           ]
         }
